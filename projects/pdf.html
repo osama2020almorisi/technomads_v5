@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظم الصور الاحترافي | ترتيب، تحويل، طباعة PDF</title>
+    <!-- مكتبة jsPDF لتحويل الصور إلى PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- مكتبة html2canvas (اختياري، لكننا سنستخدم jsPDF مباشرة مع الصور) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            padding: 2rem 2rem 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        h1 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #1a3b5d;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 3px rgba(255,255,255,0.8);
+        }
+
+        h1 i {
+            font-size: 2.4rem;
+            color: #2a6f97;
+            filter: drop-shadow(0 4px 6px rgba(42, 111, 151, 0.3));
+        }
+
+        .subhead {
+            color: #3f5e7a;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            border-right: 4px solid #2a6f97;
+            padding-right: 1rem;
+            font-weight: 400;
+            background: linear-gradient(90deg, rgba(42,111,151,0.08) 0%, transparent 80%);
+            border-radius: 0 1rem 1rem 0;
+            padding: 0.5rem 1rem;
+        }
+
+        /* منطقة رفع الصور */
+        .upload-area {
+            border: 2px dashed #a0c4e2;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 18px -6px rgba(0, 50, 80, 0.15);
+            backdrop-filter: blur(4px);
+        }
+
+        .upload-area:hover {
+            border-color: #2a6f97;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 24px -8px rgba(42, 111, 151, 0.3);
+        }
+
+        .upload-area.drag-over {
+            border-color: #1e4f6e;
+            background: rgba(210, 235, 255, 0.9);
+            transform: scale(1.01);
+        }
+
+        .upload-area i {
+            font-size: 3.2rem;
+            color: #2a6f97;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .upload-area p {
+            font-size: 1.1rem;
+            color: #1e3f5a;
+            font-weight: 500;
+        }
+
+        .upload-area small {
+            display: block;
+            color: #557c9a;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        /* شريط الأدوات */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .stats {
+            background: #e3eef9;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1e4f6e;
+            font-size: 1rem;
+            box-shadow: inset 0 1px 4px rgba(255,255,255,0.9), 0 4px 10px -4px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .stats span {
+            background: #2a6f97;
+            color: white;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            margin-right: 0.6rem;
+            font-weight: 700;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .btn {
+            background: white;
+            border: none;
+            padding: 0.75rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0,0,0,0.05);
+            color: #1e3f5a;
+            border: 1px solid rgba(255,255,255,0.9);
+            letter-spacing: 0.3px;
+        }
+
+        .btn i {
+            font-size: 1.1rem;
+            color: #2a6f97;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #f9fdff;
+            box-shadow: 0 14px 22px -8px rgba(42, 111, 151, 0.25);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 8px -4px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: #2a6f97;
+            color: white;
+            border: none;
+            box-shadow: 0 12px 20px -8px rgba(42, 111, 151, 0.6);
+        }
+
+        .btn-primary i {
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e5a7d;
+        }
+
+        .btn-danger {
+            background: #f8e3e3;
+            color: #9e3b3b;
+        }
+
+        .btn-danger i {
+            color: #b14b4b;
+        }
+
+        .btn-danger:hover {
+            background: #f5d3d3;
+        }
+
+        /* شبكة الصور */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 1.5rem;
+            min-height: 180px;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255,255,255,0.5);
+            border-radius: 2.5rem;
+            color: #6f8da0;
+            font-size: 1.2rem;
+            font-weight: 400;
+            border: 2px dashed #b8d3e8;
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .empty-message i {
+            font-size: 3rem;
+            opacity: 0.6;
+        }
+
+        /* بطاقة الصورة */
+        .image-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 15px 25px -10px rgba(0, 30, 50, 0.25), 0 2px 6px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px -12px rgba(0, 40, 70, 0.35);
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background: #d9e6f2;
+            display: block;
+            border-bottom: 2px solid #e2eef9;
+        }
+
+        .image-info {
+            padding: 0.8rem 0.9rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .image-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e3f5a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            direction: ltr;
+            text-align: left;
+            background: #eef5fc;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .image-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #4b6f8c;
+            padding: 0 0.2rem;
+        }
+
+        .image-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.4rem;
+            padding: 0.5rem 0.8rem 0.7rem;
+            background: #f6faff;
+            border-top: 1px solid #d9e9f5;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #3e6b8a;
+            transition: all 0.15s;
+            font-size: 1rem;
+        }
+
+        .icon-btn:hover {
+            background: #d9e9f5;
+            color: #1e4f6e;
+            transform: scale(1.1);
+        }
+
+        .icon-btn.delete:hover {
+            background: #f8e0e0;
+            color: #b33c3c;
+        }
+
+        .sort-indicator {
+            font-size: 0.7rem;
+            background: #2a6f97;
+            color: white;
+            padding: 0.15rem 0.6rem;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* معاينة PDF والطباعة */
+        .preview-section {
+            margin-top: 2.5rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .preview-header h3 {
+            font-size: 1.3rem;
+            color: #1e3f5a;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            min-height: 120px;
+            padding: 1rem;
+            background: #ffffffd9;
+            border-radius: 1.5rem;
+            border: 1px solid #cde0ef;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .preview-thumb {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid white;
+            box-shadow: 0 6px 12px -6px rgba(0,0,0,0.3);
+            transition: all 0.2s;
+        }
+
+        .preview-thumb:hover {
+            transform: scale(1.05);
+            border-color: #2a6f97;
+        }
+
+        .preview-placeholder {
+            color: #6f8da0;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* متجاوب */
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .container { padding: 1.5rem; border-radius: 2rem; }
+            h1 { font-size: 1.8rem; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .btn-group { justify-content: center; }
+            .image-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+        }
+
+        /* أيقونات FontAwesome (بديل نصي) */
+        .fas, .far, .fa {
+            font-style: normal;
+            font-weight: 600;
+        }
+        /* استخدام رموز بسيطة بدل الأيقونات الخارجية */
+        .icon-img::before { content: "🖼️"; }
+        .icon-sort::before { content: "🔤"; }
+        .icon-pdf::before { content: "📄"; }
+        .icon-trash::before { content: "🗑️"; }
+        .icon-up::before { content: "⬆️"; }
+        .icon-down::before { content: "⬇️"; }
+        .icon-print::before { content: "🖨️"; }
+        .icon-upload::before { content: "📤"; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <span class="fas icon-img"></span> 
+            منظم الصور الاحترافي
+        </h1>
+        <div class="subhead">
+            تحديد متعدد • ترتيب حسب الاسم • تحويل إلى PDF • طباعة فورية
+        </div>
+
+        <!-- منطقة السحب والإفلات -->
+        <div class="upload-area" id="uploadArea">
+            <i class="fas icon-upload"></i>
+            <p>اسحب الصور هنا أو انقر للتحديد</p>
+            <small>يدعم صيغ JPG, PNG, WEBP, GIF (اختياري)</small>
+            <input type="file" id="fileInput" accept="image/*" multiple>
+        </div>
+
+        <!-- شريط الأدوات -->
+        <div class="toolbar">
+            <div class="stats" id="stats">
+                <span id="count">0</span> صورة محددة
+            </div>
+            <div class="btn-group">
+                <button class="btn" id="sortBtn">
+                    <i class="fas icon-sort"></i> ترتيب حسب الاسم
+                </button>
+                <button class="btn btn-primary" id="pdfBtn">
+                    <i class="fas icon-pdf"></i> تحويل إلى PDF
+                </button>
+                <button class="btn" id="printBtn">
+                    <i class="fas icon-print"></i> طباعة PDF
+                </button>
+                <button class="btn btn-danger" id="clearBtn">
+                    <i class="fas icon-trash"></i> مسح الكل
+                </button>
+            </div>
+        </div>
+
+        <!-- شبكة الصور -->
+        <div class="image-grid" id="imageGrid">
+            <!-- سيتم عرض الصور هنا ديناميكياً -->
+            <div class="empty-message" id="emptyMessage">
+                <i class="fas icon-img"></i>
+                لم تتم إضافة أي صور بعد. قم برفع الصور للبدء.
+            </div>
+        </div>
+
+        <!-- قسم المعاينة والطباعة -->
+        <div class="preview-section">
+            <div class="preview-header">
+                <h3>
+                    <i class="fas icon-pdf"></i> 
+                    معاينة الطباعة (PDF)
+                </h3>
+                <div class="stats" id="previewCount">0 صورة</div>
+            </div>
+            <div class="preview-container" id="previewContainer">
+                <div class="preview-placeholder">ستظهر الصور هنا بعد الترتيب</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            // ---------- الحالة ----------
+            let images = []; // { id, file, name, url, size }
+            let nextId = 0;
+
+            // عناصر DOM
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const imageGrid = document.getElementById('imageGrid');
+            const emptyMessage = document.getElementById('emptyMessage');
+            const countSpan = document.getElementById('count');
+            const previewCountSpan = document.getElementById('previewCount');
+            const previewContainer = document.getElementById('previewContainer');
+            const sortBtn = document.getElementById('sortBtn');
+            const pdfBtn = document.getElementById('pdfBtn');
+            const printBtn = document.getElementById('printBtn');
+            const clearBtn = document.getElementById('clearBtn');
+
+            // ---------- دوال مساعدة ----------
+            function updateStats() {
+                countSpan.textContent = images.length;
+                previewCountSpan.textContent = images.length + ' صورة';
+                if (images.length === 0) {
+                    emptyMessage.style.display = 'flex';
+                } else {
+                    emptyMessage.style.display = 'none';
+                }
+            }
+
+            // ترتيب الصور أبجدياً حسب الاسم
+            function sortImagesByName() {
+                images.sort((a, b) => {
+                    return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+                });
+                render();
+                updatePreview();
+            }
+
+            // إزالة صورة
+            function removeImage(id) {
+                const index = images.findIndex(img => img.id === id);
+                if (index !== -1) {
+                    // إلغاء URL
+                    URL.revokeObjectURL(images[index].url);
+                    images.splice(index, 1);
+                    render();
+                    updatePreview();
+                    updateStats();
+                }
+            }
+
+            // نقل صورة لأعلى أو لأسفل
+            function moveImage(id, direction) {
+                const index = images.findIndex(img => img.id === id);
+                if (index === -1) return;
+                if (direction === 'up' && index > 0) {
+                    [images[index - 1], images[index]] = [images[index], images[index - 1]];
+                } else if (direction === 'down' && index < images.length - 1) {
+                    [images[index + 1], images[index]] = [images[index], images[index + 1]];
+                }
+                render();
+                updatePreview();
+            }
+
+            // إضافة ملفات
+            function addFiles(files) {
+                const newImages = [];
+                for (let file of files) {
+                    if (!file.type.startsWith('image/')) continue;
+                    const url = URL.createObjectURL(file);
+                    const imageObj = {
+                        id: nextId++,
+                        file: file,
+                        name: file.name,
+                        url: url,
+                        size: file.size
+                    };
+                    images.push(imageObj);
+                    newImages.push(imageObj);
+                }
+                render();
+                updatePreview();
+                updateStats();
+            }
+
+            // عرض شبكة الصور
+            function render() {
+                // إزالة كل البطاقات لكن نترك رسالة فارغة إذا لزم
+                const cards = imageGrid.querySelectorAll('.image-card');
+                cards.forEach(card => card.remove());
+
+                if (images.length === 0) {
+                    emptyMessage.style.display = 'flex';
+                    return;
+                }
+                emptyMessage.style.display = 'none';
+
+                images.forEach((img, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'image-card';
+                    card.dataset.id = img.id;
+
+                    // الصورة
+                    const preview = document.createElement('img');
+                    preview.className = 'image-preview';
+                    preview.src = img.url;
+                    preview.alt = img.name;
+                    preview.loading = 'lazy';
+
+                    // معلومات
+                    const infoDiv = document.createElement('div');
+                    infoDiv.className = 'image-info';
+
+                    const nameDiv = document.createElement('div');
+                    nameDiv.className = 'image-name';
+                    nameDiv.textContent = img.name;
+                    nameDiv.title = img.name;
+
+                    const metaDiv = document.createElement('div');
+                    metaDiv.className = 'image-meta';
+                    const sizeKB = (img.size / 1024).toFixed(1);
+                    metaDiv.innerHTML = `<span>${sizeKB} KB</span>`;
+                    // إضافة ترتيب صغير
+                    const orderSpan = document.createElement('span');
+                    orderSpan.className = 'sort-indicator';
+                    orderSpan.textContent = `#${index + 1}`;
+                    metaDiv.appendChild(orderSpan);
+
+                    infoDiv.appendChild(nameDiv);
+                    infoDiv.appendChild(metaDiv);
+
+                    // أزرار التحكم
+                    const actionsDiv = document.createElement('div');
+                    actionsDiv.className = 'image-actions';
+
+                    const upBtn = document.createElement('button');
+                    upBtn.className = 'icon-btn';
+                    upBtn.innerHTML = '<i class="fas icon-up"></i>';
+                    upBtn.title = 'تحريك لأعلى';
+                    upBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        moveImage(img.id, 'up');
+                    });
+
+                    const downBtn = document.createElement('button');
+                    downBtn.className = 'icon-btn';
+                    downBtn.innerHTML = '<i class="fas icon-down"></i>';
+                    downBtn.title = 'تحريك لأسفل';
+                    downBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        moveImage(img.id, 'down');
+                    });
+
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'icon-btn delete';
+                    deleteBtn.innerHTML = '<i class="fas icon-trash"></i>';
+                    deleteBtn.title = 'حذف';
+                    deleteBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        removeImage(img.id);
+                    });
+
+                    actionsDiv.appendChild(upBtn);
+                    actionsDiv.appendChild(downBtn);
+                    actionsDiv.appendChild(deleteBtn);
+
+                    card.appendChild(preview);
+                    card.appendChild(infoDiv);
+                    card.appendChild(actionsDiv);
+                    imageGrid.appendChild(card);
+                });
+            }
+
+            // تحديث معاينة الطباعة (الصور المرتبة حالياً)
+            function updatePreview() {
+                // إزالة العناصر السابقة
+                while (previewContainer.firstChild) {
+                    previewContainer.removeChild(previewContainer.firstChild);
+                }
+
+                if (images.length === 0) {
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'preview-placeholder';
+                    placeholder.textContent = 'ستظهر الصور هنا بعد الترتيب';
+                    previewContainer.appendChild(placeholder);
+                    return;
+                }
+
+                images.forEach(img => {
+                    const thumb = document.createElement('img');
+                    thumb.className = 'preview-thumb';
+                    thumb.src = img.url;
+                    thumb.alt = img.name;
+                    thumb.title = img.name;
+                    previewContainer.appendChild(thumb);
+                });
+            }
+
+            // إنشاء PDF (باستخدام jsPDF)
+            async function generatePDF(action = 'save') {
+                if (images.length === 0) {
+                    alert('الرجاء إضافة صور أولاً.');
+                    return;
+                }
+
+                try {
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({
+                        orientation: 'portrait',
+                        unit: 'mm',
+                        format: 'a4'
+                    });
+
+                    const pageWidth = pdf.internal.pageSize.getWidth(); // ~210mm
+                    const pageHeight = pdf.internal.pageSize.getHeight(); // ~297mm
+                    const margin = 15; // هامش 15مم
+                    const maxWidth = pageWidth - 2 * margin;
+                    const maxHeight = pageHeight - 2 * margin - 20; // مساحة للترويسة
+
+                    // إضافة عنوان
+                    pdf.setFont('helvetica', 'bold');
+                    pdf.setFontSize(18);
+                    pdf.setTextColor(30, 60, 90);
+                    pdf.text('معرض الصور - مرتب حسب الاسم', pageWidth / 2, 20, { align: 'center' });
+
+                    let currentY = 35; // بداية المحتوى بعد العنوان
+                    let pageNum = 1;
+
+                    for (let i = 0; i < images.length; i++) {
+                        const img = images[i];
+                        // تحميل الصورة كـ Data URL
+                        const dataUrl = await new Promise((resolve, reject) => {
+                            const imgObj = new Image();
+                            imgObj.crossOrigin = 'Anonymous';
+                            imgObj.onload = () => resolve(imgObj);
+                            imgObj.onerror = reject;
+                            imgObj.src = img.url;
+                        });
+
+                        // حساب الأبعاد مع الحفاظ على النسبة
+                        const imgWidth = dataUrl.width;
+                        const imgHeight = dataUrl.height;
+                        const ratio = Math.min(maxWidth / imgWidth, maxHeight / imgHeight, 1);
+                        const displayWidth = imgWidth * ratio;
+                        const displayHeight = imgHeight * ratio;
+                        const x = margin + (maxWidth - displayWidth) / 2; // توسيط أفقي
+
+                        // التحقق إذا كانت الصورة بحاجة لصفحة جديدة (مع هامش سفلي)
+                        if (currentY + displayHeight > pageHeight - margin) {
+                            pdf.addPage();
+                            pageNum++;
+                            currentY = 30; // إعادة تعيين y مع هامش علوي
+                            // إعادة إضافة العنوان في كل صفحة جديدة
+                            pdf.setFont('helvetica', 'bold');
+                            pdf.setFontSize(12);
+                            pdf.setTextColor(100, 100, 100);
+                            pdf.text(`معرض الصور - صفحة ${pageNum}`, pageWidth / 2, 15, { align: 'center' });
+                        }
+
+                        // إضافة الصورة
+                        pdf.addImage(dataUrl, 'JPEG', x, currentY, displayWidth, displayHeight);
+                        
+                        // إضافة اسم الصورة أسفلها
+                        pdf.setFont('helvetica', 'normal');
+                        pdf.setFontSize(9);
+                        pdf.setTextColor(80, 80, 80);
+                        const nameY = currentY + displayHeight + 5;
+                        if (nameY < pageHeight - 5) {
+                            const truncatedName = img.name.length > 50 ? img.name.substring(0, 47) + '...' : img.name;
+                            pdf.text(truncatedName, pageWidth / 2, nameY, { align: 'center' });
+                        }
+
+                        // تحديث currentY للصورة التالية (إضافة مسافة)
+                        currentY += displayHeight + 15;
+                    }
+
+                    // حفظ أو طباعة
+                    if (action === 'print') {
+                        // فتح PDF في نافذة جديدة للطباعة
+                        const pdfBlob = pdf.output('blob');
+                        const pdfUrl = URL.createObjectURL(pdfBlob);
+                        const printWindow = window.open(pdfUrl, '_blank');
+                        if (printWindow) {
+                            printWindow.addEventListener('load', () => {
+                                printWindow.print();
+                            });
+                        } else {
+                            alert('الرجاء السماح بالنوافذ المنبثقة للطباعة.');
+                        }
+                    } else {
+                        pdf.save('images_organized.pdf');
+                    }
+
+                } catch (error) {
+                    console.error('PDF error:', error);
+                    alert('حدث خطأ أثناء إنشاء PDF. تأكد من أن الصور صالحة.');
+                }
+            }
+
+            // ---------- مستمعي الأحداث ----------
+            // النقر على منطقة الرفع
+            uploadArea.addEventListener('click', () => fileInput.click());
+
+            // تغيير الملفات
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length) {
+                    addFiles(e.target.files);
+                    fileInput.value = ''; // إعادة تعيين
+                }
+            });
+
+            // سحب وإفلات
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                });
+            });
+
+            uploadArea.addEventListener('dragenter', () => uploadArea.classList.add('drag-over'));
+            uploadArea.addEventListener('dragover', () => uploadArea.classList.add('drag-over'));
+            uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
+            uploadArea.addEventListener('drop', (e) => {
+                uploadArea.classList.remove('drag-over');
+                const files = e.dataTransfer.files;
+                if (files.length) {
+                    addFiles(files);
+                }
+            });
+
+            // زر الترتيب حسب الاسم
+            sortBtn.addEventListener('click', sortImagesByName);
+
+            // زر PDF
+            pdfBtn.addEventListener('click', () => generatePDF('save'));
+
+            // زر الطباعة (ينشئ PDF ثم يفتح نافذة الطباعة)
+            printBtn.addEventListener('click', () => generatePDF('print'));
+
+            // زر مسح الكل
+            clearBtn.addEventListener('click', () => {
+                if (images.length === 0) return;
+                if (confirm('هل أنت متأكد من مسح جميع الصور؟')) {
+                    images.forEach(img => URL.revokeObjectURL(img.url));
+                    images = [];
+                    render();
+                    updatePreview();
+                    updateStats();
+                }
+            });
+
+            // تهيئة أولية
+            updateStats();
+            updatePreview();
+        })();
+    </script>
+</body>
+</html>
