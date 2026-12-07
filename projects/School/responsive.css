@@ -1,0 +1,476 @@
+/* =====================================================================
+   نظام إدارة المدارس والتوجيه التربوي - الجمهورية اليمنية
+   ملف التجاوب: responsive.css
+   ---------------------------------------------------------------------
+   يُحمَّل بعد style.css ويحتوي على كل تنسيقات الشاشات المختلفة.
+   كل الاستعلامات مقيّدة بـ screen حتى لا تؤثر على تنسيقات الطباعة.
+
+   نقاط التوقف (Breakpoints):
+   - 1360px : شاشات الحاسوب المتوسطة
+   - 1180px : الأجهزة اللوحية الأفقية والشاشات الصغيرة
+   - 1024px : الأجهزة اللوحية (القائمة الجانبية تصبح منزلقة)
+   -  768px : الهواتف (المودالات تظهر من الأسفل)
+   -  420px : الهواتف الصغيرة
+   - لمس    : تكبير أهداف اللمس على الأجهزة اللمسية
+   ===================================================================== */
+
+/* شاشات كبيرة متوسطة */
+@media screen and (max-width: 1360px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .report-types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #schoolReportFilters.filter-grid-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* أجهزة لوحية أفقية */
+@media screen and (max-width: 1180px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .grid-3-1,
+  .grid-1-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .attendance-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .att-rate {
+    grid-column: 1 / -1;
+  }
+
+  .topbar-date {
+    display: none;
+  }
+}
+
+/* أجهزة لوحية - القائمة الجانبية تصبح منزلقة */
+@media screen and (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(100%);
+    box-shadow: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar-close {
+    display: inline-grid;
+  }
+
+  .main-area {
+    margin-inline-start: 0;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+  }
+
+  .login-screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .login-aside {
+    display: none;
+  }
+
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .att-row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+  }
+
+  .att-row .att-note {
+    grid-column: 2 / -1;
+  }
+}
+
+/* الجوال */
+@media screen and (max-width: 768px) {
+  :root {
+    --topbar-height: 60px;
+  }
+
+  .page-content {
+    padding: var(--space-4);
+  }
+
+  .topbar {
+    padding: 0 var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .topbar-title h1 {
+    font-size: var(--text-md);
+  }
+
+  .breadcrumb {
+    display: none;
+  }
+
+  .user-chip-text,
+  .user-chip-caret {
+    display: none;
+  }
+
+  .user-chip {
+    padding: 3px;
+    margin-inline-start: var(--space-1);
+  }
+
+  .page-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .page-title {
+    font-size: var(--text-lg);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .stat-card {
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .stat-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .stat-value {
+    font-size: var(--text-xl);
+  }
+
+  .grid,
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .grid-3 > :last-child {
+    grid-column: auto;
+  }
+
+  .card-header,
+  .card-body,
+  .toolbar,
+  .card-footer,
+  .pagination {
+    padding-inline: var(--space-4);
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: none;
+    flex-basis: auto;
+    min-width: 0;
+  }
+
+  .toolbar-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbar-filters .form-control,
+  .toolbar-filters .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .toolbar-count,
+  .save-state {
+    margin-inline-start: 0;
+    align-self: flex-start;
+  }
+
+  .filter-grid,
+  .filter-grid-4,
+  #schoolReportFilters.filter-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .form-group-action {
+    grid-column: 1 / -1;
+  }
+
+  .report-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid,
+  .form-grid-3,
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .col-span-2,
+  .col-span-3 {
+    grid-column: auto;
+  }
+
+  .chart-box,
+  .chart-box-lg {
+    height: 230px;
+  }
+
+  .attendance-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .att-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .att-index {
+    display: none;
+  }
+
+  .att-row .att-note {
+    grid-column: auto;
+  }
+
+  .att-toggle {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .att-toggle button {
+    justify-content: center;
+    padding: 0 var(--space-1);
+  }
+
+  .backup-contents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .print-header {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    margin: 0 var(--space-4);
+    padding: var(--space-4) 0;
+  }
+
+  .print-header > div:first-child,
+  .print-header-end {
+    text-align: center;
+    align-items: center;
+  }
+
+  .print-signatures {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-dialog {
+    max-height: 94vh;
+    max-height: 94dvh;
+    max-width: none !important;
+    animation: sheetIn var(--duration-slow) var(--ease-out);
+  }
+
+  .modal-content {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-bottom: none;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-inline: var(--space-4);
+  }
+
+  .modal-footer {
+    padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  }
+
+  .modal-footer .btn {
+    flex: 1;
+  }
+
+  #confirmModal {
+    align-items: center;
+    padding: var(--space-4);
+  }
+
+  #confirmModal .modal-content {
+    border-radius: var(--radius-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .toast-container {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+    width: auto;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-4);
+  }
+
+  .login-panel {
+    padding: var(--space-16) var(--space-4) var(--space-6);
+    justify-content: flex-start;
+  }
+
+  .login-card {
+    padding: var(--space-6) var(--space-5);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .notif-panel {
+    position: fixed;
+    top: calc(var(--topbar-height) + 6px);
+    left: var(--space-3);
+    right: var(--space-3);
+    width: auto;
+    max-width: none;
+  }
+
+  .user-panel {
+    position: fixed;
+    top: calc(var(--topbar-height) + 6px);
+    left: var(--space-3);
+    right: auto;
+  }
+}
+
+@keyframes sheetIn {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* جوال صغير */
+@media screen and (max-width: 420px) {
+  .stats-grid,
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-icon {
+    display: none;
+  }
+
+  .filter-grid,
+  .filter-grid-4,
+  #schoolReportFilters.filter-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toolbar-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-types {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .role-switch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .att-toggle button span {
+    display: none;
+  }
+
+  .att-toggle button::after {
+    content: attr(data-short);
+  }
+
+  .topbar-end .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* أجهزة اللمس: أهداف أكبر */
+@media screen and (hover: none) and (pointer: coarse) {
+  .action-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-link {
+    min-height: 46px;
+  }
+}
+
+/* الجداول على الهواتف: منع التفاف النص والاعتماد على التمرير الأفقي */
+@media screen and (max-width: 768px) {
+  .table th,
+  .table td {
+    white-space: nowrap;
+  }
+
+  .table-wrap {
+    scroll-snap-type: x proximity;
+    box-shadow: inset 12px 0 10px -12px rgba(0, 0, 0, 0.18);
+  }
+
+  .cell-user {
+    min-width: 160px;
+  }
+}

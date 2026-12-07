@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f5e57">
+  <title>غير متصل - نظام إدارة المدارس</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <style>
+    @font-face { font-family: 'Tajawal'; src: url('assets/fonts/Tajawal-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Tajawal'; src: url('assets/fonts/Tajawal-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    :root { --bg: #f5f3ee; --surface: #ffffff; --text: #1f2a2c; --muted: #5d6b6d; --primary: #0f5e57; --primary-hover: #0b4a44; --border: #e2ded4; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0d1416; --surface: #152023; --text: #e6ecec; --muted: #9aa9ab; --primary: #3fa89c; --primary-hover: #57bcb0; --border: #253336; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--bg); color: var(--text); font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif; line-height: 1.7; }
+    .card { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px 28px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+    .icon { width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); }
+    h1 { font-size: 1.4rem; margin-bottom: 8px; }
+    p { color: var(--muted); font-size: .98rem; margin-bottom: 24px; }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    button, a.btn { font: inherit; font-weight: 700; border: 0; cursor: pointer; padding: 10px 22px; border-radius: 10px; background: var(--primary); color: #fff; text-decoration: none; transition: background .2s; }
+    button:hover, a.btn:hover { background: var(--primary-hover); }
+    a.btn.ghost { background: transparent; color: var(--primary); border: 1px solid var(--border); }
+    .status { margin-top: 18px; font-size: .85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="icon" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+    </div>
+    <h1>أنت غير متصل بالإنترنت</h1>
+    <p>تعذّر تحميل هذه الصفحة الآن. بياناتك محفوظة على هذا الجهاز، ويمكنك العودة إلى التطبيق والعمل بشكل طبيعي دون اتصال.</p>
+    <div class="actions">
+      <button type="button" id="retryBtn">إعادة المحاولة</button>
+      <a class="btn ghost" href="./index.html">العودة للتطبيق</a>
+    </div>
+    <div class="status" id="status" aria-live="polite">الحالة: غير متصل</div>
+  </main>
+  <script>
+    (function () {
+      var status = document.getElementById('status');
+      function update() { status.textContent = navigator.onLine ? 'الحالة: تم استعادة الاتصال' : 'الحالة: غير متصل'; }
+      document.getElementById('retryBtn').addEventListener('click', function () { location.reload(); });
+      window.addEventListener('online', function () { update(); setTimeout(function () { location.href = './index.html'; }, 800); });
+      window.addEventListener('offline', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

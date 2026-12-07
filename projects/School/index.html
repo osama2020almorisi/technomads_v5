@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>نظام إدارة المدارس والتوجيه التربوي - اليمن</title>
+  <meta name="description" content="نظام متكامل لإدارة المدارس والموجهين التربويين في الجمهورية اليمنية، يعمل بدون إنترنت.">
+  <meta name="author" content="نظام التوجيه التربوي">
+  <meta name="theme-color" content="#0f5e57" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1416" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="إدارة المدارس">
+  <meta name="application-name" content="إدارة المدارس">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+
+  <!-- الخطوط العربية (Cairo + Tajawal) معرّفة في style.css عبر @font-face
+       وتُحمَّل محلياً من مجلد assets/fonts لتعمل بدون إنترنت -->
+
+  <!-- ملفات التنسيق: الأساسي ثم التجاوب (الترتيب مهم) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       مكتبة الأيقونات (SVG Sprite) - تعمل بدون إنترنت
+       ============================================================ -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/><path d="M22 8v6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/><path d="M9 11h.01M15 11h.01"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 2.9-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.3c2.1.7 3.5 2.8 3.5 5.7"/></symbol>
+    <symbol id="i-user-tie" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="m12 14-1.5 3 1.5 4 1.5-4L12 14Z"/></symbol>
+    <symbol id="i-teacher" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="1.5"/><path d="M7 21l3-6M17 21l-3-6"/><path d="M7 8h6M7 11h4"/></symbol>
+    <symbol id="i-student" viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M11 11v7M15 7v11M19 12v6"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9h9Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15V3.5Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2"/><path d="M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a9.6 9.6 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.5V19l4 2v-8.5L22 3Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h4M14 14h4M4.5 17c.6-1.5 1.9-2.5 3.5-2.5s2.9 1 3.5 2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.8a15 15 0 0 1 4.2-2.7M10.7 5.1A15 15 0 0 1 22 8.8"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8M16.9 11a10 10 0 0 1 2.1 1.9"/><path d="M12 20h.01"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.9a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M12 20h.01"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 19l-7-7 7-7"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></symbol>
+    <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+    <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1Z"/></symbol>
+    <symbol id="i-excel" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6"/><path d="m9 12 4 5M13 12l-4 5"/></symbol>
+  </svg>
+
+  <!-- ============================================================
+       شاشة التحميل الأولية
+       ============================================================ -->
+  <div id="splashScreen" class="splash-screen" role="status" aria-live="polite">
+    <div class="splash-inner">
+      <div class="splash-logo">
+        <svg class="icon icon-xl"><use href="#i-logo"/></svg>
+      </div>
+      <h1 class="splash-title">نظام إدارة المدارس</h1>
+      <p class="splash-subtitle">مكتب التربية والتعليم - الجمهورية اليمنية</p>
+      <div class="splash-loader"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       شريط حالة الاتصال (Offline Banner)
+       ============================================================ -->
+  <div id="offlineBanner" class="offline-banner" role="status" aria-live="polite" hidden>
+    <svg class="icon"><use href="#i-wifi-off"/></svg>
+    <span>أنت تعمل الآن بدون اتصال بالإنترنت. جميع بياناتك محفوظة محلياً على هذا الجهاز.</span>
+  </div>
+
+  <!-- ============================================================
+       شاشة تسجيل الدخول
+       ============================================================ -->
+  <main id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
+    <section class="login-aside" aria-hidden="true">
+      <div class="login-aside-pattern"></div>
+      <div class="login-aside-content">
+        <div class="login-brand">
+          <span class="brand-mark"><svg class="icon icon-lg"><use href="#i-logo"/></svg></span>
+          <div>
+            <strong>نظام إدارة المدارس</strong>
+            <small>والتوجيه التربوي</small>
+          </div>
+        </div>
+        <h2 class="login-aside-title">إدارة تعليمية أوضح،<br>من الفصل إلى المديرية.</h2>
+        <p class="login-aside-text">
+          منصة موحّدة للموجه التربوي ومديري المدارس لمتابعة الطلاب والمعلمين والحضور والدرجات، تعمل بالكامل على جهازك حتى بدون إنترنت.
+        </p>
+        <ul class="login-features">
+          <li><svg class="icon"><use href="#i-check-circle"/></svg> متابعة الحضور والغياب يومياً</li>
+          <li><svg class="icon"><use href="#i-check-circle"/></svg> رصد الدرجات وإصدار الكشوفات</li>
+          <li><svg class="icon"><use href="#i-check-circle"/></svg> تقارير وإحصائيات على مستوى المديرية</li>
+          <li><svg class="icon"><use href="#i-check-circle"/></svg> يعمل بدون اتصال ويُثبَّت كتطبيق</li>
+        </ul>
+        <p class="login-aside-footer">وزارة التربية والتعليم - الجمهورية اليمنية</p>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-panel-top">
+        <button type="button" class="icon-btn" id="loginThemeToggle" aria-label="تبديل الوضع الداكن">
+          <svg class="icon theme-icon-dark"><use href="#i-moon"/></svg>
+          <svg class="icon theme-icon-light"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-head">
+          <span class="brand-mark brand-mark-sm"><svg class="icon"><use href="#i-logo"/></svg></span>
+          <h1 id="loginTitle">تسجيل الدخول</h1>
+          <p>اختر نوع الحساب ثم أدخل بيانات الدخول</p>
+        </div>
+
+        <form id="loginForm" class="login-form" novalidate autocomplete="on">
+          <fieldset class="role-switch">
+            <legend class="sr-only">نوع الحساب</legend>
+            <label class="role-option">
+              <input type="radio" name="loginRole" value="supervisor" checked>
+              <span class="role-option-body">
+                <svg class="icon"><use href="#i-shield"/></svg>
+                <span class="role-option-text">
+                  <strong>الموجه التربوي</strong>
+                  <small>صلاحيات كاملة</small>
+                </span>
+              </span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="loginRole" value="principal">
+              <span class="role-option-body">
+                <svg class="icon"><use href="#i-school"/></svg>
+                <span class="role-option-text">
+                  <strong>مدير المدرسة</strong>
+                  <small>إدارة مدرسته فقط</small>
+                </span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="loginUsername" class="form-label">اسم المستخدم</label>
+            <div class="input-icon">
+              <svg class="icon"><use href="#i-user"/></svg>
+              <input type="text" id="loginUsername" name="username" class="form-control" placeholder="أدخل اسم المستخدم" autocomplete="username" required dir="ltr">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">كلمة المرور</label>
+            <div class="input-icon">
+              <svg class="icon"><use href="#i-lock"/></svg>
+              <input type="password" id="loginPassword" name="password" class="form-control" placeholder="أدخل كلمة المرور" autocomplete="current-password" required dir="ltr">
+              <button type="button" class="input-action" id="togglePassword" aria-label="إظهار كلمة المرور">
+                <svg class="icon"><use href="#i-eye"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row-between">
+            <label class="checkbox">
+              <input type="checkbox" id="rememberMe" name="remember">
+              <span class="checkbox-box"></span>
+              <span>تذكرني على هذا الجهاز</span>
+            </label>
+          </div>
+
+          <div id="loginError" class="form-alert form-alert-danger" role="alert" hidden>
+            <svg class="icon"><use href="#i-alert"/></svg>
+            <span id="loginErrorText">بيانات الدخول غير صحيحة</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginSubmit">
+            <span class="btn-label">دخول</span>
+            <svg class="icon"><use href="#i-arrow-left"/></svg>
+          </button>
+        </form>
+
+        <div class="demo-accounts">
+          <div class="demo-accounts-head">
+            <svg class="icon icon-sm"><use href="#i-info"/></svg>
+            <span>حسابات تجريبية جاهزة (اضغط للتعبئة)</span>
+          </div>
+          <div class="demo-accounts-list">
+            <button type="button" class="demo-account" data-role="supervisor" data-username="admin" data-password="admin123">
+              <span class="demo-account-role">موجه</span>
+              <span class="demo-account-cred" dir="ltr">admin / admin123</span>
+            </button>
+            <button type="button" class="demo-account" data-role="principal" data-username="manager1" data-password="123456">
+              <span class="demo-account-role">مدير (بنين)</span>
+              <span class="demo-account-cred" dir="ltr">manager1 / 123456</span>
+            </button>
+            <button type="button" class="demo-account" data-role="principal" data-username="manager2" data-password="123456">
+              <span class="demo-account-role">مدير (بنات)</span>
+              <span class="demo-account-cred" dir="ltr">manager2 / 123456</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="login-copy">© <span id="loginYear">2026</span> نظام إدارة المدارس - الإصدار <span class="app-version">1.0.0</span></p>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       هيكل التطبيق الرئيسي (بعد تسجيل الدخول)
+       ============================================================ -->
+  <div id="appShell" class="app-shell" hidden>
+
+    <!-- ====================== القائمة الجانبية ====================== -->
+    <aside id="sidebar" class="sidebar" aria-label="القائمة الرئيسية">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+          <div class="sidebar-brand-text">
+            <strong>إدارة المدارس</strong>
+            <small id="sidebarSubtitle">مكتب التوجيه التربوي</small>
+          </div>
+        </div>
+        <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="إغلاق القائمة">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <!-- بطاقة المدرسة الحالية (لمدير المدرسة فقط) -->
+      <div class="sidebar-school" data-roles="principal">
+        <svg class="icon"><use href="#i-school"/></svg>
+        <div>
+          <small>المدرسة الحالية</small>
+          <strong id="sidebarSchoolName">—</strong>
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav">
+
+        <!-- ===== قائمة الموجه ===== -->
+        <div class="nav-section" data-roles="supervisor">
+          <span class="nav-section-title">الرئيسية</span>
+          <button type="button" class="nav-link" data-page="admin-dashboard">
+            <svg class="icon"><use href="#i-home"/></svg><span>لوحة التحكم</span>
+          </button>
+        </div>
+        <div class="nav-section" data-roles="supervisor">
+          <span class="nav-section-title">الإدارة</span>
+          <button type="button" class="nav-link" data-page="schools">
+            <svg class="icon"><use href="#i-school"/></svg><span>إدارة المدارس</span>
+            <span class="nav-count" id="navCountSchools">0</span>
+          </button>
+          <button type="button" class="nav-link" data-page="principals">
+            <svg class="icon"><use href="#i-user-tie"/></svg><span>حسابات المديرين</span>
+          </button>
+        </div>
+        <div class="nav-section" data-roles="supervisor">
+          <span class="nav-section-title">المتابعة</span>
+          <button type="button" class="nav-link" data-page="reports">
+            <svg class="icon"><use href="#i-chart"/></svg><span>الإحصائيات والتقارير</span>
+          </button>
+          <button type="button" class="nav-link" data-page="audit-log">
+            <svg class="icon"><use href="#i-history"/></svg><span>سجل العمليات</span>
+          </button>
+        </div>
+
+        <!-- ===== قائمة مدير المدرسة ===== -->
+        <div class="nav-section" data-roles="principal">
+          <span class="nav-section-title">الرئيسية</span>
+          <button type="button" class="nav-link" data-page="school-dashboard">
+            <svg class="icon"><use href="#i-home"/></svg><span>لوحة المدرسة</span>
+          </button>
+        </div>
+        <div class="nav-section" data-roles="principal">
+          <span class="nav-section-title">الكادر والطلاب</span>
+          <button type="button" class="nav-link" data-page="teachers">
+            <svg class="icon"><use href="#i-teacher"/></svg><span>المعلمون</span>
+            <span class="nav-count" id="navCountTeachers">0</span>
+          </button>
+          <button type="button" class="nav-link" data-page="staff">
+            <svg class="icon"><use href="#i-briefcase"/></svg><span>الموظفون</span>
+            <span class="nav-count" id="navCountStaff">0</span>
+          </button>
+          <button type="button" class="nav-link" data-page="students">
+            <svg class="icon"><use href="#i-student"/></svg><span>الطلاب</span>
+            <span class="nav-count" id="navCountStudents">0</span>
+          </button>
+          <button type="button" class="nav-link" data-page="classes">
+            <svg class="icon"><use href="#i-layers"/></svg><span>الفصول والمواد</span>
+          </button>
+        </div>
+        <div class="nav-section" data-roles="principal">
+          <span class="nav-section-title">الشؤون الأكاديمية</span>
+          <button type="button" class="nav-link" data-page="attendance">
+            <svg class="icon"><use href="#i-calendar-check"/></svg><span>الحضور والغياب</span>
+          </button>
+          <button type="button" class="nav-link" data-page="grades">
+            <svg class="icon"><use href="#i-award"/></svg><span>رصد الدرجات</span>
+          </button>
+          <button type="button" class="nav-link" data-page="school-reports">
+            <svg class="icon"><use href="#i-file"/></svg><span>التقارير والكشوفات</span>
+          </button>
+          <button type="button" class="nav-link" data-page="backup">
+            <svg class="icon"><use href="#i-database"/></svg><span>النسخ الاحتياطي</span>
+          </button>
+        </div>
+
+        <!-- ===== قائمة مشتركة ===== -->
+        <div class="nav-section" data-roles="supervisor principal">
+          <span class="nav-section-title">الحساب والنظام</span>
+          <button type="button" class="nav-link" data-page="profile">
+            <svg class="icon"><use href="#i-user"/></svg><span>الملف الشخصي</span>
+          </button>
+          <button type="button" class="nav-link" data-page="settings">
+            <svg class="icon"><use href="#i-settings"/></svg><span>الإعدادات</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="connection-status" id="connectionStatus" data-status="online">
+          <span class="status-dot"></span>
+          <span class="connection-text" id="connectionText">متصل</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm btn-block" id="sidebarLogout">
+          <svg class="icon"><use href="#i-logout"/></svg>
+          <span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- خلفية معتمة للقائمة في الجوال -->
+    <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+
+    <!-- ====================== المنطقة الرئيسية ====================== -->
+    <div class="main-area">
+
+      <!-- ===== الشريط العلوي ===== -->
+      <header class="topbar">
+        <div class="topbar-start">
+          <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon"><use href="#i-menu"/></svg>
+          </button>
+          <div class="topbar-title">
+            <h1 id="pageTitle">لوحة التحكم</h1>
+            <nav class="breadcrumb" aria-label="مسار التنقل">
+              <span id="breadcrumbRoot">الرئيسية</span>
+              <svg class="icon icon-xs"><use href="#i-chevron-left"/></svg>
+              <span id="breadcrumbCurrent">لوحة التحكم</span>
+            </nav>
+          </div>
+        </div>
+
+        <div class="topbar-end">
+          <div class="topbar-date" id="topbarDate">
+            <svg class="icon icon-sm"><use href="#i-calendar"/></svg>
+            <span id="topbarDateText">—</span>
+          </div>
+
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="تبديل الوضع الداكن/الفاتح" title="الوضع الداكن/الفاتح">
+            <svg class="icon theme-icon-dark"><use href="#i-moon"/></svg>
+            <svg class="icon theme-icon-light"><use href="#i-sun"/></svg>
+          </button>
+
+          <!-- الإشعارات -->
+          <div class="dropdown" id="notifDropdown">
+            <button type="button" class="icon-btn" id="notifBtn" aria-label="الإشعارات" aria-haspopup="true" aria-expanded="false">
+              <svg class="icon"><use href="#i-bell"/></svg>
+              <span class="badge-dot" id="notifBadge" hidden>0</span>
+            </button>
+            <div class="dropdown-panel notif-panel" id="notifPanel" role="menu" hidden>
+              <div class="dropdown-head">
+                <strong>الإشعارات</strong>
+                <button type="button" class="link-btn" id="markAllReadBtn">تعليم الكل كمقروء</button>
+              </div>
+              <ul class="notif-list" id="notifList">
+                <!-- يتم توليد الإشعارات عبر app.js -->
+              </ul>
+              <div class="notif-empty" id="notifEmpty" hidden>
+                <svg class="icon icon-lg"><use href="#i-bell"/></svg>
+                <p>لا توجد إشعارات جديدة</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- قائمة المستخدم -->
+          <div class="dropdown" id="userDropdown">
+            <button type="button" class="user-chip" id="userMenuBtn" aria-haspopup="true" aria-expanded="false">
+              <span class="avatar" id="userAvatar">م</span>
+              <span class="user-chip-text">
+                <strong id="userName">اسم المستخدم</strong>
+                <small id="userRole">الدور</small>
+              </span>
+              <svg class="icon icon-sm user-chip-caret"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="dropdown-panel user-panel" id="userPanel" role="menu" hidden>
+              <div class="user-panel-head">
+                <span class="avatar avatar-lg" id="userPanelAvatar">م</span>
+                <div>
+                  <strong id="userPanelName">—</strong>
+                  <small id="userPanelRole">—</small>
+                </div>
+              </div>
+              <button type="button" class="dropdown-item" data-goto="profile" role="menuitem">
+                <svg class="icon"><use href="#i-user"/></svg> الملف الشخصي
+              </button>
+              <button type="button" class="dropdown-item" data-goto="settings" role="menuitem">
+                <svg class="icon"><use href="#i-settings"/></svg> الإعدادات
+              </button>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item dropdown-item-danger" id="logoutBtn" role="menuitem">
+                <svg class="icon"><use href="#i-logout"/></svg> تسجيل الخروج
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== محتوى الصفحات ===== -->
+      <main id="pageContent" class="page-content" tabindex="-1">
+
+        <!-- ============================================================
+             [الموجه] لوحة التحكم الشاملة
+             ============================================================ -->
+        <section class="page" data-page="admin-dashboard" data-roles="supervisor" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">مرحباً، <span id="welcomeName">—</span></h2>
+              <p class="page-subtitle">نظرة شاملة على مدارس المديرية للعام الدراسي <span class="academic-year">1447-1448هـ</span></p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" data-goto="reports">
+                <svg class="icon"><use href="#i-chart"/></svg> التقارير
+              </button>
+              <button type="button" class="btn btn-primary" id="dashAddSchoolBtn">
+                <svg class="icon"><use href="#i-plus"/></svg> مدرسة جديدة
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card" data-tone="primary">
+              <div class="stat-icon"><svg class="icon"><use href="#i-school"/></svg></div>
+              <div class="stat-body">
+                <span class="stat-label">المدارس</span>
+                <strong class="stat-value" id="statSchools">0</strong>
+                <span class="stat-meta" id="statSchoolsMeta">—</span>
+              </div>
+            </article>
+            <article class="stat-card" data-tone="info">
+              <div class="stat-icon"><svg class="icon"><use href="#i-student"/></svg></div>
+              <div class="stat-body">
+                <span class="stat-label">الطلاب</span>
+                <strong class="stat-value" id="statStudents">0</strong>
+                <span class="stat-meta" id="statStudentsMeta">—</span>
+              </div>
+            </article>
+            <article class="stat-card" data-tone="accent">
+              <div class="stat-icon"><svg class="icon"><use href="#i-teacher"/></svg></div>
+              <div class="stat-body">
+                <span class="stat-label">المعلمون</span>
+                <strong class="stat-value" id="statTeachers">0</strong>
+                <span class="stat-meta" id="statTeachersMeta">—</span>
+              </div>
+            </article>
+            <article class="stat-card" data-tone="neutral">
+              <div class="stat-icon"><svg class="icon"><use href="#i-briefcase"/></svg></div>
+              <div class="stat-body">
+                <span class="stat-label">الموظفون</span>
+                <strong class="stat-value" id="statStaff">0</strong>
+                <span class="stat-meta" id="statStaffMeta">—</span>
+              </div>
+            </article>
+            <article class="stat-card" data-tone="success">
+              <div class="stat-icon"><svg class="icon"><use href="#i-calendar-check"/></svg></div>
+              <div class="stat-body">
+                <span class="stat-label">نسبة الحضور</span>
+                <strong class="stat-value" id="statAttendanceRate">0%</strong>
+                <span class="stat-meta" id="statAttendanceMeta">آخر 30 يوماً</span>
+              </div>
+            </article>
+            <article class="stat-card" data-tone="warning">
+              <div class="stat-icon"><svg class="icon"><use href="#i-award"/></svg></div>
+              <div class="stat-body">
+                <span class="stat-label">متوسط الدرجات</span>
+                <strong class="stat-value" id="statAvgGrade">0</strong>
+                <span class="stat-meta" id="statAvgGradeMeta">من 100</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid grid-3-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">توزيع الطلاب على المدارس</h3>
+                  <p class="card-subtitle">عدد الطلاب ونسبة الحضور لكل مدرسة</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-box chart-box-lg" id="chartStudentsBySchool" role="img" aria-label="رسم بياني لتوزيع الطلاب على المدارس"></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">التوزيع حسب الجنس</h3>
+                  <p class="card-subtitle">بنين / بنات</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-box" id="chartGender" role="img" aria-label="رسم دائري لتوزيع الطلاب حسب الجنس"></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">اتجاه الحضور</h3>
+                  <p class="card-subtitle">نسبة الحضور اليومية على مستوى المديرية</p>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-box" id="chartAttendanceTrend" role="img" aria-label="رسم خطي لاتجاه الحضور"></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">
+                    <svg class="icon icon-sm text-warning"><use href="#i-zap"/></svg>
+                    التنبيهات الذكية
+                  </h3>
+                  <p class="card-subtitle">ملاحظات تلقائية تحتاج متابعتك</p>
+                </div>
+                <span class="badge badge-warning" id="smartAlertsCount">0</span>
+              </div>
+              <div class="card-body card-body-flush">
+                <ul class="alert-list" id="smartAlerts">
+                  <!-- تُولَّد عبر app.js -->
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid grid-3-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">ملخص المدارس</h3>
+                  <p class="card-subtitle">أداء كل مدرسة بنظرة سريعة</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="schools">
+                  عرض الكل <svg class="icon icon-sm"><use href="#i-chevron-left"/></svg>
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>المدرسة</th>
+                      <th>النوع</th>
+                      <th>المديرية</th>
+                      <th class="num">الطلاب</th>
+                      <th class="num">المعلمون</th>
+                      <th>الحضور</th>
+                      <th class="num">المتوسط</th>
+                    </tr>
+                  </thead>
+                  <tbody id="schoolsSummaryBody"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">آخر العمليات</h3>
+                  <p class="card-subtitle">من سجل النظام</p>
+                </div>
+              </div>
+              <div class="card-body card-body-flush">
+                <ul class="activity-list" id="recentActivity"></ul>
+              </div>
+              <div class="card-footer">
+                <button type="button" class="btn btn-ghost btn-sm btn-block" data-goto="audit-log">عرض السجل كاملاً</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [الموجه] إدارة المدارس
+             ============================================================ -->
+        <section class="page" data-page="schools" data-roles="supervisor" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">إدارة المدارس</h2>
+              <p class="page-subtitle">إضافة المدارس وتعديل بياناتها ومتابعة إحصائياتها</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" id="exportSchoolsBtn">
+                <svg class="icon"><use href="#i-excel"/></svg> تصدير CSV
+              </button>
+              <button type="button" class="btn btn-primary" id="addSchoolBtn">
+                <svg class="icon"><use href="#i-plus"/></svg> إضافة مدرسة
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="schoolsSearch" class="form-control" placeholder="ابحث باسم المدرسة أو الرمز أو المديرية...">
+              </div>
+              <div class="toolbar-filters">
+                <select id="schoolsFilterType" class="form-control form-select" aria-label="تصفية حسب النوع">
+                  <option value="">كل الأنواع</option>
+                  <option value="بنين">بنين</option>
+                  <option value="بنات">بنات</option>
+                  <option value="مختلط">مختلط</option>
+                </select>
+                <select id="schoolsFilterDistrict" class="form-control form-select" aria-label="تصفية حسب المديرية">
+                  <option value="">كل المديريات</option>
+                </select>
+                <select id="schoolsFilterStage" class="form-control form-select" aria-label="تصفية حسب المرحلة">
+                  <option value="">كل المراحل</option>
+                  <option value="أساسي">أساسي</option>
+                  <option value="ثانوي">ثانوي</option>
+                  <option value="أساسي وثانوي">أساسي وثانوي</option>
+                </select>
+              </div>
+              <span class="toolbar-count" id="schoolsCount">0 مدرسة</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-hover" id="schoolsTable">
+                <thead>
+                  <tr>
+                    <th>الرمز</th>
+                    <th>اسم المدرسة</th>
+                    <th>النوع</th>
+                    <th>المرحلة</th>
+                    <th>المديرية</th>
+                    <th>المدير</th>
+                    <th class="num">الطلاب</th>
+                    <th class="num">المعلمون</th>
+                    <th>الحالة</th>
+                    <th class="actions-col">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="schoolsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="schoolsEmpty" hidden>
+              <svg class="icon icon-xl"><use href="#i-school"/></svg>
+              <h4>لا توجد مدارس مطابقة</h4>
+              <p>جرّب تغيير معايير البحث أو أضف مدرسة جديدة.</p>
+            </div>
+            <div class="pagination" id="schoolsPagination"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [الموجه] تفاصيل المدرسة
+             ============================================================ -->
+        <section class="page" data-page="school-details" data-roles="supervisor" hidden>
+          <div class="page-header">
+            <div class="page-header-with-back">
+              <button type="button" class="icon-btn icon-btn-outline" id="backToSchools" aria-label="رجوع إلى المدارس">
+                <svg class="icon"><use href="#i-arrow-right"/></svg>
+              </button>
+              <div>
+                <h2 class="page-title" id="sdName">اسم المدرسة</h2>
+                <p class="page-subtitle">
+                  <span class="badge" id="sdType">—</span>
+                  <span class="meta-sep">•</span>
+                  <svg class="icon icon-xs"><use href="#i-map-pin"/></svg> <span id="sdLocation">—</span>
+                  <span class="meta-sep">•</span>
+                  الرمز: <span id="sdCode" dir="ltr">—</span>
+                </p>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" id="sdPrintBtn">
+                <svg class="icon"><use href="#i-print"/></svg> طباعة
+              </button>
+              <button type="button" class="btn btn-primary" id="sdEditBtn">
+                <svg class="icon"><use href="#i-edit"/></svg> تعديل المدرسة
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid stats-grid-4">
+            <article class="stat-card" data-tone="info">
+              <div class="stat-icon"><svg class="icon"><use href="#i-student"/></svg></div>
+              <div class="stat-body"><span class="stat-label">الطلاب</span><strong class="stat-value" id="sdStudents">0</strong></div>
+            </article>
+            <article class="stat-card" data-tone="accent">
+              <div class="stat-icon"><svg class="icon"><use href="#i-teacher"/></svg></div>
+              <div class="stat-body"><span class="stat-label">المعلمون</span><strong class="stat-value" id="sdTeachers">0</strong></div>
+            </article>
+            <article class="stat-card" data-tone="neutral">
+              <div class="stat-icon"><svg class="icon"><use href="#i-briefcase"/></svg></div>
+              <div class="stat-body"><span class="stat-label">الموظفون</span><strong class="stat-value" id="sdStaff">0</strong></div>
+            </article>
+            <article class="stat-card" data-tone="success">
+              <div class="stat-icon"><svg class="icon"><use href="#i-calendar-check"/></svg></div>
+              <div class="stat-body"><span class="stat-label">نسبة الحضور</span><strong class="stat-value" id="sdAttendance">0%</strong></div>
+            </article>
+          </div>
+
+          <div class="grid grid-1-2">
+            <article class="card">
+              <div class="card-header"><h3 class="card-title">مدير المدرسة</h3></div>
+              <div class="card-body">
+                <div class="profile-mini" id="sdPrincipal">
+                  <!-- بيانات المدير تُولَّد عبر app.js -->
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-header"><h3 class="card-title">بيانات المدرسة</h3></div>
+              <div class="card-body">
+                <dl class="info-list" id="sdInfo">
+                  <!-- تُولَّد عبر app.js -->
+                </dl>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card">
+              <div class="card-header"><h3 class="card-title">الطلاب حسب الصف</h3></div>
+              <div class="card-body">
+                <div class="chart-box" id="sdChartClasses" role="img" aria-label="توزيع الطلاب حسب الصف"></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-header"><h3 class="card-title">متوسط الدرجات حسب المادة</h3></div>
+              <div class="card-body">
+                <div class="chart-box" id="sdChartSubjects" role="img" aria-label="متوسط الدرجات حسب المادة"></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">الكادر والطلاب</h3>
+              <div class="flex items-center gap-2" style="flex-wrap:wrap">
+                <div class="tabs tabs-sm" role="tablist" id="sdTabs">
+                  <button type="button" class="tab active" role="tab" data-tab="teachers" aria-selected="true">المعلمون</button>
+                  <button type="button" class="tab" role="tab" data-tab="staff" aria-selected="false">الموظفون</button>
+                  <button type="button" class="tab" role="tab" data-tab="students" aria-selected="false">الطلاب</button>
+                  <button type="button" class="tab" role="tab" data-tab="classes" aria-selected="false">الفصول</button>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="sdAddBtn">
+                  <svg class="icon"><use href="#i-plus"/></svg> <span id="sdAddBtnText">إضافة معلم</span>
+                </button>
+              </div>
+            </div>
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="sdSearch" class="form-control" placeholder="ابحث بالاسم أو رقم الحافظة...">
+              </div>
+              <span class="toolbar-count" id="sdCount">0</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead id="sdTableHead"></thead>
+                <tbody id="sdTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             [الموجه] حسابات مديري المدارس
+             ============================================================ -->
+        <section class="page" data-page="principals" data-roles="supervisor" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">حسابات مديري المدارس</h2>
+              <p class="page-subtitle">إنشاء الحسابات وتعطيلها وإعادة تعيين كلمات المرور</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-primary" id="addPrincipalBtn">
+                <svg class="icon"><use href="#i-plus"/></svg> إضافة مدير
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="principalsSearch" class="form-control" placeholder="ابحث بالاسم أو اسم المستخدم أو رقم الحافظة...">
+              </div>
+              <div class="toolbar-filters">
+                <select id="principalsFilterStatus" class="form-control form-select" aria-label="تصفية حسب الحالة">
+                  <option value="">كل الحالات</option>
+                  <option value="active">نشط</option>
+                  <option value="disabled">معطّل</option>
+                </select>
+              </div>
+              <span class="toolbar-count" id="principalsCount">0 حساب</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>المدير</th>
+                    <th>اسم المستخدم</th>
+                    <th>رقم الحافظة</th>
+                    <th>المدرسة</th>
+                    <th>الهاتف</th>
+                    <th>آخر دخول</th>
+                    <th>الحالة</th>
+                    <th class="actions-col">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="principalsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="principalsEmpty" hidden>
+              <svg class="icon icon-xl"><use href="#i-user-tie"/></svg>
+              <h4>لا توجد حسابات</h4>
+              <p>أضف حساباً لمدير مدرسة للبدء.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [الموجه] الإحصائيات والتقارير العامة
+             ============================================================ -->
+        <section class="page" data-page="reports" data-roles="supervisor" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">الإحصائيات والتقارير العامة</h2>
+              <p class="page-subtitle">تقارير قابلة للتصفية حسب المدرسة والمديرية والفترة</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" id="exportReportBtn">
+                <svg class="icon"><use href="#i-excel"/></svg> تصدير CSV
+              </button>
+              <button type="button" class="btn btn-outline" id="printReportBtn">
+                <svg class="icon"><use href="#i-print"/></svg> طباعة
+              </button>
+            </div>
+          </div>
+
+          <div class="card filter-card">
+            <form id="reportFilters" class="filter-grid" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="reportType">نوع التقرير</label>
+                <select id="reportType" class="form-control form-select">
+                  <option value="summary">ملخص عام للمدارس</option>
+                  <option value="students">إحصائية الطلاب</option>
+                  <option value="teachers">إحصائية المعلمين والموظفين</option>
+                  <option value="attendance">تقرير الحضور والغياب</option>
+                  <option value="grades">تقرير التحصيل الدراسي</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reportDistrict">المديرية</label>
+                <select id="reportDistrict" class="form-control form-select">
+                  <option value="">كل المديريات</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reportSchool">المدرسة</label>
+                <select id="reportSchool" class="form-control form-select">
+                  <option value="">كل المدارس</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reportFrom">من تاريخ</label>
+                <input type="date" id="reportFrom" class="form-control">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reportTo">إلى تاريخ</label>
+                <input type="date" id="reportTo" class="form-control">
+              </div>
+              <div class="form-group form-group-action">
+                <button type="submit" class="btn btn-primary btn-block" id="generateReportBtn">
+                  <svg class="icon"><use href="#i-filter"/></svg> عرض التقرير
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="stats-grid stats-grid-4" id="reportSummary">
+            <article class="stat-card stat-card-compact" data-tone="primary">
+              <div class="stat-body"><span class="stat-label">المدارس</span><strong class="stat-value" id="rsSchools">0</strong></div>
+            </article>
+            <article class="stat-card stat-card-compact" data-tone="info">
+              <div class="stat-body"><span class="stat-label">الطلاب</span><strong class="stat-value" id="rsStudents">0</strong></div>
+            </article>
+            <article class="stat-card stat-card-compact" data-tone="success">
+              <div class="stat-body"><span class="stat-label">نسبة الحضور</span><strong class="stat-value" id="rsAttendance">0%</strong></div>
+            </article>
+            <article class="stat-card stat-card-compact" data-tone="warning">
+              <div class="stat-body"><span class="stat-label">نسبة النجاح</span><strong class="stat-value" id="rsPassRate">0%</strong></div>
+            </article>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card">
+              <div class="card-header"><h3 class="card-title" id="reportChartTitle1">مقارنة المدارس</h3></div>
+              <div class="card-body"><div class="chart-box" id="reportChart1"></div></div>
+            </article>
+            <article class="card">
+              <div class="card-header"><h3 class="card-title" id="reportChartTitle2">التوزيع</h3></div>
+              <div class="card-body"><div class="chart-box" id="reportChart2"></div></div>
+            </article>
+          </div>
+
+          <article class="card printable" id="reportPrintArea">
+            <div class="print-header">
+              <div>
+                <strong>الجمهورية اليمنية</strong>
+                <span>وزارة التربية والتعليم</span>
+                <span>مكتب التوجيه التربوي</span>
+              </div>
+              <div class="print-header-center">
+                <h3 id="reportOutputTitle">ملخص عام للمدارس</h3>
+                <span id="reportOutputMeta">—</span>
+              </div>
+              <div class="print-header-end">
+                <span>التاريخ: <span id="reportPrintDate">—</span></span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-striped" id="reportOutputTable">
+                <thead id="reportOutputHead"></thead>
+                <tbody id="reportOutputBody"></tbody>
+                <tfoot id="reportOutputFoot"></tfoot>
+              </table>
+            </div>
+            <div class="empty-state" id="reportEmpty" hidden>
+              <svg class="icon icon-xl"><use href="#i-file"/></svg>
+              <h4>لا توجد بيانات</h4>
+              <p>لا توجد بيانات مطابقة للمعايير المحددة.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             [الموجه] سجل العمليات
+             ============================================================ -->
+        <section class="page" data-page="audit-log" data-roles="supervisor" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">سجل العمليات</h2>
+              <p class="page-subtitle">تتبّع كل عمليات الإضافة والتعديل والحذف والدخول في النظام</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" id="exportAuditBtn">
+                <svg class="icon"><use href="#i-download"/></svg> تصدير
+              </button>
+              <button type="button" class="btn btn-danger-outline" id="clearAuditBtn">
+                <svg class="icon"><use href="#i-trash"/></svg> مسح السجل
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="auditSearch" class="form-control" placeholder="ابحث في التفاصيل...">
+              </div>
+              <div class="toolbar-filters">
+                <select id="auditFilterAction" class="form-control form-select" aria-label="نوع العملية">
+                  <option value="">كل العمليات</option>
+                  <option value="login">تسجيل دخول</option>
+                  <option value="logout">تسجيل خروج</option>
+                  <option value="create">إضافة</option>
+                  <option value="update">تعديل</option>
+                  <option value="delete">حذف</option>
+                  <option value="attendance">حضور</option>
+                  <option value="grades">درجات</option>
+                  <option value="backup">نسخ احتياطي</option>
+                  <option value="system">نظام</option>
+                </select>
+                <select id="auditFilterUser" class="form-control form-select" aria-label="المستخدم">
+                  <option value="">كل المستخدمين</option>
+                </select>
+                <input type="date" id="auditFilterDate" class="form-control" aria-label="التاريخ">
+              </div>
+              <span class="toolbar-count" id="auditCount">0 عملية</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>التاريخ والوقت</th>
+                    <th>المستخدم</th>
+                    <th>الدور</th>
+                    <th>العملية</th>
+                    <th>القسم</th>
+                    <th>التفاصيل</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="auditEmpty" hidden>
+              <svg class="icon icon-xl"><use href="#i-history"/></svg>
+              <h4>السجل فارغ</h4>
+              <p>لم تُسجَّل أي عمليات مطابقة.</p>
+            </div>
+            <div class="pagination" id="auditPagination"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [مدير المدرسة] لوحة المدرسة
+             ============================================================ -->
+        <section class="page" data-page="school-dashboard" data-roles="principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">مرحباً، <span id="schoolWelcomeName">—</span></h2>
+              <p class="page-subtitle"><span id="schoolDashName">—</span> • العام الدراسي <span class="academic-year">1447-1448هـ</span></p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" data-goto="attendance">
+                <svg class="icon"><use href="#i-calendar-check"/></svg> تحضير اليوم
+              </button>
+              <button type="button" class="btn btn-primary" data-goto="students" data-action="add">
+                <svg class="icon"><use href="#i-plus"/></svg> طالب جديد
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card" data-tone="info">
+              <div class="stat-icon"><svg class="icon"><use href="#i-student"/></svg></div>
+              <div class="stat-body"><span class="stat-label">الطلاب</span><strong class="stat-value" id="sStatStudents">0</strong><span class="stat-meta" id="sStatStudentsMeta">—</span></div>
+            </article>
+            <article class="stat-card" data-tone="accent">
+              <div class="stat-icon"><svg class="icon"><use href="#i-teacher"/></svg></div>
+              <div class="stat-body"><span class="stat-label">المعلمون</span><strong class="stat-value" id="sStatTeachers">0</strong><span class="stat-meta" id="sStatTeachersMeta">—</span></div>
+            </article>
+            <article class="stat-card" data-tone="neutral">
+              <div class="stat-icon"><svg class="icon"><use href="#i-briefcase"/></svg></div>
+              <div class="stat-body"><span class="stat-label">الموظفون</span><strong class="stat-value" id="sStatStaff">0</strong><span class="stat-meta" id="sStatStaffMeta">—</span></div>
+            </article>
+            <article class="stat-card" data-tone="primary">
+              <div class="stat-icon"><svg class="icon"><use href="#i-layers"/></svg></div>
+              <div class="stat-body"><span class="stat-label">الفصول</span><strong class="stat-value" id="sStatClasses">0</strong><span class="stat-meta" id="sStatClassesMeta">—</span></div>
+            </article>
+            <article class="stat-card" data-tone="success">
+              <div class="stat-icon"><svg class="icon"><use href="#i-calendar-check"/></svg></div>
+              <div class="stat-body"><span class="stat-label">حضور اليوم</span><strong class="stat-value" id="sStatToday">—</strong><span class="stat-meta" id="sStatTodayMeta">لم يُسجَّل بعد</span></div>
+            </article>
+            <article class="stat-card" data-tone="warning">
+              <div class="stat-icon"><svg class="icon"><use href="#i-award"/></svg></div>
+              <div class="stat-body"><span class="stat-label">متوسط الدرجات</span><strong class="stat-value" id="sStatAvg">0</strong><span class="stat-meta">من 100</span></div>
+            </article>
+          </div>
+
+          <div class="grid grid-3-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">نسبة الحضور خلال الأيام الأخيرة</h3>
+                  <p class="card-subtitle">على مستوى المدرسة</p>
+                </div>
+              </div>
+              <div class="card-body"><div class="chart-box chart-box-lg" id="chartSchoolAttendance"></div></div>
+            </article>
+            <article class="card">
+              <div class="card-header"><h3 class="card-title">إجراءات سريعة</h3></div>
+              <div class="card-body">
+                <div class="quick-actions">
+                  <button type="button" class="quick-action" data-goto="attendance">
+                    <svg class="icon"><use href="#i-calendar-check"/></svg><span>تسجيل الحضور</span>
+                  </button>
+                  <button type="button" class="quick-action" data-goto="grades">
+                    <svg class="icon"><use href="#i-award"/></svg><span>رصد الدرجات</span>
+                  </button>
+                  <button type="button" class="quick-action" data-goto="teachers" data-action="add">
+                    <svg class="icon"><use href="#i-teacher"/></svg><span>إضافة معلم</span>
+                  </button>
+                  <button type="button" class="quick-action" data-goto="school-reports">
+                    <svg class="icon"><use href="#i-print"/></svg><span>طباعة كشف</span>
+                  </button>
+                  <button type="button" class="quick-action" data-goto="classes">
+                    <svg class="icon"><use href="#i-layers"/></svg><span>الفصول</span>
+                  </button>
+                  <button type="button" class="quick-action" data-goto="backup">
+                    <svg class="icon"><use href="#i-database"/></svg><span>نسخة احتياطية</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card">
+              <div class="card-header"><h3 class="card-title">الطلاب حسب الفصل</h3></div>
+              <div class="card-body"><div class="chart-box" id="chartClassDistribution"></div></div>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <h3 class="card-title"><svg class="icon icon-sm text-warning"><use href="#i-star"/></svg> المتفوقون</h3>
+              </div>
+              <div class="card-body card-body-flush"><ul class="rank-list" id="topStudents"></ul></div>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <h3 class="card-title"><svg class="icon icon-sm text-danger"><use href="#i-alert"/></svg> تنبيهات المدرسة</h3>
+                <span class="badge badge-danger" id="schoolAlertsCount">0</span>
+              </div>
+              <div class="card-body card-body-flush"><ul class="alert-list" id="schoolAlerts"></ul></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [مدير المدرسة] المعلمون
+             ============================================================ -->
+        <section class="page" data-page="teachers" data-roles="principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">إدارة المعلمين</h2>
+              <p class="page-subtitle">بيانات المعلمين وتخصصاتهم والمواد المسندة لهم</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" id="exportTeachersBtn">
+                <svg class="icon"><use href="#i-excel"/></svg> تصدير CSV
+              </button>
+              <button type="button" class="btn btn-primary" id="addTeacherBtn">
+                <svg class="icon"><use href="#i-plus"/></svg> إضافة معلم
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="teachersSearch" class="form-control" placeholder="ابحث بالاسم أو رقم الحافظة أو الهاتف...">
+              </div>
+              <div class="toolbar-filters">
+                <select id="teachersFilterSubject" class="form-control form-select" aria-label="التخصص">
+                  <option value="">كل التخصصات</option>
+                </select>
+                <select id="teachersFilterStatus" class="form-control form-select" aria-label="الحالة">
+                  <option value="">كل الحالات</option>
+                  <option value="active">على رأس العمل</option>
+                  <option value="leave">إجازة</option>
+                  <option value="transferred">منقول</option>
+                </select>
+              </div>
+              <span class="toolbar-count" id="teachersCount">0 معلم</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>المعلم</th>
+                    <th>رقم الحافظة</th>
+                    <th>التخصص</th>
+                    <th>المؤهل</th>
+                    <th>الهاتف</th>
+                    <th class="num">الحصص</th>
+                    <th>تاريخ التعيين</th>
+                    <th>الحالة</th>
+                    <th class="actions-col">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="teachersTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="teachersEmpty" hidden>
+              <svg class="icon icon-xl"><use href="#i-teacher"/></svg>
+              <h4>لا يوجد معلمون</h4>
+              <p>أضف أول معلم لمدرستك.</p>
+            </div>
+            <div class="pagination" id="teachersPagination"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [مدير المدرسة] الموظفون
+             ============================================================ -->
+        <section class="page" data-page="staff" data-roles="principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">إدارة الموظفين</h2>
+              <p class="page-subtitle">الوكلاء والإداريون والأمن والخدمات وغيرهم</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" id="exportStaffBtn">
+                <svg class="icon"><use href="#i-excel"/></svg> تصدير CSV
+              </button>
+              <button type="button" class="btn btn-primary" id="addStaffBtn">
+                <svg class="icon"><use href="#i-plus"/></svg> إضافة موظف
+              </button>
+            </div>
+          </div>
+          <div class="chips" id="staffJobChips">
+            <!-- شرائح المسميات الوظيفية تُولَّد عبر app.js -->
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="staffSearch" class="form-control" placeholder="ابحث بالاسم أو رقم الحافظة...">
+              </div>
+              <div class="toolbar-filters">
+                <select id="staffFilterJob" class="form-control form-select" aria-label="المسمى الوظيفي">
+                  <option value="">كل المسميات</option>
+                  <option value="وكيل المدرسة">وكيل المدرسة</option>
+                  <option value="وكيل شؤون الطلاب">وكيل شؤون الطلاب</option>
+                  <option value="إداري">إداري</option>
+                  <option value="سكرتير">سكرتير</option>
+                  <option value="أمين صندوق">أمين صندوق</option>
+                  <option value="أمين مكتبة">أمين مكتبة</option>
+                  <option value="مشرف مختبر">مشرف مختبر</option>
+                  <option value="أخصائي اجتماعي">أخصائي اجتماعي</option>
+                  <option value="حارس أمن">حارس أمن</option>
+                  <option value="عامل نظافة">عامل نظافة</option>
+                </select>
+              </div>
+              <span class="toolbar-count" id="staffCount">0 موظف</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>الموظف</th>
+                    <th>رقم الحافظة</th>
+                    <th>المسمى الوظيفي</th>
+                    <th>الهاتف</th>
+                    <th>الدوام</th>
+                    <th>تاريخ التعيين</th>
+                    <th>الحالة</th>
+                    <th class="actions-col">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="staffTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="staffEmpty" hidden>
+              <svg class="icon icon-xl"><use href="#i-briefcase"/></svg>
+              <h4>لا يوجد موظفون</h4>
+              <p>أضف موظفاً جديداً.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [مدير المدرسة] الطلاب
+             ============================================================ -->
+        <section class="page" data-page="students" data-roles="principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">إدارة الطلاب</h2>
+              <p class="page-subtitle">قيد الطلاب وتوزيعهم على الفصول وبيانات أولياء الأمور</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" id="exportStudentsBtn">
+                <svg class="icon"><use href="#i-excel"/></svg> تصدير CSV
+              </button>
+              <button type="button" class="btn btn-primary" id="addStudentBtn">
+                <svg class="icon"><use href="#i-plus"/></svg> إضافة طالب
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="studentsSearch" class="form-control" placeholder="ابحث بالاسم أو رقم الحافظة أو رقم القيد...">
+              </div>
+              <div class="toolbar-filters">
+                <select id="studentsFilterClass" class="form-control form-select" aria-label="الفصل">
+                  <option value="">كل الفصول</option>
+                </select>
+                <select id="studentsFilterStatus" class="form-control form-select" aria-label="الحالة">
+                  <option value="">كل الحالات</option>
+                  <option value="active">منتظم</option>
+                  <option value="transferred">منقول</option>
+                  <option value="withdrawn">منسحب</option>
+                </select>
+              </div>
+              <span class="toolbar-count" id="studentsCount">0 طالب</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>رقم القيد</th>
+                    <th>الطالب</th>
+                    <th>رقم الحافظة</th>
+                    <th>الفصل</th>
+                    <th>تاريخ الميلاد</th>
+                    <th>ولي الأمر</th>
+                    <th>هاتف ولي الأمر</th>
+                    <th>الحضور</th>
+                    <th>الحالة</th>
+                    <th class="actions-col">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="studentsEmpty" hidden>
+              <svg class="icon icon-xl"><use href="#i-student"/></svg>
+              <h4>لا يوجد طلاب</h4>
+              <p>لا يوجد طلاب مطابقون للبحث.</p>
+            </div>
+            <div class="pagination" id="studentsPagination"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [مدير المدرسة] الفصول والمواد
+             ============================================================ -->
+        <section class="page" data-page="classes" data-roles="principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">الفصول والمواد الدراسية</h2>
+              <p class="page-subtitle">تنظيم الصفوف والشعب وإسناد المواد للمعلمين</p>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" id="classesTabs">
+            <button type="button" class="tab active" role="tab" data-tab="classes-panel" aria-selected="true">
+              <svg class="icon icon-sm"><use href="#i-layers"/></svg> الفصول
+            </button>
+            <button type="button" class="tab" role="tab" data-tab="subjects-panel" aria-selected="false">
+              <svg class="icon icon-sm"><use href="#i-book"/></svg> المواد الدراسية
+            </button>
+          </div>
+
+          <div class="tab-panel active" id="classes-panel" role="tabpanel">
+            <div class="section-bar">
+              <span class="toolbar-count" id="classesCount">0 فصل</span>
+              <button type="button" class="btn btn-primary" id="addClassBtn">
+                <svg class="icon"><use href="#i-plus"/></svg> إضافة فصل
+              </button>
+            </div>
+            <div class="class-grid" id="classesGrid">
+              <!-- بطاقات الفصول تُولَّد عبر app.js -->
+            </div>
+            <div class="empty-state" id="classesEmpty" hidden>
+              <svg class="icon icon-xl"><use href="#i-layers"/></svg>
+              <h4>لا توجد فصول</h4>
+              <p>أضف أول فصل دراسي.</p>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="subjects-panel" role="tabpanel" hidden>
+            <div class="section-bar">
+              <span class="toolbar-count" id="subjectsCount">0 مادة</span>
+              <button type="button" class="btn btn-primary" id="addSubjectBtn">
+                <svg class="icon"><use href="#i-plus"/></svg> إضافة مادة
+              </button>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>الرمز</th>
+                      <th>اسم المادة</th>
+                      <th>الصفوف</th>
+                      <th class="num">الحصص الأسبوعية</th>
+                      <th class="num">الدرجة العظمى</th>
+                      <th class="num">درجة النجاح</th>
+                      <th>المعلم المسند</th>
+                      <th class="actions-col">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="subjectsTableBody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state" id="subjectsEmpty" hidden>
+                <svg class="icon icon-xl"><use href="#i-book"/></svg>
+                <h4>لا توجد مواد</h4>
+                <p>أضف المواد الدراسية للمدرسة.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [مدير المدرسة] الحضور والغياب
+             ============================================================ -->
+        <section class="page" data-page="attendance" data-roles="principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">تسجيل الحضور والغياب</h2>
+              <p class="page-subtitle">اختر الفصل والتاريخ ثم حدّد حالة كل طالب</p>
+            </div>
+          </div>
+
+          <div class="card filter-card">
+            <form id="attendanceFilters" class="filter-grid filter-grid-4" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="attendanceClass">الفصل</label>
+                <select id="attendanceClass" class="form-control form-select" required>
+                  <option value="">اختر الفصل</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="attendanceDate">التاريخ</label>
+                <input type="date" id="attendanceDate" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="attendanceHijri">التاريخ الهجري</label>
+                <input type="text" id="attendanceHijri" class="form-control" readonly tabindex="-1">
+              </div>
+              <div class="form-group form-group-action">
+                <button type="submit" class="btn btn-primary btn-block" id="loadAttendanceBtn">
+                  <svg class="icon"><use href="#i-refresh"/></svg> عرض الكشف
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="attendanceWorkspace" hidden>
+            <div class="attendance-summary" id="attendanceSummary">
+              <div class="att-pill" data-status="present">
+                <svg class="icon"><use href="#i-check-circle"/></svg>
+                <span>حاضر</span><strong id="attCountPresent">0</strong>
+              </div>
+              <div class="att-pill" data-status="absent">
+                <svg class="icon"><use href="#i-x-circle"/></svg>
+                <span>غائب</span><strong id="attCountAbsent">0</strong>
+              </div>
+              <div class="att-pill" data-status="late">
+                <svg class="icon"><use href="#i-clock"/></svg>
+                <span>متأخر</span><strong id="attCountLate">0</strong>
+              </div>
+              <div class="att-pill" data-status="excused">
+                <svg class="icon"><use href="#i-info"/></svg>
+                <span>بعذر</span><strong id="attCountExcused">0</strong>
+              </div>
+              <div class="att-rate">
+                <span>نسبة الحضور</span>
+                <strong id="attRate">0%</strong>
+                <div class="progress"><span class="progress-bar" id="attRateBar" style="width:0%"></span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="toolbar">
+                <div class="search-box">
+                  <svg class="icon"><use href="#i-search"/></svg>
+                  <input type="search" id="attendanceSearch" class="form-control" placeholder="ابحث عن طالب في الكشف...">
+                </div>
+                <div class="toolbar-filters">
+                  <button type="button" class="btn btn-success-soft btn-sm" id="markAllPresent">
+                    <svg class="icon"><use href="#i-check"/></svg> الكل حاضر
+                  </button>
+                  <button type="button" class="btn btn-danger-soft btn-sm" id="markAllAbsent">
+                    <svg class="icon"><use href="#i-close"/></svg> الكل غائب
+                  </button>
+                </div>
+                <span class="save-state" id="attendanceSaveState" data-state="idle">لا توجد تغييرات</span>
+              </div>
+              <ul class="attendance-list" id="attendanceList">
+                <!-- صفوف الطلاب تُولَّد عبر app.js -->
+              </ul>
+              <div class="card-footer card-footer-sticky">
+                <span class="muted" id="attendanceFooterInfo">—</span>
+                <button type="button" class="btn btn-primary" id="saveAttendanceBtn">
+                  <svg class="icon"><use href="#i-check"/></svg> حفظ الحضور
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-state empty-state-card" id="attendanceEmpty">
+            <svg class="icon icon-xl"><use href="#i-calendar-check"/></svg>
+            <h4>اختر فصلاً وتاريخاً</h4>
+            <p>سيظهر كشف الطلاب هنا لتسجيل الحضور والغياب.</p>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [مدير المدرسة] رصد الدرجات
+             ============================================================ -->
+        <section class="page" data-page="grades" data-roles="principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">رصد الدرجات</h2>
+              <p class="page-subtitle">اختر الفصل والمادة والفصل الدراسي ثم أدخل الدرجات</p>
+            </div>
+          </div>
+
+          <div class="card filter-card">
+            <form id="gradesFilters" class="filter-grid filter-grid-4" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="gradesClass">الفصل</label>
+                <select id="gradesClass" class="form-control form-select" required>
+                  <option value="">اختر الفصل</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="gradesSubject">المادة</label>
+                <select id="gradesSubject" class="form-control form-select" required>
+                  <option value="">اختر المادة</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="gradesTerm">الفصل الدراسي</label>
+                <select id="gradesTerm" class="form-control form-select" required>
+                  <option value="1">الفصل الدراسي الأول</option>
+                  <option value="2">الفصل الدراسي الثاني</option>
+                </select>
+              </div>
+              <div class="form-group form-group-action">
+                <button type="submit" class="btn btn-primary btn-block" id="loadGradesBtn">
+                  <svg class="icon"><use href="#i-refresh"/></svg> عرض الكشف
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="gradesWorkspace" hidden>
+            <div class="stats-grid stats-grid-4" id="gradesStats">
+              <article class="stat-card stat-card-compact" data-tone="primary">
+                <div class="stat-body"><span class="stat-label">متوسط الفصل</span><strong class="stat-value" id="gStatAvg">0</strong></div>
+              </article>
+              <article class="stat-card stat-card-compact" data-tone="success">
+                <div class="stat-body"><span class="stat-label">أعلى درجة</span><strong class="stat-value" id="gStatMax">0</strong></div>
+              </article>
+              <article class="stat-card stat-card-compact" data-tone="danger">
+                <div class="stat-body"><span class="stat-label">أدنى درجة</span><strong class="stat-value" id="gStatMin">0</strong></div>
+              </article>
+              <article class="stat-card stat-card-compact" data-tone="info">
+                <div class="stat-body"><span class="stat-label">نسبة النجاح</span><strong class="stat-value" id="gStatPass">0%</strong></div>
+              </article>
+            </div>
+
+            <div class="card">
+              <div class="toolbar">
+                <div class="grade-legend">
+                  <span>توزيع الدرجة:</span>
+                  <span class="badge">المحصلة <b id="gMaxWork">40</b></span>
+                  <span class="badge">الاختبار <b id="gMaxExam">60</b></span>
+                  <span class="badge badge-primary">المجموع <b id="gMaxTotal">100</b></span>
+                </div>
+                <span class="save-state" id="gradesSaveState" data-state="idle">لا توجد تغييرات</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table grades-table">
+                  <thead>
+                    <tr>
+                      <th class="num">م</th>
+                      <th>اسم الطالب</th>
+                      <th class="num">المحصلة (40)</th>
+                      <th class="num">الاختبار (60)</th>
+                      <th class="num">المجموع (100)</th>
+                      <th>التقدير</th>
+                      <th>النتيجة</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gradesTableBody"></tbody>
+                </table>
+              </div>
+              <div class="card-footer card-footer-sticky">
+                <span class="muted">تُحفظ الدرجات محلياً على الجهاز. استخدم Tab للتنقل بين الحقول.</span>
+                <button type="button" class="btn btn-primary" id="saveGradesBtn">
+                  <svg class="icon"><use href="#i-check"/></svg> حفظ الدرجات
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-state empty-state-card" id="gradesEmpty">
+            <svg class="icon icon-xl"><use href="#i-award"/></svg>
+            <h4>اختر الفصل والمادة</h4>
+            <p>سيظهر كشف الدرجات هنا لإدخال الدرجات وتعديلها.</p>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [مدير المدرسة] التقارير والكشوفات
+             ============================================================ -->
+        <section class="page" data-page="school-reports" data-roles="principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">التقارير والكشوفات</h2>
+              <p class="page-subtitle">كشوفات قابلة للطباعة والتصدير</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-outline" id="exportSchoolReportBtn">
+                <svg class="icon"><use href="#i-excel"/></svg> تصدير CSV
+              </button>
+              <button type="button" class="btn btn-outline" id="printSchoolReportBtn">
+                <svg class="icon"><use href="#i-print"/></svg> طباعة
+              </button>
+            </div>
+          </div>
+
+          <div class="report-types" id="schoolReportTypes" role="radiogroup" aria-label="نوع الكشف">
+            <label class="report-type">
+              <input type="radio" name="schoolReportType" value="students-list" checked>
+              <span class="report-type-body"><svg class="icon"><use href="#i-student"/></svg><strong>كشف الطلاب</strong><small>أسماء الطلاب حسب الفصل</small></span>
+            </label>
+            <label class="report-type">
+              <input type="radio" name="schoolReportType" value="grades-sheet">
+              <span class="report-type-body"><svg class="icon"><use href="#i-award"/></svg><strong>كشف الدرجات</strong><small>درجات الفصل في كل المواد</small></span>
+            </label>
+            <label class="report-type">
+              <input type="radio" name="schoolReportType" value="absence-report">
+              <span class="report-type-body"><svg class="icon"><use href="#i-calendar-check"/></svg><strong>تقرير الغياب</strong><small>غياب الطلاب خلال فترة</small></span>
+            </label>
+            <label class="report-type">
+              <input type="radio" name="schoolReportType" value="teachers-list">
+              <span class="report-type-body"><svg class="icon"><use href="#i-teacher"/></svg><strong>كشف المعلمين</strong><small>المعلمون والتخصصات</small></span>
+            </label>
+            <label class="report-type">
+              <input type="radio" name="schoolReportType" value="staff-list">
+              <span class="report-type-body"><svg class="icon"><use href="#i-briefcase"/></svg><strong>كشف الموظفين</strong><small>الموظفون والمسميات</small></span>
+            </label>
+          </div>
+
+          <div class="card filter-card">
+            <form id="schoolReportFilters" class="filter-grid filter-grid-4" novalidate>
+              <div class="form-group" id="srClassGroup">
+                <label class="form-label" for="schoolReportClass">الفصل</label>
+                <select id="schoolReportClass" class="form-control form-select">
+                  <option value="">كل الفصول</option>
+                </select>
+              </div>
+              <div class="form-group" id="srTermGroup">
+                <label class="form-label" for="schoolReportTerm">الفصل الدراسي</label>
+                <select id="schoolReportTerm" class="form-control form-select">
+                  <option value="1">الأول</option>
+                  <option value="2">الثاني</option>
+                </select>
+              </div>
+              <div class="form-group" id="srFromGroup">
+                <label class="form-label" for="schoolReportFrom">من تاريخ</label>
+                <input type="date" id="schoolReportFrom" class="form-control">
+              </div>
+              <div class="form-group" id="srToGroup">
+                <label class="form-label" for="schoolReportTo">إلى تاريخ</label>
+                <input type="date" id="schoolReportTo" class="form-control">
+              </div>
+              <div class="form-group form-group-action">
+                <button type="submit" class="btn btn-primary btn-block" id="generateSchoolReportBtn">
+                  <svg class="icon"><use href="#i-file"/></svg> إنشاء الكشف
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <article class="card printable" id="schoolReportPrintArea">
+            <div class="print-header">
+              <div>
+                <strong>الجمهورية اليمنية</strong>
+                <span>وزارة التربية والتعليم</span>
+                <span id="srSchoolName">—</span>
+              </div>
+              <div class="print-header-center">
+                <h3 id="srTitle">كشف الطلاب</h3>
+                <span id="srMeta">—</span>
+              </div>
+              <div class="print-header-end">
+                <span>التاريخ: <span id="srDate">—</span></span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table-striped table-bordered">
+                <thead id="srHead"></thead>
+                <tbody id="srBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="srEmpty">
+              <svg class="icon icon-xl"><use href="#i-file"/></svg>
+              <h4>لم يتم إنشاء كشف بعد</h4>
+              <p>اختر نوع الكشف والمعايير ثم اضغط "إنشاء الكشف".</p>
+            </div>
+            <div class="print-signatures">
+              <div><span>مسؤول الشؤون</span><i></i></div>
+              <div><span>وكيل المدرسة</span><i></i></div>
+              <div><span>مدير المدرسة</span><i></i></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             [مدير المدرسة] النسخ الاحتياطي
+             ============================================================ -->
+        <section class="page" data-page="backup" data-roles="principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">النسخ الاحتياطي</h2>
+              <p class="page-subtitle">احفظ نسخة من بيانات مدرستك أو استعدها من ملف JSON</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card backup-card">
+              <div class="backup-icon" data-tone="primary"><svg class="icon icon-lg"><use href="#i-download"/></svg></div>
+              <h3>تصدير البيانات</h3>
+              <p>تنزيل ملف JSON يحتوي على كل بيانات المدرسة: المعلمين، الموظفين، الطلاب، الفصول، المواد، الحضور، والدرجات.</p>
+              <ul class="backup-contents" id="backupContents">
+                <!-- إحصائية محتوى النسخة -->
+              </ul>
+              <button type="button" class="btn btn-primary btn-block" id="exportBackupBtn">
+                <svg class="icon"><use href="#i-download"/></svg> تنزيل النسخة الاحتياطية
+              </button>
+              <p class="muted small" id="lastBackupInfo">لم يتم أخذ نسخة احتياطية بعد.</p>
+            </article>
+
+            <article class="card backup-card">
+              <div class="backup-icon" data-tone="accent"><svg class="icon icon-lg"><use href="#i-upload"/></svg></div>
+              <h3>استيراد البيانات</h3>
+              <p>استعادة بيانات المدرسة من ملف نسخة احتياطية سابق. سيتم استبدال البيانات الحالية للمدرسة.</p>
+              <label class="dropzone" id="backupDropzone" for="importBackupInput">
+                <svg class="icon icon-lg"><use href="#i-upload"/></svg>
+                <strong>اسحب الملف هنا أو اضغط للاختيار</strong>
+                <small>ملف JSON فقط</small>
+                <span class="dropzone-file" id="importFileName"></span>
+              </label>
+              <input type="file" id="importBackupInput" accept=".json,application/json" class="sr-only">
+              <button type="button" class="btn btn-accent btn-block" id="importBackupBtn" disabled>
+                <svg class="icon"><use href="#i-upload"/></svg> استعادة النسخة
+              </button>
+              <div class="form-alert form-alert-warning">
+                <svg class="icon"><use href="#i-alert"/></svg>
+                <span>تأكد من أن الملف خاص بمدرستك. لا يمكن التراجع بعد الاستعادة.</span>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header"><h3 class="card-title">سجل النسخ الاحتياطي</h3></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>التاريخ</th><th>العملية</th><th>المستخدم</th><th>التفاصيل</th></tr>
+                </thead>
+                <tbody id="backupHistoryBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="backupHistoryEmpty" hidden>
+              <svg class="icon icon-xl"><use href="#i-database"/></svg>
+              <h4>لا توجد عمليات</h4>
+              <p>ستظهر هنا عمليات التصدير والاستيراد.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             [مشترك] الملف الشخصي
+             ============================================================ -->
+        <section class="page" data-page="profile" data-roles="supervisor principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">الملف الشخصي</h2>
+              <p class="page-subtitle">بياناتك الشخصية وكلمة المرور</p>
+            </div>
+          </div>
+
+          <div class="grid grid-1-2">
+            <article class="card profile-card">
+              <div class="profile-cover"></div>
+              <div class="profile-identity">
+                <span class="avatar avatar-xl" id="profileAvatar">م</span>
+                <h3 id="profileDisplayName">—</h3>
+                <span class="badge badge-primary" id="profileDisplayRole">—</span>
+              </div>
+              <dl class="info-list info-list-compact">
+                <div><dt>اسم المستخدم</dt><dd id="profileDisplayUsername" dir="ltr">—</dd></div>
+                <div><dt>المدرسة</dt><dd id="profileDisplaySchool">—</dd></div>
+                <div><dt>آخر دخول</dt><dd id="profileDisplayLastLogin">—</dd></div>
+                <div><dt>تاريخ الإنشاء</dt><dd id="profileDisplayCreated">—</dd></div>
+              </dl>
+            </article>
+
+            <div class="stack">
+              <article class="card">
+                <div class="card-header"><h3 class="card-title">البيانات الشخصية</h3></div>
+                <form id="profileForm" class="card-body form-grid" novalidate>
+                  <div class="form-group col-span-2">
+                    <label class="form-label required" for="profileFullName">الاسم الكامل</label>
+                    <input type="text" id="profileFullName" class="form-control" required minlength="6">
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label required" for="profileNationalId">رقم الحافظة</label>
+                    <div class="input-icon">
+                      <svg class="icon"><use href="#i-id"/></svg>
+                      <input type="text" id="profileNationalId" class="form-control" inputmode="numeric" dir="ltr" required>
+                    </div>
+                    <span class="form-hint" id="profileNationalIdHint">رقم الحافظة فريد ولا يتكرر.</span>
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profilePhone">رقم الهاتف</label>
+                    <div class="input-icon">
+                      <svg class="icon"><use href="#i-phone"/></svg>
+                      <input type="tel" id="profilePhone" class="form-control" dir="ltr" placeholder="77xxxxxxx">
+                    </div>
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profileEmail">البريد الإلكتروني</label>
+                    <input type="email" id="profileEmail" class="form-control" dir="ltr" placeholder="name@example.com">
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profileUsername">اسم المستخدم</label>
+                    <input type="text" id="profileUsername" class="form-control" dir="ltr" readonly>
+                    <span class="form-hint">لا يمكن تغيير اسم المستخدم.</span>
+                  </div>
+                  <div class="form-actions col-span-2">
+                    <button type="submit" class="btn btn-primary">
+                      <svg class="icon"><use href="#i-check"/></svg> حفظ البيانات
+                    </button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="card">
+                <div class="card-header"><h3 class="card-title"><svg class="icon icon-sm"><use href="#i-key"/></svg> تغيير كلمة المرور</h3></div>
+                <form id="passwordForm" class="card-body form-grid" novalidate>
+                  <div class="form-group col-span-2">
+                    <label class="form-label required" for="currentPassword">كلمة المرور الحالية</label>
+                    <input type="password" id="currentPassword" class="form-control" dir="ltr" required autocomplete="current-password">
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label required" for="newPassword">كلمة المرور الجديدة</label>
+                    <input type="password" id="newPassword" class="form-control" dir="ltr" required minlength="6" autocomplete="new-password">
+                    <div class="strength-meter" id="passwordStrength" data-level="0">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                    <span class="form-hint" id="passwordStrengthText">6 أحرف على الأقل</span>
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label required" for="confirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" id="confirmPassword" class="form-control" dir="ltr" required autocomplete="new-password">
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-actions col-span-2">
+                    <button type="submit" class="btn btn-primary">
+                      <svg class="icon"><use href="#i-key"/></svg> تحديث كلمة المرور
+                    </button>
+                  </div>
+                </form>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             [مشترك] الإعدادات وإعادة ضبط المصنع
+             ============================================================ -->
+        <section class="page" data-page="settings" data-roles="supervisor principal" hidden>
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">الإعدادات</h2>
+              <p class="page-subtitle">تفضيلات العرض ومعلومات النظام والبيانات</p>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <article class="card">
+              <div class="card-header"><h3 class="card-title"><svg class="icon icon-sm"><use href="#i-sliders"/></svg> تفضيلات العرض</h3></div>
+              <div class="card-body settings-list">
+                <div class="setting-row">
+                  <div>
+                    <strong>المظهر</strong>
+                    <small>اختر الوضع الفاتح أو الداكن أو حسب النظام</small>
+                  </div>
+                  <div class="segmented" id="themeSegmented" role="radiogroup" aria-label="المظهر">
+                    <button type="button" data-theme-value="light" role="radio">فاتح</button>
+                    <button type="button" data-theme-value="dark" role="radio">داكن</button>
+                    <button type="button" data-theme-value="system" role="radio">النظام</button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong>حجم الخط</strong>
+                    <small>تكبير أو تصغير نص الواجهة</small>
+                  </div>
+                  <div class="segmented" id="fontSizeSegmented" role="radiogroup" aria-label="حجم الخط">
+                    <button type="button" data-font-value="small" role="radio">صغير</button>
+                    <button type="button" data-font-value="medium" role="radio">متوسط</button>
+                    <button type="button" data-font-value="large" role="radio">كبير</button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong>الوضع المضغوط للجداول</strong>
+                    <small>عرض صفوف أكثر في الشاشة</small>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="compactTablesToggle">
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                  </label>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong>إشعارات النظام</strong>
+                    <small>إظهار التنبيهات المنبثقة عند الحفظ والحذف</small>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="toastsToggle" checked>
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                  </label>
+                </div>
+                <div class="setting-row">
+                  <div>
+                    <strong>عدد الصفوف في الصفحة</strong>
+                    <small>في جداول الطلاب والسجلات</small>
+                  </div>
+                  <select id="pageSizeSelect" class="form-control form-select form-control-sm">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                  </select>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header"><h3 class="card-title"><svg class="icon icon-sm"><use href="#i-info"/></svg> معلومات النظام</h3></div>
+              <div class="card-body">
+                <dl class="info-list">
+                  <div><dt>إصدار التطبيق</dt><dd class="app-version">1.0.0</dd></div>
+                  <div><dt>إصدار قاعدة البيانات</dt><dd id="dbVersion">—</dd></div>
+                  <div><dt>حجم البيانات المحفوظة</dt><dd id="storageUsage">—</dd></div>
+                  <div><dt>حالة الاتصال</dt><dd id="settingsConnection">—</dd></div>
+                  <div><dt>حالة العمل بدون إنترنت</dt><dd id="swStatus">—</dd></div>
+                  <div><dt>آخر تهيئة للبيانات</dt><dd id="dbSeededAt">—</dd></div>
+                </dl>
+                <div class="storage-meter">
+                  <div class="progress"><span class="progress-bar" id="storageBar" style="width:0%"></span></div>
+                  <small class="muted" id="storageText">—</small>
+                </div>
+                <button type="button" class="btn btn-outline btn-block" id="installAppBtn" hidden>
+                  <svg class="icon"><use href="#i-install"/></svg> تثبيت التطبيق على الجهاز
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- النسخ الاحتياطي الشامل (للموجه) -->
+          <article class="card" data-roles="supervisor">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><svg class="icon icon-sm"><use href="#i-database"/></svg> النسخ الاحتياطي الشامل</h3>
+                <p class="card-subtitle">تصدير واستيراد قاعدة بيانات النظام كاملة</p>
+              </div>
+            </div>
+            <div class="card-body button-row">
+              <button type="button" class="btn btn-primary" id="exportFullBackupBtn">
+                <svg class="icon"><use href="#i-download"/></svg> تصدير كامل النظام
+              </button>
+              <label class="btn btn-outline" for="importFullBackupInput">
+                <svg class="icon"><use href="#i-upload"/></svg> استيراد نسخة كاملة
+              </label>
+              <input type="file" id="importFullBackupInput" accept=".json,application/json" class="sr-only">
+            </div>
+          </article>
+
+          <!-- منطقة الخطر -->
+          <article class="card danger-zone">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><svg class="icon icon-sm"><use href="#i-alert"/></svg> منطقة الخطر</h3>
+                <p class="card-subtitle">إجراءات لا يمكن التراجع عنها</p>
+              </div>
+            </div>
+            <div class="card-body settings-list">
+              <div class="setting-row">
+                <div>
+                  <strong>مسح ذاكرة التخزين المؤقت</strong>
+                  <small>حذف ملفات التطبيق المخزنة وإعادة تحميلها (لا يحذف البيانات)</small>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="clearCacheBtn">
+                  <svg class="icon"><use href="#i-refresh"/></svg> مسح الذاكرة
+                </button>
+              </div>
+              <div class="setting-row" data-roles="supervisor">
+                <div>
+                  <strong>إعادة ضبط المصنع</strong>
+                  <small>حذف جميع البيانات واستعادة البيانات الأولية التجريبية</small>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" id="resetDataBtn">
+                  <svg class="icon"><use href="#i-power"/></svg> إعادة الضبط
+                </button>
+              </div>
+              <div class="setting-row" data-roles="supervisor">
+                <div>
+                  <strong>مسح كل البيانات</strong>
+                  <small>حذف قاعدة البيانات بالكامل بدون بيانات تجريبية</small>
+                </div>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="wipeDataBtn">
+                  <svg class="icon"><use href="#i-trash"/></svg> مسح الكل
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             صفحة غير مصرح بها / غير موجودة
+             ============================================================ -->
+        <section class="page" data-page="forbidden" data-roles="supervisor principal" hidden>
+          <div class="empty-state empty-state-page">
+            <svg class="icon icon-xl"><use href="#i-lock"/></svg>
+            <h4>غير مصرح لك بالوصول</h4>
+            <p>هذه الصفحة غير متاحة لصلاحيات حسابك.</p>
+            <button type="button" class="btn btn-primary" data-goto="home">العودة للرئيسية</button>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="app-footer">
+        <span>© <span id="footerYear">2026</span> نظام إدارة المدارس والتوجيه التربوي - الجمهورية اليمنية</span>
+        <span class="muted">الإصدار <span class="app-version">1.0.0</span> • البيانات محفوظة محلياً</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       المودال العام للنماذج (إضافة / تعديل)
+       ============================================================ -->
+  <div class="modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-lg" role="document">
+      <form id="formModalForm" class="modal-content" novalidate autocomplete="off">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon" id="formModalIcon"><svg class="icon"><use href="#i-edit"/></svg></span>
+            <div>
+              <h3 class="modal-title" id="formModalTitle">عنوان النموذج</h3>
+              <p class="modal-subtitle" id="formModalSubtitle"></p>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="إغلاق">
+            <svg class="icon"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="formModalBody">
+          <!-- حقول النموذج تُولَّد ديناميكياً عبر app.js -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal>إلغاء</button>
+          <button type="submit" class="btn btn-primary" id="formModalSave">
+            <svg class="icon"><use href="#i-check"/></svg>
+            <span id="formModalSaveText">حفظ</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       مودال عرض التفاصيل
+       ============================================================ -->
+  <div class="modal" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="viewModalTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-md" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon"><svg class="icon"><use href="#i-eye"/></svg></span>
+            <h3 class="modal-title" id="viewModalTitle">التفاصيل</h3>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal aria-label="إغلاق">
+            <svg class="icon"><use href="#i-close"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="viewModalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal>إغلاق</button>
+          <button type="button" class="btn btn-outline" id="viewModalPrint">
+            <svg class="icon"><use href="#i-print"/></svg> طباعة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       مودال تأكيد الحذف / الإجراءات الخطرة
+       ============================================================ -->
+  <div class="modal" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-sm" role="document">
+      <div class="modal-content confirm-content">
+        <div class="confirm-icon" id="confirmIcon" data-tone="danger">
+          <svg class="icon icon-lg"><use href="#i-trash"/></svg>
+        </div>
+        <h3 class="confirm-title" id="confirmTitle">تأكيد الحذف</h3>
+        <p class="confirm-message" id="confirmMessage">هل أنت متأكد من تنفيذ هذا الإجراء؟ لا يمكن التراجع عنه.</p>
+        <div class="confirm-extra" id="confirmExtra" hidden>
+          <label class="form-label" for="confirmInput" id="confirmInputLabel">اكتب كلمة <b>تأكيد</b> للمتابعة</label>
+          <input type="text" id="confirmInput" class="form-control" autocomplete="off">
+        </div>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-ghost" id="confirmCancel">إلغاء</button>
+          <button type="button" class="btn btn-danger" id="confirmOk">نعم، تأكيد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       حاوية الإشعارات المنبثقة (Toasts)
+       ============================================================ -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ============================================================
+       طبقة التحميل
+       ============================================================ -->
+  <div id="loadingOverlay" class="loading-overlay" hidden>
+    <div class="spinner" aria-label="جارٍ التحميل"></div>
+    <span id="loadingText">جارٍ المعالجة...</span>
+  </div>
+
+  <!-- ============================================================
+       نافذة اقتراح تثبيت التطبيق
+       ============================================================ -->
+  <div id="installPrompt" class="install-prompt" hidden>
+    <span class="brand-mark brand-mark-sm"><svg class="icon"><use href="#i-logo"/></svg></span>
+    <div class="install-prompt-text">
+      <strong>ثبّت التطبيق على جهازك</strong>
+      <small>للوصول السريع والعمل بدون إنترنت</small>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="installAccept">تثبيت</button>
+    <button type="button" class="icon-btn" id="installDismiss" aria-label="إغلاق">
+      <svg class="icon"><use href="#i-close"/></svg>
+    </button>
+  </div>
+
+  <!-- منطقة الطباعة المخصصة -->
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+
+  <noscript>
+    <div class="noscript">يحتاج هذا التطبيق إلى تفعيل JavaScript في المتصفح ليعمل.</div>
+  </noscript>
+
+  <!-- ============================================================
+       ملفات JavaScript (ترتيب التحميل مهم جداً)
+       1) js/database.js        : التخزين المحلي + البيانات الأولية + التصدير والاستيراد
+       2) js/auth.js            : تسجيل الدخول والخروج وحماية الصفحات والصلاحيات
+       3) js/ui.js              : التنقل وإظهار الأقسام والمودالات والإشعارات
+       4) js/modules/*.js       : دوال كل قسم (المدارس، المعلمون، الطلاب، الحضور، الدرجات)
+       5) js/app.js             : الملف الرئيسي الذي يربط كل الأحداث ويشغّل التطبيق
+       ============================================================ -->
+  <script src="js/database.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/modules/schools.js"></script>
+  <script src="js/modules/teachers.js"></script>
+  <script src="js/modules/students.js"></script>
+  <script src="js/modules/attendance.js"></script>
+  <script src="js/modules/grades.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
