@@ -472,7 +472,7 @@
       role: 'supervisor',
       username: 'admin',
       password: hashPassword('admin123'),
-      fullName: 'فؤاد علي صالح العنسي',
+      fullName: 'مصلح علي المريسي',
       nationalId: nationalId(),
       phone: '777100200',
       email: 'supervisor@ibb-edu.ye',

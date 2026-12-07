@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام إدارة المدرسة الاحترافي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --primary:#4f46e5; --primary-dark:#4338ca; --primary-light:#eef2ff;
+  --success:#10b981; --danger:#ef4444; --warning:#f59e0b; --info:#3b82f6;
+  --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --muted:#64748b;
+  --border:#e2e8f0; --shadow:0 4px 20px rgba(15,23,42,.08);
+  --shadow-lg:0 10px 40px rgba(15,23,42,.12); --radius:16px;
+  --bottom-h:74px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);
+  padding-bottom:calc(var(--bottom-h) + 12px);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* ===== Header ===== */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;
+  box-shadow:0 6px 24px rgba(79,70,229,.25);
+}
+.topbar .logo{
+  width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);
+  display:grid;place-items:center;font-size:20px;backdrop-filter:blur(6px);
+  flex-shrink:0;
+}
+.topbar h1{font-size:17px;font-weight:700;line-height:1.2}
+.topbar p{font-size:12px;opacity:.85;margin-top:2px}
+.topbar .actions{margin-right:auto;display:flex;gap:8px}
+.icon-btn{
+  width:40px;height:40px;border-radius:11px;border:none;cursor:pointer;
+  background:rgba(255,255,255,.18);color:#fff;font-size:16px;
+  display:grid;place-items:center;transition:.2s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.32);transform:translateY(-2px)}
+/* ===== Content ===== */
+.container{max-width:1200px;margin:0 auto;padding:18px}
+.view{display:none;animation:fadeUp .35s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page-title{display:flex;align-items:center;gap:10px;margin:6px 0 16px}
+.page-title h2{font-size:20px;font-weight:800}
+.page-title .count{
+  background:var(--primary-light);color:var(--primary);
+  padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;
+}
+/* ===== Stats ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{
+  background:var(--card);border-radius:var(--radius);padding:16px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+  transition:transform .2s;
+}
+.stat:hover{transform:translateY(-3px)}
+.stat .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  font-size:18px;color:#fff;margin-bottom:10px;
+}
+.stat .val{font-size:26px;font-weight:800;line-height:1}
+.stat .lbl{font-size:13px;color:var(--muted);margin-top:4px;font-weight:600}
+.stat.c1 .ico{background:linear-gradient(135deg,#4f46e5,#7c3aed)}
+.stat.c2 .ico{background:linear-gradient(135deg,#10b981,#059669)}
+.stat.c3 .ico{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.stat.c4 .ico{background:linear-gradient(135deg,#ef4444,#dc2626)}
+/* ===== Toolbar ===== */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  background:var(--card);padding:12px;border-radius:var(--radius);
+  box-shadow:var(--shadow);margin-bottom:16px;
+}
+.search{position:relative;flex:1;min-width:180px}
+.search i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{
+  width:100%;padding:11px 40px 11px 14px;border:1.5px solid var(--border);
+  border-radius:11px;font-family:inherit;font-size:14px;background:#f8fafc;
+  transition:.2s;
+}
+.search input:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px var(--primary-light)}
+.btn{
+  border:none;padding:11px 16px;border-radius:11px;font-family:inherit;
+  font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;
+  align-items:center;gap:8px;transition:.2s;white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.3)}
+.btn-primary:hover{box-shadow:0 6px 20px rgba(79,70,229,.4)}
+.btn-success{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.btn-warning{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+.btn-ghost{background:#f1f5f9;color:var(--text);border:1.5px solid var(--border)}
+.btn-ghost:hover{background:#e2e8f0}
+/* ===== Table ===== */
+.table-wrap{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+thead th{
+  background:#f8fafc;padding:14px 12px;text-align:right;font-size:13px;
+  font-weight:800;color:#334155;border-bottom:2px solid var(--border);white-space:nowrap;
+}
+tbody td{padding:13px 12px;font-size:14px;border-bottom:1px solid var(--border)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#f8fafc}
+tbody tr:last-child td{border-bottom:none}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty i{font-size:48px;opacity:.3;margin-bottom:14px;display:block}
+.badge{padding:4px 11px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block}
+.badge.green{background:#dcfce7;color:#166534}
+.badge.red{background:#fee2e2;color:#991b1b}
+.badge.blue{background:#dbeafe;color:#1e40af}
+.badge.amber{background:#fef3c7;color:#92400e}
+.row-actions{display:flex;gap:6px}
+.row-actions button{
+  width:34px;height:34px;border-radius:9px;border:none;cursor:pointer;
+  font-size:13px;display:grid;place-items:center;transition:.15s;
+}
+.row-actions .edit{background:#dbeafe;color:#1e40af}
+.row-actions .del{background:#fee2e2;color:#991b1b}
+.row-actions button:hover{transform:scale(1.1)}
+/* ===== Bottom Nav ===== */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;height:var(--bottom-h);z-index:1000;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(18px);
+  border-top:1px solid var(--border);display:flex;
+  box-shadow:0 -6px 30px rgba(15,23,42,.08);padding:0 4px;
+}
+.bottom-nav .nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;cursor:pointer;color:var(--muted);border:none;background:none;
+  font-family:inherit;font-size:11px;font-weight:700;position:relative;
+  transition:.2s;padding:6px 2px;
+}
+.bottom-nav .nav-item i{font-size:19px;transition:.2s}
+.bottom-nav .nav-item.active{color:var(--primary)}
+.bottom-nav .nav-item.active i{transform:translateY(-2px) scale(1.1)}
+.bottom-nav .nav-item.active::before{
+  content:'';position:absolute;top:0;width:36px;height:3px;
+  background:var(--primary);border-radius:0 0 4px 4px;
+}
+/* ===== Modal ===== */
+.modal{
+  position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);
+  z-index:2000;display:none;align-items:center;justify-content:center;padding:16px;
+  animation:fadeIn .2s;
+}
+.modal.open{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{
+  background:#fff;border-radius:20px;width:100%;max-width:540px;max-height:90vh;
+  overflow-y:auto;box-shadow:var(--shadow-lg);animation:pop .3s cubic-bezier(.2,.9,.4,1.2);
+}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.modal-head{
+  padding:18px 20px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:2;
+  border-radius:20px 20px 0 0;
+}
+.modal-head h3{font-size:17px;font-weight:800}
+.close-x{
+  width:36px;height:36px;border-radius:10px;border:none;background:#f1f5f9;
+  cursor:pointer;font-size:16px;color:var(--muted);
+}
+.modal-body{padding:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid.full{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:700;color:#334155}
+.field input,.field select,.field textarea{
+  padding:11px 13px;border:1.5px solid var(--border);border-radius:10px;
+  font-family:inherit;font-size:14px;background:#f8fafc;transition:.2s;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px var(--primary-light);
+}
+.modal-foot{
+  padding:16px 20px;display:flex;gap:10px;justify-content:flex-end;
+  border-top:1px solid var(--border);position:sticky;bottom:0;background:#fff;
+  border-radius:0 0 20px 20px;
+}
+/* ===== Toast ===== */
+.toast{
+  position:fixed;bottom:calc(var(--bottom-h) + 20px);left:50%;transform:translateX(-50%) translateY(20px);
+  background:#0f172a;color:#fff;padding:13px 22px;border-radius:12px;font-size:14px;
+  font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:.3s;z-index:3000;display:flex;align-items:center;gap:10px;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{background:#10b981}
+.toast.error{background:#ef4444}
+/* ===== Report Card ===== */
+.report-card{
+  background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+.report-card h3{
+  font-size:18px;font-weight:800;margin-bottom:16px;padding-bottom:12px;
+  border-bottom:2px solid var(--primary-light);display:flex;align-items:center;gap:10px;
+}
+.report-card h3 i{color:var(--primary)}
+.progress{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-top:6px}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,#4f46e5,#7c3aed);border-radius:20px;transition:width .8s}
+.report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.report-item{background:#f8fafc;padding:14px;border-radius:12px}
+.report-item .k{font-size:13px;color:var(--muted);font-weight:600}
+.report-item .v{font-size:20px;font-weight:800;margin-top:4px}
+/* ===== FAB ===== */
+.fab{
+  position:fixed;bottom:calc(var(--bottom-h) + 18px);left:20px;width:56px;height:56px;
+  border-radius:50%;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;
+  border:none;font-size:22px;cursor:pointer;box-shadow:0 8px 24px rgba(79,70,229,.4);
+  z-index:900;transition:.2s;display:grid;place-items:center;
+}
+.fab:hover{transform:scale(1.1) rotate(90deg)}
+/* ===== Print ===== */
+.print-only{display:none}
+@media print{
+  body{background:#fff;padding:0;font-size:12pt}
+  .topbar,.bottom-nav,.fab,.toolbar,.row-actions,.no-print,.modal{display:none !important}
+  .container{padding:0;max-width:100%}
+  .print-only{display:block}
+  .view{display:none !important}
+  .view.active{display:block !important}
+  table{min-width:100%;font-size:11pt}
+  thead th{background:#f0f0f0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .stat,.report-card,.table-wrap{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .print-header{display:block !important;text-align:center;margin-bottom:20px;padding-bottom:14px;border-bottom:3px double #333}
+  .print-header h1{font-size:22pt;margin-bottom:6px}
+  .print-header p{font-size:11pt;color:#555}
+  .print-footer{display:block !important;margin-top:30px;text-align:center;font-size:10pt;color:#666;border-top:1px solid #ccc;padding-top:10px}
+}
+.print-header,.print-footer{display:none}
+/* ===== Responsive ===== */
+@media(max-width:640px){
+  .topbar h1{font-size:15px}
+  .topbar p{font-size:11px}
+  .form-grid{grid-template-columns:1fr}
+  .stat .val{font-size:22px}
+  .bottom-nav .nav-item{font-size:10px}
+  .bottom-nav .nav-item i{font-size:17px}
+  .container{padding:14px}
+  .modal-body{padding:16px}
+}
+@media(min-width:900px){
+  .bottom-nav{max-width:100%;justify-content:center;gap:20px}
+  .bottom-nav .nav-item{flex:0 0 110px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Top Bar ===== -->
+<header class="topbar">
+  <div class="logo"><i class="fa-solid fa-school"></i></div>
+  <div>
+    <h1>مدرسة النور النموذجية</h1>
+    <p>نظام إدارة شامل واحترافي</p>
+  </div>
+  <div class="actions">
+    <button class="icon-btn" onclick="printView()" title="طباعة"><i class="fa-solid fa-print"></i></button>
+    <button class="icon-btn" onclick="exportExcel()" title="تصدير Excel"><i class="fa-solid fa-file-excel"></i></button>
+  </div>
+</header>
+
+<!-- ===== Print Header ===== -->
+<div class="print-header">
+  <h1>مدرسة النور النموذجية</h1>
+  <p>نظام إدارة شامل - تقرير رسمي</p>
+  <p id="printDate"></p>
+</div>
+
+<!-- ===== Main Container ===== -->
+<div class="container">
+
+  <!-- Dashboard View -->
+  <section class="view active" id="view-dashboard">
+    <div class="page-title"><h2><i class="fa-solid fa-gauge-high"></i> لوحة التحكم</h2></div>
+    <div class="stats">
+      <div class="stat c1"><div class="ico"><i class="fa-solid fa-user-graduate"></i></div><div class="val" id="statStudents">0</div><div class="lbl">إجمالي الطلاب</div></div>
+      <div class="stat c2"><div class="ico"><i class="fa-solid fa-chalkboard-user"></i></div><div class="val" id="statTeachers">0</div><div class="lbl">المعلمون</div></div>
+      <div class="stat c3"><div class="ico"><i class="fa-solid fa-star"></i></div><div class="val" id="statGrades">0</div><div class="lbl">سجلات الدرجات</div></div>
+      <div class="stat c4"><div class="ico"><i class="fa-solid fa-calendar-check"></i></div><div class="val" id="statAttendance">0</div><div class="lbl">سجلات الحضور</div></div>
+    </div>
+    <div class="report-card">
+      <h3><i class="fa-solid fa-chart-pie"></i> ملخص سريع</h3>
+      <div class="report-grid">
+        <div class="report-item"><div class="k">متوسط درجات الطلاب</div><div class="v" id="avgGrade">0%</div><div class="progress"><span id="avgBar" style="width:0%"></span></div></div>
+        <div class="report-item"><div class="k">نسبة الحضور</div><div class="v" id="attRate">0%</div><div class="progress"><span id="attBar" style="width:0%"></span></div></div>
+        <div class="report-item"><div class="k">أعلى درجة</div><div class="v" id="topGrade">0</div></div>
+        <div class="report-item"><div class="k">عدد الفصول</div><div class="v" id="classCount">0</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Students View -->
+  <section class="view" id="view-students">
+    <div class="page-title"><h2><i class="fa-solid fa-user-graduate"></i> الطلاب</h2><span class="count" id="studentsCount">0</span></div>
+    <div class="toolbar">
+      <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchStudents" placeholder="ابحث بالاسم أو الصف..." oninput="renderStudents()"></div>
+      <button class="btn btn-primary" onclick="openStudentForm()"><i class="fa-solid fa-plus"></i> إضافة</button>
+      <button class="btn btn-success" onclick="importExcel('students')"><i class="fa-solid fa-file-import"></i> استيراد</button>
+      <button class="btn btn-warning" onclick="exportExcel('students')"><i class="fa-solid fa-file-export"></i> تصدير</button>
+      <button class="btn btn-ghost" onclick="printView()"><i class="fa-solid fa-print"></i></button>
+    </div>
+    <div class="table-wrap"><div class="table-scroll">
+      <table><thead><tr><th>#</th><th>الاسم</th><th>الصف</th><th>الجنس</th><th>ولي الأمر</th><th>الهاتف</th><th>إجراءات</th></tr></thead>
+      <tbody id="studentsBody"></tbody></table>
+    </div></div>
+  </section>
+
+  <!-- Teachers View -->
+  <section class="view" id="view-teachers">
+    <div class="page-title"><h2><i class="fa-solid fa-chalkboard-user"></i> المعلمون</h2><span class="count" id="teachersCount">0</span></div>
+    <div class="toolbar">
+      <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchTeachers" placeholder="ابحث بالاسم أو المادة..." oninput="renderTeachers()"></div>
+      <button class="btn btn-primary" onclick="openTeacherForm()"><i class="fa-solid fa-plus"></i> إضافة</button>
+      <button class="btn btn-success" onclick="importExcel('teachers')"><i class="fa-solid fa-file-import"></i> استيراد</button>
+      <button class="btn btn-warning" onclick="exportExcel('teachers')"><i class="fa-solid fa-file-export"></i> تصدير</button>
+      <button class="btn btn-ghost" onclick="printView()"><i class="fa-solid fa-print"></i></button>
+    </div>
+    <div class="table-wrap"><div class="table-scroll">
+      <table><thead><tr><th>#</th><th>الاسم</th><th>المادة</th><th>الهاتف</th><th>البريد</th><th>الراتب</th><th>إجراءات</th></tr></thead>
+      <tbody id="teachersBody"></tbody></table>
+    </div></div>
+  </section>
+
+  <!-- Grades View -->
+  <section class="view" id="view-grades">
+    <div class="page-title"><h2><i class="fa-solid fa-star"></i> الدرجات</h2><span class="count" id="gradesCount">0</span></div>
+    <div class="toolbar">
+      <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchGrades" placeholder="ابحث بالطالب أو المادة..." oninput="renderGrades()"></div>
+      <button class="btn btn-primary" onclick="openGradeForm()"><i class="fa-solid fa-plus"></i> إضافة</button>
+      <button class="btn btn-success" onclick="importExcel('grades')"><i class="fa-solid fa-file-import"></i> استيراد</button>
+      <button class="btn btn-warning" onclick="exportExcel('grades')"><i class="fa-solid fa-file-export"></i> تصدير</button>
+      <button class="btn btn-ghost" onclick="printView()"><i class="fa-solid fa-print"></i></button>
+    </div>
+    <div class="table-wrap"><div class="table-scroll">
+      <table><thead><tr><th>#</th><th>الطالب</th><th>المادة</th><th>الاختبار</th><th>الدرجة</th><th>النسبة</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+      <tbody id="gradesBody"></tbody></table>
+    </div></div>
+  </section>
+
+  <!-- Attendance View -->
+  <section class="view" id="view-attendance">
+    <div class="page-title"><h2><i class="fa-solid fa-calendar-check"></i> الحضور</h2><span class="count" id="attCount">0</span></div>
+    <div class="toolbar">
+      <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchAtt" placeholder="ابحث بالطالب..." oninput="renderAttendance()"></div>
+      <button class="btn btn-primary" onclick="openAttForm()"><i class="fa-solid fa-plus"></i> إضافة</button>
+      <button class="btn btn-success" onclick="importExcel('attendance')"><i class="fa-solid fa-file-import"></i> استيراد</button>
+      <button class="btn btn-warning" onclick="exportExcel('attendance')"><i class="fa-solid fa-file-export"></i> تصدير</button>
+      <button class="btn btn-ghost" onclick="printView()"><i class="fa-solid fa-print"></i></button>
+    </div>
+    <div class="table-wrap"><div class="table-scroll">
+      <table><thead><tr><th>#</th><th>الطالب</th><th>التاريخ</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+      <tbody id="attBody"></tbody></table>
+    </div></div>
+  </section>
+
+  <!-- Reports View -->
+  <section class="view" id="view-reports">
+    <div class="page-title"><h2><i class="fa-solid fa-chart-line"></i> التقارير</h2></div>
+    <div class="report-card">
+      <h3><i class="fa-solid fa-table-list"></i> تقرير شامل</h3>
+      <div class="report-grid">
+        <div class="report-item"><div class="k">إجمالي الطلاب</div><div class="v" id="rStudents">0</div></div>
+        <div class="report-item"><div class="k">إجمالي المعلمين</div><div class="v" id="rTeachers">0</div></div>
+        <div class="report-item"><div class="k">متوسط الدرجات</div><div class="v" id="rAvg">0%</div></div>
+        <div class="report-item"><div class="k">نسبة الحضور</div><div class="v" id="rAtt">0%</div></div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="printView()"><i class="fa-solid fa-print"></i> طباعة التقرير</button>
+        <button class="btn btn-warning" onclick="exportExcel('all')"><i class="fa-solid fa-file-excel"></i> تصدير كل البيانات</button>
+      </div>
+    </div>
+    <div class="report-card">
+      <h3><i class="fa-solid fa-list-check"></i> أفضل 5 طلاب</h3>
+      <div id="topStudents"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== FAB ===== -->
+<button class="fab" onclick="quickAdd()" title="إضافة سريعة"><i class="fa-solid fa-plus"></i></button>
+
+<!-- ===== Bottom Navigation ===== -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')"><i class="fa-solid fa-house"></i><span>الرئيسية</span></button>
+  <button class="nav-item" data-view="students" onclick="switchView('students')"><i class="fa-solid fa-user-graduate"></i><span>الطلاب</span></button>
+  <button class="nav-item" data-view="teachers" onclick="switchView('teachers')"><i class="fa-solid fa-chalkboard-user"></i><span>المعلمون</span></button>
+  <button class="nav-item" data-view="grades" onclick="switchView('grades')"><i class="fa-solid fa-star"></i><span>الدرجات</span></button>
+  <button class="nav-item" data-view="attendance" onclick="switchView('attendance')"><i class="fa-solid fa-calendar-check"></i><span>الحضور</span></button>
+  <button class="nav-item" data-view="reports" onclick="switchView('reports')"><i class="fa-solid fa-chart-line"></i><span>التقارير</span></button>
+</nav>
+
+<!-- ===== Modal ===== -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">إضافة</h3>
+      <button class="close-x" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveForm()"><i class="fa-solid fa-check"></i> حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== Print Footer ===== -->
+<div class="print-footer">
+  تم إنشاء هذا التقرير آلياً عبر نظام إدارة المدرسة • <span id="printFooterDate"></span>
+</div>
+
+<script>
+/* ========== State ========== */
+const DB = {
+  students: JSON.parse(localStorage.getItem('sms_students') || '[]'),
+  teachers: JSON.parse(localStorage.getItem('sms_teachers') || '[]'),
+  grades: JSON.parse(localStorage.getItem('sms_grades') || '[]'),
+  attendance: JSON.parse(localStorage.getItem('sms_attendance') || '[]'),
+};
+let currentView = 'dashboard';
+let editingId = null;
+let editingType = null;
+
+function save(){ 
+  localStorage.setItem('sms_students', JSON.stringify(DB.students));
+  localStorage.setItem('sms_teachers', JSON.stringify(DB.teachers));
+  localStorage.setItem('sms_grades', JSON.stringify(DB.grades));
+  localStorage.setItem('sms_attendance', JSON.stringify(DB.attendance));
+  refreshAll();
+}
+
+/* ========== Navigation ========== */
+function switchView(v){
+  currentView = v;
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('view-'+v)?.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active', x.dataset.view===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+  refreshAll();
+}
+
+/* ========== Toast ========== */
+function toast(msg, type='success'){
+  const t = document.getElementById('toast');
+  t.className = 'toast show ' + type;
+  t.innerHTML = `<i class="fa-solid fa-${type==='success'?'circle-check':'circle-exclamation'}"></i> ${msg}`;
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ========== Modal ========== */
+function openModal(title, html, type, id=null){
+  editingId = id; editingType = type;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); editingId=null; editingType=null; }
+
+/* ========== Student Form ========== */
+function openStudentForm(id=null){
+  const s = id ? DB.students.find(x=>x.id===id) : {};
+  openModal(id?'تعديل طالب':'إضافة طالب', `
+    <div class="form-grid">
+      <div class="field"><label>الاسم الكامل *</label><input id="f_name" value="${s.name||''}" required></div>
+      <div class="field"><label>الصف *</label>
+        <select id="f_class">
+          ${['الأول','الثاني','الثالث','الرابع','الخامس','السادس'].map(c=>`<option ${s.class===c?'selected':''}>${c}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field"><label>الجنس</label>
+        <select id="f_gender"><option ${s.gender==='ذكر'?'selected':''}>ذكر</option><option ${s.gender==='أنثى'?'selected':''}>أنثى</option></select>
+      </div>
+      <div class="field"><label>تاريخ الميلاد</label><input type="date" id="f_birth" value="${s.birth||''}"></div>
+      <div class="field"><label>ولي الأمر</label><input id="f_guardian" value="${s.guardian||''}"></div>
+      <div class="field"><label>الهاتف</label><input id="f_phone" value="${s.phone||''}"></div>
+      <div class="field full" style="grid-column:1/-1"><label>العنوان</label><input id="f_address" value="${s.address||''}"></div>
+    </div>
+  `, 'students', id);
+}
+
+/* ========== Teacher Form ========== */
+function openTeacherForm(id=null){
+  const t = id ? DB.teachers.find(x=>x.id===id) : {};
+  openModal(id?'تعديل معلم':'إضافة معلم', `
+    <div class="form-grid">
+      <div class="field"><label>الاسم *</label><input id="t_name" value="${t.name||''}"></div>
+      <div class="field"><label>المادة *</label><input id="t_subject" value="${t.subject||''}"></div>
+      <div class="field"><label>الهاتف</label><input id="t_phone" value="${t.phone||''}"></div>
+      <div class="field"><label>البريد</label><input id="t_email" value="${t.email||''}"></div>
+      <div class="field"><label>الراتب</label><input type="number" id="t_salary" value="${t.salary||''}"></div>
+      <div class="field"><label>تاريخ التعيين</label><input type="date" id="t_hire" value="${t.hire||''}"></div>
+    </div>
+  `, 'teachers', id);
+}
+
+/* ========== Grade Form ========== */
+function openGradeForm(id=null){
+  const g = id ? DB.grades.find(x=>x.id===id) : {};
+  const opts = DB.students.map(s=>`<option value="${s.id}" ${g.studentId===s.id?'selected':''}>${s.name}</option>`).join('');
+  openModal(id?'تعديل درجة':'إضافة درجة', `
+    <div class="form-grid">
+      <div class="field full" style="grid-column:1/-1"><label>الطالب *</label><select id="g_student">${opts||'<option value="">لا يوجد طلاب</option>'}</select></div>
+      <div class="field"><label>المادة *</label><input id="g_subject" value="${g.subject||''}"></div>
+      <div class="field"><label>الاختبار</label><input id="g_exam" value="${g.exam||''}"></div>
+      <div class="field"><label>الدرجة *</label><input type="number" id="g_score" value="${g.score||''}"></div>
+      <div class="field"><label>من</label><input type="number" id="g_max" value="${g.max||100}"></div>
+      <div class="field full" style="grid-column:1/-1"><label>التاريخ</label><input type="date" id="g_date" value="${g.date||new Date().toISOString().slice(0,10)}"></div>
+    </div>
+  `, 'grades', id);
+}
+
+/* ========== Attendance Form ========== */
+function openAttForm(id=null){
+  const a = id ? DB.attendance.find(x=>x.id===id) : {};
+  const opts = DB.students.map(s=>`<option value="${s.id}" ${a.studentId===s.id?'selected':''}>${s.name}</option>`).join('');
+  openModal(id?'تعديل حضور':'تسجيل حضور', `
+    <div class="form-grid">
+      <div class="field full" style="grid-column:1/-1"><label>الطالب *</label><select id="a_student">${opts||'<option value="">لا يوجد طلاب</option>'}</select></div>
+      <div class="field"><label>التاريخ *</label><input type="date" id="a_date" value="${a.date||new Date().toISOString().slice(0,10)}"></div>
+      <div class="field"><label>الحالة</label>
+        <select id="a_status">
+          <option ${a.status==='حاضر'?'selected':''}>حاضر</option>
+          <option ${a.status==='غائب'?'selected':''}>غائب</option>
+          <option ${a.status==='متأخر'?'selected':''}>متأخر</option>
+        </select>
+      </div>
+    </div>
+  `, 'attendance', id);
+}
+
+/* ========== Save ========== */
+function saveForm(){
+  try{
+    const val = id => document.getElementById(id)?.value.trim() ?? '';
+    if(editingType==='students'){
+      const name = val('f_name'); if(!name) return toast('أدخل الاسم','error');
+      const data = { id: editingId||Date.now(), name, class:val('f_class'), gender:val('f_gender'), birth:val('f_birth'), guardian:val('f_guardian'), phone:val('f_phone'), address:val('f_address') };
+      const i = DB.students.findIndex(x=>x.id===editingId);
+      if(i>-1) DB.students[i]=data; else DB.students.push(data);
+    }
+    if(editingType==='teachers'){
+      const name = val('t_name'); if(!name) return toast('أدخل الاسم','error');
+      const data = { id: editingId||Date.now(), name, subject:val('t_subject'), phone:val('t_phone'), email:val('t_email'), salary:val('t_salary'), hire:val('t_hire') };
+      const i = DB.teachers.findIndex(x=>x.id===editingId);
+      if(i>-1) DB.teachers[i]=data; else DB.teachers.push(data);
+    }
+    if(editingType==='grades'){
+      const sid = val('g_student'); if(!sid) return toast('اختر طالباً','error');
+      const st = DB.students.find(x=>x.id==sid);
+      const data = { id: editingId||Date.now(), studentId:sid, studentName: st?.name||'', subject:val('g_subject'), exam:val('g_exam'), score:+val('g_score')||0, max:+val('g_max')||100, date:val('g_date') };
+      const i = DB.grades.findIndex(x=>x.id===editingId);
+      if(i>-1) DB.grades[i]=data; else DB.grades.push(data);
+    }
+    if(editingType==='attendance'){
+      const sid = val('a_student'); if(!sid) return toast('اختر طالباً','error');
+      const st = DB.students.find(x=>x.id==sid);
+      const data = { id: editingId||Date.now(), studentId:sid, studentName: st?.name||'', date:val('a_date'), status:val('a_status') };
+      const i = DB.attendance.findIndex(x=>x.id===editingId);
+      if(i>-1) DB.attendance[i]=data; else DB.attendance.push(data);
+    }
+    save(); closeModal(); toast('تم الحفظ بنجاح');
+  }catch(e){ toast('حدث خطأ: '+e.message,'error'); }
+}
+
+/* ========== Delete ========== */
+function del(type, id){
+  if(!confirm('تأكيد الحذف؟')) return;
+  DB[type] = DB[type].filter(x=>x.id!==id);
+  save(); toast('تم الحذف');
+}
+
+/* ========== Render ========== */
+function refreshAll(){
+  // stats
+  document.getElementById('statStudents').textContent = DB.students.length;
+  document.getElementById('statTeachers').textContent = DB.teachers.length;
+  document.getElementById('statGrades').textContent = DB.grades.length;
+  document.getElementById('statAttendance').textContent = DB.attendance.length;
+  document.getElementById('studentsCount').textContent = DB.students.length;
+  document.getElementById('teachersCount').textContent = DB.teachers.length;
+  document.getElementById('gradesCount').textContent = DB.grades.length;
+  document.getElementById('attCount').textContent = DB.attendance.length;
+  document.getElementById('rStudents').textContent = DB.students.length;
+  document.getElementById('rTeachers').textContent = DB.teachers.length;
+
+  // averages
+  const gr = DB.grades;
+  const avg = gr.length ? Math.round(gr.reduce((a,g)=>a+(g.score/g.max*100),0)/gr.length) : 0;
+  document.getElementById('avgGrade').textContent = avg+'%';
+  document.getElementById('avgBar').style.width = avg+'%';
+  document.getElementById('rAvg').textContent = avg+'%';
+  const att = DB.attendance;
+  const attRate = att.length ? Math.round(att.filter(a=>a.status==='حاضر').length/att.length*100) : 0;
+  document.getElementById('attRate').textContent = attRate+'%';
+  document.getElementById('attBar').style.width = attRate+'%';
+  document.getElementById('rAtt').textContent = attRate+'%';
+  const top = gr.length ? Math.max(...gr.map(g=>g.score)) : 0;
+  document.getElementById('topGrade').textContent = top;
+  const classes = [...new Set(DB.students.map(s=>s.class))].length;
+  document.getElementById('classCount').textContent = classes;
+
+  renderStudents(); renderTeachers(); renderGrades(); renderAttendance(); renderTopStudents();
+}
+
+function renderStudents(){
+  const q = (document.getElementById('searchStudents')?.value||'').toLowerCase();
+  const rows = DB.students.filter(s=>s.name.toLowerCase().includes(q)||s.class.includes(q));
+  const tb = document.getElementById('studentsBody');
+  if(!rows.length){ tb.innerHTML = `<tr><td colspan="7"><div class="empty"><i class="fa-solid fa-user-slash"></i>لا يوجد طلاب</div></td></tr>`; return; }
+  tb.innerHTML = rows.map((s,i)=>`<tr>
+    <td>${i+1}</td><td><strong>${s.name}</strong></td><td><span class="badge blue">${s.class}</span></td>
+    <td>${s.gender}</td><td>${s.guardian||'-'}</td><td>${s.phone||'-'}</td>
+    <td><div class="row-actions">
+      <button class="edit" onclick="openStudentForm(${s.id})"><i class="fa-solid fa-pen"></i></button>
+      <button class="del" onclick="del('students',${s.id})"><i class="fa-solid fa-trash"></i></button>
+    </div></td></tr>`).join('');
+}
+
+function renderTeachers(){
+  const q = (document.getElementById('searchTeachers')?.value||'').toLowerCase();
+  const rows = DB.teachers.filter(t=>t.name.toLowerCase().includes(q)||(t.subject||'').toLowerCase().includes(q));
+  const tb = document.getElementById('teachersBody');
+  if(!rows.length){ tb.innerHTML = `<tr><td colspan="7"><div class="empty"><i class="fa-solid fa-user-slash"></i>لا يوجد معلمون</div></td></tr>`; return; }
+  tb.innerHTML = rows.map((t,i)=>`<tr>
+    <td>${i+1}</td><td><strong>${t.name}</strong></td><td><span class="badge green">${t.subject||'-'}</span></td>
+    <td>${t.phone||'-'}</td><td>${t.email||'-'}</td><td>${t.salary||'-'}</td>
+    <td><div class="row-actions">
+      <button class="edit" onclick="openTeacherForm(${t.id})"><i class="fa-solid fa-pen"></i></button>
+      <button class="del" onclick="del('teachers',${t.id})"><i class="fa-solid fa-trash"></i></button>
+    </div></td></tr>`).join('');
+}
+
+function renderGrades(){
+  const q = (document.getElementById('searchGrades')?.value||'').toLowerCase();
+  const rows = DB.grades.filter(g=>(g.studentName||'').toLowerCase().includes(q)||(g.subject||'').toLowerCase().includes(q));
+  const tb = document.getElementById('gradesBody');
+  if(!rows.length){ tb.innerHTML = `<tr><td colspan="8"><div class="empty"><i class="fa-solid fa-star"></i>لا توجد درجات</div></td></tr>`; return; }
+  tb.innerHTML = rows.map((g,i)=>{
+    const pct = Math.round(g.score/g.max*100);
+    const cls = pct>=85?'green':pct>=60?'amber':'red';
+    return `<tr><td>${i+1}</td><td><strong>${g.studentName}</strong></td><td>${g.subject}</td>
+    <td>${g.exam||'-'}</td><td>${g.score}/${g.max}</td><td><span class="badge ${cls}">${pct}%</span></td>
+    <td>${g.date||'-'}</td><td><div class="row-actions">
+      <button class="edit" onclick="openGradeForm(${g.id})"><i class="fa-solid fa-pen"></i></button>
+      <button class="del" onclick="del('grades',${g.id})"><i class="fa-solid fa-trash"></i></button>
+    </div></td></tr>`;}).join('');
+}
+
+function renderAttendance(){
+  const q = (document.getElementById('searchAtt')?.value||'').toLowerCase();
+  const rows = DB.attendance.filter(a=>(a.studentName||'').toLowerCase().includes(q));
+  const tb = document.getElementById('attBody');
+  if(!rows.length){ tb.innerHTML = `<tr><td colspan="5"><div class="empty"><i class="fa-solid fa-calendar-xmark"></i>لا توجد سجلات</div></td></tr>`; return; }
+  tb.innerHTML = rows.map((a,i)=>{
+    const cls = a.status==='حاضر'?'green':a.status==='متأخر'?'amber':'red';
+    return `<tr><td>${i+1}</td><td><strong>${a.studentName}</strong></td><td>${a.date}</td>
+    <td><span class="badge ${cls}">${a.status}</span></td>
+    <td><div class="row-actions">
+      <button class="edit" onclick="openAttForm(${a.id})"><i class="fa-solid fa-pen"></i></button>
+      <button class="del" onclick="del('attendance',${a.id})"><i class="fa-solid fa-trash"></i></button>
+    </div></td></tr>`;}).join('');
+}
+
+function renderTopStudents(){
+  const map = {};
+  DB.grades.forEach(g=>{
+    if(!map[g.studentName]) map[g.studentName] = {sum:0,n:0};
+    map[g.studentName].sum += g.score/g.max*100; map[g.studentName].n++;
+  });
+  const top = Object.entries(map).map(([n,v])=>({name:n,avg:Math.round(v.sum/v.n)}))
+    .sort((a,b)=>b.avg-a.avg).slice(0,5);
+  const el = document.getElementById('topStudents');
+  if(!top.length){ el.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px">لا توجد بيانات كافية</p>'; return; }
+  el.innerHTML = top.map((t,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+    <div style="width:32px;height:32px;border-radius:10px;background:${i===0?'#fbbf24':i===1?'#94a3b8':i===2?'#cd7f32':'#e2e8f0'};color:${i<3?'#fff':'#64748b'};display:grid;place-items:center;font-weight:800">${i+1}</div>
+    <div style="flex:1;font-weight:700">${t.name}</div>
+    <div class="badge green">${t.avg}%</div>
+  </div>`).join('');
+}
+
+/* ========== Quick Add ========== */
+function quickAdd(){
+  const map = {dashboard:openStudentForm, students:openStudentForm, teachers:openTeacherForm, grades:openGradeForm, attendance:openAttForm, reports:openStudentForm};
+  (map[currentView]||openStudentForm)();
+}
+
+/* ========== Export Excel ========== */
+function exportExcel(type='current'){
+  const wb = XLSX.utils.book_new();
+  const add = (name, data) => {
+    if(!data.length) data = [{ملاحظة:'لا توجد بيانات'}];
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data), name);
+  };
+  if(type==='all'||type==='students') add('الطلاب', DB.students.map(s=>({الاسم:s.name,الصف:s.class,الجنس:s.gender,'تاريخ الميلاد':s.birth,'ولي الأمر':s.guardian,الهاتف:s.phone,العنوان:s.address})));
+  if(type==='all'||type==='teachers') add('المعلمون', DB.teachers.map(t=>({الاسم:t.name,المادة:t.subject,الهاتف:t.phone,البريد:t.email,الراتب:t.salary,'تاريخ التعيين':t.hire})));
+  if(type==='all'||type==='grades') add('الدرجات', DB.grades.map(g=>({الطالب:g.studentName,المادة:g.subject,الاختبار:g.exam,الدرجة:g.score,من:g.max,التاريخ:g.date})));
+  if(type==='all'||type==='attendance') add('الحضور', DB.attendance.map(a=>({الطالب:a.studentName,التاريخ:a.date,الحالة:a.status})));
+  const fname = `تقرير_المدرسة_${new Date().toISOString().slice(0,10)}.xlsx`;
+  XLSX.writeFile(wb, fname);
+  toast('تم تصدير الملف بنجاح');
+}
+
+/* ========== Import Excel ========== */
+function importExcel(type){
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.xlsx,.xls,.csv';
+  input.onchange = e => {
+    const file = e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try{
+        const wb = XLSX.read(ev.target.result, {type:'array'});
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws);
+        if(!rows.length){ toast('الملف فارغ','error'); return; }
+        let count = 0;
+        rows.forEach(r => {
+          if(type==='students'){
+            const name = r['الاسم']||r['name']||r['Name']; if(!name) return;
+            DB.students.push({ id:Date.now()+Math.random(), name, class:r['الصف']||r['class']||'', gender:r['الجنس']||r['gender']||'ذكر', birth:r['تاريخ الميلاد']||'', guardian:r['ولي الأمر']||'', phone:r['الهاتف']||r['phone']||'', address:r['العنوان']||'' });
+            count++;
+          }
+          if(type==='teachers'){
+            const name = r['الاسم']||r['name']; if(!name) return;
+            DB.teachers.push({ id:Date.now()+Math.random(), name, subject:r['المادة']||r['subject']||'', phone:r['الهاتف']||r['phone']||'', email:r['البريد']||'', salary:r['الراتب']||'', hire:r['تاريخ التعيين']||'' });
+            count++;
+          }
+          if(type==='grades'){
+            const sname = r['الطالب']||r['studentName']; if(!sname) return;
+            const st = DB.students.find(s=>s.name===sname);
+            DB.grades.push({ id:Date.now()+Math.random(), studentId:st?.id||'', studentName:sname, subject:r['المادة']||r['subject']||'', exam:r['الاختبار']||'', score:+r['الدرجة']||+r['score']||0, max:+r['من']||+r['max']||100, date:r['التاريخ']||new Date().toISOString().slice(0,10) });
+            count++;
+          }
+          if(type==='attendance'){
+            const sname = r['الطالب']||r['studentName']; if(!sname) return;
+            const st = DB.students.find(s=>s.name===sname);
+            DB.attendance.push({ id:Date.now()+Math.random(), studentId:st?.id||'', studentName:sname, date:r['التاريخ']||new Date().toISOString().slice(0,10), status:r['الحالة']||'حاضر' });
+            count++;
+          }
+        });
+        save();
+        toast(`تم استيراد ${count} سجل بنجاح`);
+      }catch(err){ toast('خطأ في الملف: '+err.message,'error'); }
+    };
+    reader.readAsArrayBuffer(file);
+  };
+  input.click();
+}
+
+/* ========== Print ========== */
+function printView(){
+  const d = new Date().toLocaleDateString('ar-EG', {year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('printDate').textContent = 'تاريخ الطباعة: ' + d;
+  document.getElementById('printFooterDate').textContent = d;
+  window.print();
+}
+
+/* ========== Init ========== */
+(function init(){
+  // sample data if empty
+  if(!DB.students.length){
+    DB.students = [
+      {id:1,name:'أحمد محمد علي',class:'الأول',gender:'ذكر',guardian:'محمد علي',phone:'0500000001',birth:'2010-05-10',address:'الرياض'},
+      {id:2,name:'سارة أحمد خالد',class:'الثاني',gender:'أنثى',guardian:'أحمد خالد',phone:'0500000002',birth:'2009-08-22',address:'جدة'},
+      {id:3,name:'عمر يوسف سالم',class:'الثالث',gender:'ذكر',guardian:'يوسف سالم',phone:'0500000003',birth:'2008-03-15',address:'الدمام'},
+    ];
+    DB.teachers = [
+      {id:1,name:'أ. خالد العتيبي',subject:'الرياضيات',phone:'0511111111',email:'k@school.com',salary:'8000'},
+      {id:2,name:'أ. منى الشمري',subject:'اللغة العربية',phone:'0511111112',email:'m@school.com',salary:'7500'},
+    ];
+    DB.grades = [
+      {id:1,studentId:1,studentName:'أحمد محمد علي',subject:'الرياضيات',exam:'الفترة الأولى',score:92,max:100,date:'2024-09-15'},
+      {id:2,studentId:2,studentName:'سارة أحمد خالد',subject:'اللغة العربية',exam:'الفترة الأولى',score:88,max:100,date:'2024-09-15'},
+      {id:3,studentId:3,studentName:'عمر يوسف سالم',subject:'العلوم',exam:'الفترة الأولى',score:75,max:100,date:'2024-09-16'},
+    ];
+    DB.attendance = [
+      {id:1,studentId:1,studentName:'أحمد محمد علي',date:'2024-09-20',status:'حاضر'},
+      {id:2,studentId:2,studentName:'سارة أحمد خالد',date:'2024-09-20',status:'غائب'},
+      {id:3,studentId:3,studentName:'عمر يوسف سالم',date:'2024-09-20',status:'حاضر'},
+    ];
+    save();
+  }
+  refreshAll();
+})();
+</script>
+</body>
+</html>
