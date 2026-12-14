@@ -1,7 +1,7 @@
 /* ============================================
    portfolio.js - نظام إدارة المشاريع الذكي
    TechNomads - Smart Portfolio System
-   نسخة v4.0 — الصور المحلية 100%
+   نسخة v4.1 — الصور المحلية 100% + المشاريع الناقصة
    ============================================ */
 
 (function() {
@@ -17,18 +17,44 @@
 
     // ============================================
     // 🎯 دالة الصور المحلية — تقرأ من assets/images/projects/
-    // كل مشروع له مجلد باسم id داخل المجلد الرئيسي
     // ============================================
     function getProjectImages(projectId) {
-        // بعض المشاريع لها أسماء مختلفة عن id
-        // نضع هنا الأسماء البديلة إن وُجدت
         var aliases = {
             'memory-game-projects': 'memory-game-projects',
             'play-entertainment': 'play-entertainment',
             'the-age': 'the-age',
             'structure-explorer': 'structure-explorer',
             'age-calculator-app-v2-standalone': 'age-calculator-app-v2-standalone',
-            'Cleaning Services': 'Cleaning Services'
+            'Cleaning Services': 'Cleaning Services',
+            // ===== المشاريع المضافة حديثاً =====
+            '_bundle': '_bundle',
+            'alassimi': 'alassimi',
+            'alassimi-honey': 'alassimi-honey',
+            'albarakah': 'albarakah',
+            'almohaseb-pro': 'almohaseb-pro',
+            'league-app': 'league-app',
+            'league-app2': 'league-app2',
+            'league-app3': 'league-app3',
+            'league-app4': 'league-app4',
+            'League-Arena-3D': 'League-Arena-3D',
+            'Pdf': 'Pdf',
+            'School': 'School',
+            'Link_management': 'Link_management',
+            'rang-website2': 'rang-website2',
+            'ranj-paint': 'ranj-paint',
+            'ward-epub': 'ward-epub',
+            'ward-reader': 'ward-reader',
+            'ward-reader2': 'ward-reader2',
+            'ward-reader3': 'ward-reader3',
+            'bidaya_reader': 'bidaya_reader',
+            'bidaya-reader-pro': 'bidaya-reader-pro',
+            'The_wisdom': 'The_wisdom',
+            'The_wisdom1': 'The_wisdom1',
+            'The_wisdom2': 'The_wisdom2',
+            'tree': 'tree',
+            'Tree2': 'Tree2',
+            'yunes-travel': 'yunes-travel',
+            'yunes-v2': 'yunes-v2'
         };
         
         var folderName = aliases[projectId] || projectId;
@@ -45,7 +71,7 @@
     }
 
     // ============================================
-    // ALL PROJECTS - جميع المشاريع (67 مشروع)
+    // ALL PROJECTS - جميع المشاريع (67 مشروع + الجديدة)
     // ============================================
     const PROJECTS_DB = [
         // ========== مواقع الويب ==========
@@ -53,7 +79,7 @@
         { id:'pharmacy-website', name:'نظام إدارة الصيدلية', category:'web', description:'نظام متكامل لإدارة الصيدليات والمخزون والطلبات والوصفات الطبية', technologies:['HTML','CSS','JavaScript','PHP','MySQL'], date:'2024-02-20', featured:true, hasVersions:true, keywords:['صيدلية','أدوية','مخزون','وصفات','مبيعات'], link:'projects/pharmacy-website/index.html', rating:4.7 },
         { id:'booking-system', name:'نظام الحجز الإلكتروني', category:'web', description:'نظام حجز متكامل للفنادق والمنتجعات مع لوحة تحكم متطورة', technologies:['HTML','CSS','JavaScript','PHP'], date:'2023-12-10', featured:true, keywords:['حجز','فنادق','منتجعات','سياحة','غرف'], link:'projects/booking-system/index.html', rating:4.6 },
         { id:'financial-accountant', name:'النظام المالي والمحاسبي', category:'web', description:'نظام محاسبي متكامل لإدارة الحسابات والفواتير والميزانيات والتقارير المالية', technologies:['HTML','CSS','JavaScript','PHP','MySQL','Chart.js'], date:'2024-03-01', featured:true, keywords:['محاسبة','مالي','فواتير','حسابات','ميزانية','تقارير'], link:'projects/financial-accountant/index.html', rating:4.9 },
-        { id:'al-mohaseb-pro', name:'المحاسب برو — al-mohaseb-pro', category:'web', description:'نظام محاسبي احترافي متقدم مع لوحة تحكم، عملاء، فواتير، منتجات، مصروفات، تقارير، وإعدادات.', technologies:['HTML','CSS','JavaScript','LocalStorage','PWA'], date:'2024-09-01', featured:true, hasVersions:true, keywords:['محاسبة','فواتير','عملاء','منتجات','مصروفات','تقارير','برو'], link:'projects/al-mohaseb-pro/index.html', rating:4.9, version:'1.0' },
+        { id:'al-mohaseb-pro', name:'المحاسب برو — al-mohaseb-pro', category:'web', description:'نظام محاسبي احترافي متقدم مع لوحة تحكم، عملاء، فواتير، منتجات، مصروفات، تقارير، وإعدادات.', technologies:['HTML','CSS','JavaScript','LocalStorage','PWA'], date:'2024-09-01', featured:true, hasVersions:true, keywords:['محاسبة','فواتير','عملاء','منتجات','مصاريف','تقارير','برو'], link:'projects/al-mohaseb-pro/index.html', rating:4.9, version:'1.0' },
         { id:'health-system', name:'نظام إدارة المستشفيات', category:'web', description:'نظام متكامل لإدارة المستشفيات والمواعيد والمرضى والسجلات الطبية', technologies:['HTML','CSS','JavaScript','PHP','MySQL'], date:'2024-01-05', keywords:['مستشفى','مرضى','مواعيد','طبي','سجلات'], link:'projects/health-system/index.html', rating:4.5 },
         { id:'Cinema', name:'نظام حجز تذاكر السينما', category:'web', description:'منصة متكاملة لعرض الأفلام وحجز التذاكر عبر الإنترنت', technologies:['HTML','CSS','JavaScript'], date:'2023-11-20', keywords:['سينما','أفلام','تذاكر','حجز','ترفيه'], link:'projects/Cinema/index.html', rating:4.3 },
         { id:'travel-agency', name:'نظام وكالة السفر', category:'web', description:'نظام متكامل لحجز الرحلات والفنادق وتأشيرات السفر والعمرة', technologies:['HTML','CSS','JavaScript','PHP','MySQL'], date:'2024-02-01', hasVersions:true, keywords:['سفر','سياحة','رحلات','فنادق','تأشيرات','عمرة'], link:'projects/travel-agency/index.html', rating:4.4 },
@@ -133,7 +159,24 @@
         { id:'project_airline_booking', name:'نظام حجز الطيران', category:'web', description:'نظام متكامل لحجز تذاكر الطيران', technologies:['HTML','CSS','JavaScript','PHP'], date:'2024-01-10', parent:'travel-agency', keywords:['طيران','حجز','تذاكر'], link:'projects/travel-agency/project_airline_booking/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AC%D8%B2-%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86/index.html', rating:4.3 },
         { id:'localStorage-V1', name:'التخزين المحلي V1', category:'tool', description:'الإصدار الأول من نظام إدارة التخزين المحلي', technologies:['HTML','CSS','JavaScript'], date:'2024-01-05', parent:'localStorage', keywords:['تخزين','محلي','V1'], link:'projects/localStorage/localStorage-V1/index.html', rating:3.8 },
         { id:'localStorage-V2', name:'التخزين المحلي V2', category:'tool', description:'الإصدار المطور من نظام إدارة التخزين المحلي', technologies:['HTML','CSS','JavaScript'], date:'2024-02-10', parent:'localStorage', keywords:['تخزين','محلي','V2'], link:'projects/localStorage/localStorage-V2/index.html', rating:4.2 },
-        { id:'structure-explorer', name:'مستكشف هيكلية المشاريع', category:'tool', description:'أداة متقدمة لاستكشاف وعرض هيكلية أي مجلد مشروع بشكل شجري.', technologies:['HTML','CSS','JavaScript','Local File API'], date:'2024-06-24', featured:true, hasVersions:true, keywords:['هيكلية','مشاريع','استكشاف','مجلدات','شجري'], link:'projects/project-structure/structure-explorer.html', rating:5.0, version:'2.0' }
+        { id:'structure-explorer', name:'مستكشف هيكلية المشاريع', category:'tool', description:'أداة متقدمة لاستكشاف وعرض هيكلية أي مجلد مشروع بشكل شجري.', technologies:['HTML','CSS','JavaScript','Local File API'], date:'2024-06-24', featured:true, hasVersions:true, keywords:['هيكلية','مشاريع','استكشاف','مجلدات','شجري'], link:'projects/project-structure/structure-explorer.html', rating:5.0, version:'2.0' },
+
+        // ========== 🆕 المشاريع الناقصة المضافة (من هيكلية المشروع) ==========
+        { id:'_bundle', name:'قارئ EPUB المجمع', category:'app', description:'قارئ كتب EPUB متكامل مع مكتبة وإدارة الإشارات والبحث، يتضمن كتاب البداية والنهاية لابن كثير', technologies:['HTML','CSS','JavaScript','EPUB.js','Service Worker'], date:'2024-06-01', featured:true, keywords:['EPUB','قارئ','كتب','مكتبة','البداية والنهاية','ابن كثير'], link:'projects/_bundle/index.html', rating:4.8 },
+        { id:'alassimi', name:'متجر العسل الأسيمي', category:'web', description:'متجر إلكتروني متخصص في بيع العسل الطبيعي والمنتجات الغذائية الصحية', technologies:['HTML','CSS','JavaScript'], date:'2024-05-15', featured:true, keywords:['عسل','متجر','غذاء','صحة','طبيعي'], link:'projects/alassimi/index.html', rating:4.6 },
+        { id:'alassimi-honey', name:'متجر العسل الأسيمي - النسخة المطورة', category:'web', description:'نسخة مطورة من متجر العسل الأسيمي مع تحسينات في التصميم والأداء', technologies:['HTML','CSS','JavaScript'], date:'2024-06-01', parent:'alassimi', keywords:['عسل','متجر','مطور','غذاء'], link:'projects/alassimi-honey/index.html', rating:4.7 },
+        { id:'albarakah', name:'متجر البركة', category:'web', description:'متجر إلكتروني متكامل للتمور والمكسرات والمنتجات الغذائية مبني بـ Next.js مع دعم اللغتين', technologies:['Next.js','TypeScript','Tailwind CSS','React','Prisma'], date:'2024-07-01', featured:true, keywords:['تمور','مكسرات','متجر','Next.js','غذاء','عربي'], link:'projects/albarakah/app/page.tsx', rating:4.9 },
+        { id:'almohaseb-pro', name:'المحاسب برو - النسخة البديلة', category:'web', description:'نظام محاسبي احترافي بديل مع لوحة تحكم متقدمة وإدارة الفواتير والعملاء', technologies:['HTML','CSS','JavaScript','Local Storage'], date:'2024-05-20', hasVersions:true, keywords:['محاسبة','فواتير','عملاء','نظام مالي'], link:'projects/almohaseb-pro/index.html', rating:4.5 },
+        { id:'league-app', name:'تطبيق الدوري الرياضي V1', category:'app', description:'تطبيق إدارة الدوريات الرياضية مع جداول المباريات والترتيب والإحصائيات', technologies:['HTML','CSS','JavaScript','PWA'], date:'2024-04-01', hasVersions:true, keywords:['دوري','رياضة','كرة قدم','مباريات','ترتيب','إحصائيات'], link:'projects/league-app/index.html', rating:4.4 },
+        { id:'league-app2', name:'تطبيق الدوري الرياضي V2', category:'app', description:'النسخة الثانية من تطبيق الدوري مع تحسينات في الواجهة والأداء', technologies:['HTML','CSS','JavaScript','PWA'], date:'2024-04-15', parent:'league-app', hasVersions:true, keywords:['دوري','رياضة','V2','مباريات'], link:'projects/league-app2/index.html', rating:4.5 },
+        { id:'league-app3', name:'تطبيق الدوري الرياضي V3', category:'app', description:'النسخة الثالثة من تطبيق الدوري مع دعم الخطوط العربية وتحسينات إضافية', technologies:['HTML','CSS','JavaScript','PWA','Cairo Font'], date:'2024-05-01', parent:'league-app', hasVersions:true, keywords:['دوري','رياضة','V3','عربي','مباريات'], link:'projects/league-app3/index.html', rating:4.6 },
+        { id:'league-app4', name:'تطبيق الدوري الرياضي V4', category:'app', description:'النسخة الرابعة والأكثر تطوراً من تطبيق الدوري الرياضي', technologies:['HTML','CSS','JavaScript','PWA'], date:'2024-05-15', parent:'league-app', hasVersions:true, keywords:['دوري','رياضة','V4','مباريات'], link:'projects/league-app4/index.html', rating:4.7 },
+        { id:'League-Arena-3D', name:'ساحة الدوري ثلاثية الأبعاد', category:'game', description:'تجربة ثلاثية الأبعاد تفاعلية لساحة الدوري الرياضي مع تأثيرات بصرية مذهلة', technologies:['HTML','CSS','JavaScript','Three.js','WebGL'], date:'2024-06-01', featured:true, keywords:['3D','ثلاثي الأبعاد','دوري','رياضة','WebGL','تفاعلي'], link:'projects/League-Arena-3D/index.html', rating:4.8 },
+        { id:'Pdf', name:'أداة PDF', category:'tool', description:'أداة متكاملة لعرض ومعالجة ملفات PDF في المتصفح', technologies:['HTML','CSS','JavaScript','PDF.js'], date:'2024-03-15', keywords:['PDF','ملفات','عرض','معالجة'], link:'projects/Pdf/pdf.html', rating:4.2 },
+        { id:'School', name:'نظام إدارة المدارس', category:'web', description:'نظام متكامل لإدارة المدارس مع إدارة الطلاب والمعلمين والحضور والدرجات', technologies:['HTML','CSS','JavaScript','PWA','Service Worker'], date:'2024-06-15', featured:true, keywords:['مدرسة','تعليم','طلاب','معلمين','حضور','درجات'], link:'projects/School/index.html', rating:4.7 },
+        { id:'Link_management', name:'إدارة الروابط V1', category:'tool', description:'نظام لإدارة وتنظيم الروابط مع حفظها وتصنيفها', technologies:['HTML','CSS','JavaScript'], date:'2024-02-01', hasVersions:true, keywords:['روابط','إدارة','تنظيم','حفظ'], link:'projects/Link_management/Index.html', rating:4.0 },
+        { id:'The_wisdom_V1', name:'ديوان الحكمة V1', category:'app', description:'تطبيق ديوان الحكمة - مجموعة من الحكم والأقوال المأثورة مع واجهة أنيقة', technologies:['HTML','CSS','JavaScript','JSON'], date:'2024-02-01', hasVersions:true, keywords:['حكمة','أقوال','ديوان','مأثورات'], link:'projects/The_wisdom/index.html', rating:4.2 },
+        { id:'al-mohaseb-pro-v1', name:'المحاسب برو - النظام المتكامل', category:'web', description:'نظام محاسبي متكامل متعدد الصفحات مع إدارة العملاء والفواتير والمنتجات والمصاريف والتقارير', technologies:['HTML','CSS','JavaScript','Local Storage','Service Worker','PWA'], date:'2024-06-15', featured:true, hasVersions:true, keywords:['محاسبة','فواتير','عملاء','منتجات','مصاريف','تقارير','نظام مالي'], link:'projects/al-mohaseb-pro/index.html', rating:4.8 }
     ];
 
     const CATEGORIES = {
@@ -170,6 +213,54 @@
         setupBackToTopProgress();
         initAnimateObserver();
     });
+
+    // ============================================
+    // 🆕 REFRESH PROJECTS - تحديث المشاريع (مسح الكاش)
+    // ============================================
+    async function refreshProjects() {
+        const btn = document.getElementById('refreshProjectsBtn');
+        const textEl = btn ? btn.querySelector('.refresh-text') : null;
+
+        if (btn) {
+            btn.disabled = true;
+            btn.classList.add('loading');
+            if (textEl) textEl.textContent = 'جاري التحديث...';
+        }
+
+        try {
+            // 1) مسح localStorage الخاص بالمشاريع
+            localStorage.removeItem('portfolio_projects');
+            localStorage.removeItem('portfolio_cache_time');
+
+            // 2) إلغاء Service Workers
+            if ('serviceWorker' in navigator) {
+                try {
+                    const registrations = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(registrations.map(reg => reg.unregister()));
+                } catch (swErr) {}
+            }
+
+            // 3) مسح كل الـ caches
+            if ('caches' in window) {
+                try {
+                    const cacheNames = await caches.keys();
+                    await Promise.all(cacheNames.map(name => caches.delete(name)));
+                } catch (cacheErr) {}
+            }
+
+            if (textEl) textEl.textContent = 'إعادة التحميل...';
+
+            setTimeout(function() {
+                window.location.reload(true);
+            }, 400);
+        } catch (err) {
+            console.error('❌ خطأ في تحديث المشاريع:', err);
+            if (textEl) textEl.textContent = 'فشل التحديث — إعادة المحاولة...';
+            setTimeout(function() {
+                window.location.reload(true);
+            }, 1200);
+        }
+    }
 
     function initAnimateObserver() {
         var els = document.querySelectorAll('[data-animate]');
@@ -878,12 +969,14 @@
         updateOpenGraph: updateOpenGraph,
         resetOpenGraph: resetOpenGraph,
         initOpenGraphFromUrl: initOpenGraphFromUrl,
-        renderProjects: renderProjects
+        renderProjects: renderProjects,
+        refreshProjects: refreshProjects
     };
 
     window.updateOpenGraph = updateOpenGraph;
     window.resetOpenGraph = resetOpenGraph;
     window.shareProject = shareProject;
+    window.refreshProjects = refreshProjects;
 
-    console.log('✅ Portfolio System Ready — Local Images Mode');
+    console.log('✅ Portfolio System Ready — Local Images Mode v4.1');
 })();

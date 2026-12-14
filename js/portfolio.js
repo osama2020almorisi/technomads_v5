@@ -776,7 +776,19 @@
             link: 'projects/project-structure/structure-explorer.html',
             rating: 5.0,
             version: '2.0'
-        }
+        },
+    {
+    id: 'test-project-1',
+    name: '🧪 مشروع اختبار',
+    category: 'web',
+    description: 'مشروع تجريبي للتأكد من أن الإضافة تعمل',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    date: '2026-12-14',
+    featured: true,
+    keywords: ['اختبار', 'تجربة'],
+    link: 'projects/project-structure/index.html',
+    rating: 5.0
+}
     ];
 
     const CATEGORIES = {
