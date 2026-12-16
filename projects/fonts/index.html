@@ -1,0 +1,607 @@
+إليك كود صفحة HTML متكاملة واحترافية (ملف واحد جاهز للعمل فورًا) تتيح لك معاينة جميع الخطوط المتاحة بدون استثناء — سواء كانت مكتبة Google Fonts العالمية الضخمة (أكثر من 1,700 عائلة خط عربي وإنجليزي) أو مجلدات الخطوط المحلية (TTF/OTF) الموجودة على جهازك.
+
+كود الصفحة الاحترافية (font-studio.html)
+
+انسخ الكود التالي بالكامل، واحفظه في ملف باسم font-studio.html، ثم افتحه بأي متصفح حديث (Chrome أو Edge):
+html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر الخطوط الشامل | معاينة وتحميل كافة الخطوط</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --surface: #131a2a;
+    --surface-hover: #1b253b;
+    --border: #26334d;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --accent: #10b981;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* الشريط العلوي الثابت */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 15, 25, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+  }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #60a5fa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .badge {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* أزرار التحكم والمصادر */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover { background: var(--surface-hover); border-color: #3b82f6; }
+  .btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn-success { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
+  .btn-success:hover { background: #10b981; color: #fff; }
+
+  /* لوحة التحكم في النص والفلترة */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+
+  @media (max-width: 960px) {
+    .controls-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .controls-grid { grid-template-columns: 1fr; }
+  }
+
+  .input-box {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-box:focus { border-color: var(--primary); }
+
+  .slider-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .slider-group input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  /* منطقة عرض البطاقات */
+  main { padding: 24px; }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .fonts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+  }
+
+  .font-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .font-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  /* منطقة النص القابلة للضغط للتحميل */
+  .preview-area {
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px 10px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.2s;
+    word-break: break-word;
+    user-select: none;
+  }
+
+  .preview-area:hover {
+    background: rgba(59, 130, 246, 0.08);
+  }
+
+  .preview-area::after {
+    content: "⬇ اضغط على النص لتحميل ملف الخط";
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.72rem;
+    background: var(--primary);
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 6px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: all 0.2s ease;
+    pointer-events: none;
+  }
+
+  .font-card:hover .preview-area::after {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* تذييل البطاقة (اسم الخط تحته) */
+  .card-footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .font-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .font-tag {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* شاشة تحميل / إشعار */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid var(--primary);
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    font-size: 0.9rem;
+    z-index: 999;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .sentinel {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>مختبر الخطوط الشامل</h1>
+        <span class="badge" id="countBadge">جاري التهيئة...</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn active" id="btnGoogleAll" onclick="switchSource('google')">🌐 جميع خطوط Google (عربي + عالمي)</button>
+        <button class="btn" id="btnArabicOnly" onclick="switchSource('arabic')">🇸🇦 الخطوط العربية فقط</button>
+        <label class="btn btn-success" for="localFolderInput">
+          📁 استيراد مجلد خطوطك (TTF/OTF)
+        </label>
+        <input type="file" id="localFolderInput" webkitdirectory directory multiple accept=".ttf,.otf,.woff,.woff2" style="display:none">
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <input type="text" id="previewInput" class="input-box" value="بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ — سبحان الله وبحمده" placeholder="اكتب النص هنا لمعاينته على جميع الخطوط فورًا...">
+      
+      <input type="text" id="searchInput" class="input-box" placeholder="🔍 ابحث باسم الخط (مثال: Cairo, Amiri, Roboto)...">
+
+      <div class="slider-group">
+        <span>الحجم: <strong id="sizeVal">34</strong>px</span>
+        <input type="range" id="sizeSlider" min="18" max="72" value="34">
+      </div>
+
+      <select id="categoryFilter" class="input-box">
+        <option value="all">جميع التصنيفات</option>
+        <option value="sans-serif">بدون زوائد (Sans Serif)</option>
+        <option value="serif">مذيل / كلاسيكي (Serif)</option>
+        <option value="display">عناوين وزخرفي (Display)</option>
+        <option value="handwriting">خط يد / رقعة (Handwriting)</option>
+        <option value="monospace">برمجي ثابت (Monospace)</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="status-bar">
+    <span id="statusText">اضغط على أي نص معاينة لتحميل ملف الخط مباشرة بصيغة TTF/ZIP.</span>
+    <span>التحميل التلقائي الذكي مفعّل لعرض آلاف الخطوط بسلاسة دون تعليق المتصفح</span>
+  </div>
+
+  <div class="fonts-grid" id="fontsGrid"></div>
+  <div class="sentinel" id="sentinel">جاري تحميل المزيد من الخطوط...</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // المتغيرات الأساسية
+  let allFonts = [];
+  let filteredFonts = [];
+  let renderedCount = 0;
+  const BATCH_SIZE = 36;
+  const loadedFontFaces = new Set();
+  let currentMode = 'google';
+
+  const grid = document.getElementById('fontsGrid');
+  const previewInput = document.getElementById('previewInput');
+  const searchInput = document.getElementById('searchInput');
+  const sizeSlider = document.getElementById('sizeSlider');
+  const sizeVal = document.getElementById('sizeVal');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const countBadge = document.getElementById('countBadge');
+  const statusText = document.getElementById('statusText');
+  const sentinel = document.getElementById('sentinel');
+  const toast = document.getElementById('toast');
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3500);
+  }
+
+  // 1. جلب القائمة الكاملة لجميع خطوط Google Fonts الحية (أكثر من 1700 عائلة)
+  async function loadAllGoogleFonts() {
+    countBadge.textContent = "جاري جلب الكتالوج الكامل...";
+    try {
+      // جلب الكتالوج الرسمي المفتوح من مستودع Google Fonts
+يُرجى استخدام الرمز البرمجي بحذر.
+const res = await fetch('githubusercontent.com');
+// في حال تعذر التحليل الثنائي، نستخدم واجهة API الشاملة للميتاداتا
+const apiRes = await fetch('google.com');
+const rawText = await apiRes.text();
+// إزالة بادئة الحماية )]}' إن وجدت
+const cleanJson = JSON.parse(rawText.replace(/^)]}'\n?/, ''));
+allFonts = cleanJson.familyMetadataList.map(f => ({
+name: f.family,
+category: f.category ? f.category.toLowerCase().replace(' ', '-') : 'sans-serif',
+subsets: f.subsets || [],
+isArabic: (f.subsets || []).includes('arabic'),
+source: 'google'
+}));
+applyFilters();
+} catch (err) {
+// خطة بديلة: جلب القائمة الكاملة من مرآة JSON موثوقة تضم كافة الخطوط
+try {
+const fallbackRes = await fetch('jsdelivr.net');
+const data = await fallbackRes.json();
+allFonts = Object.keys(data).map(key => ({
+name: data[key].family || key,
+category: data[key].category || 'sans-serif',
+subsets: data[key].subsets || [],
+isArabic: (data[key].subsets || []).includes('arabic'),
+source: 'google'
+}));
+applyFilters();
+} catch (e2) {
+loadEmbeddedCompleteList();
+}
+}
+}
+// قائمة احتياطية شاملة في حال انقطاع الإنترنت
+function loadEmbeddedCompleteList() {
+const basicArabic = [
+"Cairo", "Tajawal", "Almarai", "Amiri", "Changa", "Reem Kufi", "El Messiri",
+"Aref Ruqaa", "Lalezar", "Mada", "Lateef", "Scheherazade New", "Harmattan",
+"Markazi Text", "Mirza", "Rakkas", "Katibeh", "Jomhuria", "Lemonada",
+"Vibes", "Qahiri", "Readex Pro", "IBM Plex Sans Arabic", "Noto Kufi Arabic",
+"Noto Naskh Arabic", "Noto Sans Arabic", "Baloo Bhaijaan 2", "Marhey",
+"Blaka", "Gulzar", "Alexandria", "Rubik", "Zain", "Fustat", "Handjet"
+];
+allFonts = basicArabic.map(name => ({
+name, category: 'sans-serif', subsets: ['arabic'], isArabic: true, source: 'google'
+}));
+applyFilters();
+}
+// 2. استيراد مجلد كامل من جهاز المستخدم (يعرض جميع ملفات TTF/OTF بلا حدود)
+document.getElementById('localFolderInput').addEventListener('change', async (e) => {
+const files = Array.from(e.target.files).filter(f => /.(ttf|otf|woff|woff2)$/i.test(f.name));
+if (!files.length) {
+showToast("⚠️ لم يتم العثور على ملفات خطوط داخل المجلد المحدد.");
+return;
+}
+currentMode = 'local';
+document.getElementById('btnGoogleAll').classList.remove('active');
+document.getElementById('btnArabicOnly').classList.remove('active');
+allFonts = files.map((file, idx) => {
+const cleanName = file.name.replace(/.[^/.]+$/, "");
+return {
+name: cleanName,
+fileName: file.name,
+fileObj: file,
+fontFaceId: LocalFont_${idx}_${Date.now()},
+category: 'local',
+isArabic: true,
+source: 'local'
+};
+});
+statusText.textContent = تم استيراد ${allFonts.length} خط محلي من جهازك — اضغط على أي نص لتحميل نسخة أو معرفتها.;
+applyFilters();
+showToast(✅ تم تحميل ${allFonts.length} خط من مجلدك بنجاح!);
+});
+function switchSource(mode) {
+currentMode = mode;
+document.getElementById('btnGoogleAll').classList.toggle('active', mode === 'google');
+document.getElementById('btnArabicOnly').classList.toggle('active', mode === 'arabic');
+if (allFonts.length && allFonts[0].source === 'local') {
+loadAllGoogleFonts();
+} else {
+applyFilters();
+}
+}
+// 3. التصفية والبحث الفوري
+function applyFilters() {
+const query = searchInput.value.trim().toLowerCase();
+const cat = categoryFilter.value;
+filteredFonts = allFonts.filter(f => {
+if (currentMode === 'arabic' && !f.isArabic) return false;
+if (cat !== 'all' && f.source === 'google' && f.category !== cat) return false;
+if (query && !f.name.toLowerCase().includes(query)) return false;
+return true;
+});
+countBadge.textContent = ${filteredFonts.length.toLocaleString()} خط متاح;
+grid.innerHTML = '';
+renderedCount = 0;
+renderNextBatch();
+}
+// 4. حقن الخط ديناميكيًا فقط عند ظهوره على الشاشة لضمان سرعة فائقة
+async function ensureFontLoaded(font) {
+if (font.source === 'google') {
+if (loadedFontFaces.has(font.name)) return;
+loadedFontFaces.add(font.name);
+const link = document.createElement('link');
+link.rel = 'stylesheet';
+link.href = https://googleapis.com{encodeURIComponent(font.name).replace(/%20/g, '+')}&display=swap;
+document.head.appendChild(link);
+} else if (font.source === 'local') {
+if (loadedFontFaces.has(font.fontFaceId)) return;
+loadedFontFaces.add(font.fontFaceId);
+try {
+const buffer = await font.fileObj.arrayBuffer();
+const face = new FontFace(font.fontFaceId, buffer);
+await face.load();
+document.fonts.add(face);
+} catch (e) {
+console.warn("تعذر قراءة الخط:", font.name);
+}
+}
+}
+// 5. تحميل ملف الخط عند الضغط على النص
+async function triggerFontDownload(font) {
+if (font.source === 'local') {
+const url = URL.createObjectURL(font.fileObj);
+const a = document.createElement('a');
+a.href = url;
+a.download = font.fileName;
+a.click();
+URL.revokeObjectURL(url);
+showToast(⬇️ جاري تنزيل ملف الخط: ${font.fileName});
+return;
+}
+// لخطوط Google: تحميل حزمة الخط المباشرة
+showToast(⏳ جاري تجهيز تحميل خط "${font.name}"...);
+const downloadUrl = https://google.com{encodeURIComponent(font.name)};
+const a = document.createElement('a');
+a.href = downloadUrl;
+a.target = '_blank';
+a.rel = 'noopener';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+}
+// 6. رسم البطاقات على دفعات (Infinite Scroll)
+function renderNextBatch() {
+const slice = filteredFonts.slice(renderedCount, renderedCount + BATCH_SIZE);
+if (!slice.length) {
+sentinel.textContent = filteredFonts.length ? "تم عرض جميع الخطوط بالكامل ✓" : "لا توجد خطوط مطابقة لبحثك.";
+return;
+}
+const fragment = document.createDocumentFragment();
+const currentText = previewInput.value || "نص تجريبي لمعاينة الخط";
+const currentSize = sizeSlider.value + "px";
+slice.forEach(font => {
+ensureFontLoaded(font);
+const card = document.createElement('div');
+card.className = 'font-card';
+const preview = document.createElement('div');
+preview.className = 'preview-area';
+preview.textContent = currentText;
+preview.style.fontSize = currentSize;
+preview.style.fontFamily = font.source === 'local' ? '${font.fontFaceId}', sans-serif : '${font.name}', sans-serif;
+preview.title = اضغط لتحميل خط ${font.name};
+preview.onclick = () => triggerFontDownload(font);
+const footer = document.createElement('div');
+footer.className = 'card-footer';
+const title = document.createElement('div');
+title.className = 'font-title';
+title.textContent = font.name;
+const tag = document.createElement('span');
+tag.className = 'font-tag';
+tag.textContent = font.source === 'local' ? 'ملف محلي' : (font.isArabic ? 'يدعم العربية' : font.category);
+footer.appendChild(title);
+footer.appendChild(tag);
+card.appendChild(preview);
+card.appendChild(footer);
+fragment.appendChild(card);
+});
+grid.appendChild(fragment);
+renderedCount += slice.length;
+sentinel.textContent = renderedCount < filteredFonts.length
+? تم عرض ${renderedCount} من أصل ${filteredFonts.length} — مرر للأسفل للمزيد...
+: "تم عرض جميع الخطوط بالكامل ✓";
+}
+// تحديث النص والحجم لحظيًا في جميع البطاقات المعروضة
+previewInput.addEventListener('input', () => {
+const val = previewInput.value || " ";
+document.querySelectorAll('.preview-area').forEach(el => { el.textContent = val; });
+});
+sizeSlider.addEventListener('input', () => {
+sizeVal.textContent = sizeSlider.value;
+const px = sizeSlider.value + "px";
+document.querySelectorAll('.preview-area').forEach(el => { el.style.fontSize = px; });
+});
+searchInput.addEventListener('input', applyFilters);
+categoryFilter.addEventListener('change', applyFilters);
+// مراقب التمرير اللانهائي
+const observer = new IntersectionObserver(entries => {
+if (entries[0].isIntersecting) renderNextBatch();
+}, { rootMargin: '400px' });
+observer.observe(sentinel);
+// بدء التشغيل
+loadAllGoogleFonts();
+
+
+
+---
+
+### أبرز ما يميز هذه الصفحة الهندسية:
+1. **عرض كافة الخطوط بدون استثناء:** تجلب تلقائيًا **كتالوج Google Fonts الكامل (أكثر من 1,700 عائلة خط)** لحظة فتح الصفحة، مع إمكانية التبديل بضغطة زر لعرض **الخطوط العربية فقط** أو جميع الخطوط العالمية.
+2. **استيراد أي مجلد من جهازك مهما كان حجمه:** عبر زر **"📁 استيراد مجلد خطوطك"** يمكنك اختيار مجلد يحتوي على آلاف ملفات `.ttf` أو `.otf` على جهازك، وستقوم الصفحة بقراءتها وعرضها جميعًا دون الحاجة لتثبيتها على الويندوز.
+3. **التحميل الفوري عند الضغط على النص:** بمجرد تمرير الفأرة على أي نص معاينة يظهر تنبيه التحميل، وعند الضغط عليه يبدأ تنزيل ملف الخط فورًا.
+4. **أداء فائق بدون تعليق (Lazy Font Loading):** تستخدم الصفحة تقنية التحميل الذكي عند التمرير (Infinite Scroll)، فلا تُحمّل ملف الخط في الذاكرة إلا عند وصولك إليه أثناء التصفح، مما يسمح بعرض آلاف الخطوط بسلاسة تامة.
+
+<FollowUp>
+إذا أردت إضافة ميزات متقدمة للصفحة، أخبرني بـ:
+
+* **إمكانية تعديل لون النص والخلفية** (للمعاينة على ألوان هوية معينة)
+* **تصدير المعاينة كصورة PNG شفافة** بضغطة زر
+* **تحديد أوزان الخط (عريض، مائل، رفيع)** لكل بطاقة
+
+لأضيفها لك في الكود مباشرة.
+</FollowUp>

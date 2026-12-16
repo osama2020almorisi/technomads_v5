@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>مختبر الخطوط الشامل | معاينة وتحميل كافة الخطوط</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --surface: #111827;
+    --surface-hover: #1e293b;
+    --border: #263248;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --accent: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* الشريط العلوي المتجاوب */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #60a5fa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .badge {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* أزرار التبديل والرفع - مريحة للمس على الجوال */
+  .actions {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    width: 100%;
+    scrollbar-width: none;
+  }
+
+  .actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 860px) {
+    .actions {
+      width: auto;
+      padding-bottom: 0;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .btn-success {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.4);
+    color: #34d399;
+  }
+
+  /* شبكة أدوات التحكم */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .controls-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .controls-grid {
+      grid-template-columns: 2fr 1.2fr 1fr 1fr;
+    }
+  }
+
+  .input-box {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-box:focus {
+    border-color: var(--primary);
+  }
+
+  .slider-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .slider-group input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+    height: 6px;
+    cursor: pointer;
+  }
+
+  /* منطقة عرض البطاقات */
+  main {
+    padding: 18px 0 40px;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fonts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .fonts-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .fonts-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+  }
+
+  .font-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+    position: relative;
+  }
+
+  .font-card:hover, .font-card:active {
+    border-color: var(--primary);
+  }
+
+  /* منطقة معاينة النص */
+  .preview-area {
+    min-height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 8px;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: background 0.2s;
+    word-break: break-word;
+    user-select: none;
+  }
+
+  .preview-area:hover, .preview-area:active {
+    background: rgba(59, 130, 246, 0.1);
+  }
+
+  /* تذييل البطاقة (اسم الخط تحته + زر تحميل واضح للجوال) */
+  .card-footer {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .font-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  .font-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    direction: ltr;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .font-tag {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .dl-pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .dl-pill:active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* إشعار عائم */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 16px;
+    right: 16px;
+    max-width: 420px;
+    margin: 0 auto;
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid var(--primary);
+    padding: 12px 18px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    font-size: 0.88rem;
+    text-align: center;
+    z-index: 999;
+    display: none;
+  }
+
+  .sentinel {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>مختبر الخطوط الشامل</h1>
+        <span class="badge" id="countBadge">جاري التحميل...</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn active" id="btnGoogleAll" onclick="switchSource('google')">🌐 جميع الخطوط</button>
+        <button class="btn" id="btnArabicOnly" onclick="switchSource('arabic')">🇸🇦 العربية فقط</button>
+        <label class="btn btn-success" for="localFilesInput">📁 اختر ملفات TTF من هاتفك</label>
+        <input type="file" id="localFilesInput" multiple accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,application/x-font-ttf" style="display:none">
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <input type="text" id="previewInput" class="input-box" value="بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ — سبحان الله" placeholder="اكتب النص هنا لمعاينته على كل الخطوط...">
+
+      <input type="text" id="searchInput" class="input-box" placeholder="🔍 ابحث باسم الخط (Cairo, Amiri...)">
+
+      <div class="slider-group">
+        <span>الحجم: <strong id="sizeVal">32</strong>px</span>
+        <input type="range" id="sizeSlider" min="18" max="68" value="32">
+      </div>
+
+      <select id="categoryFilter" class="input-box">
+        <option value="all">جميع التصنيفات</option>
+        <option value="sans-serif">بدون زوائد (Sans Serif)</option>
+        <option value="serif">كلاسيكي (Serif)</option>
+        <option value="display">عناوين وزخرفي (Display)</option>
+        <option value="handwriting">خط يد / رقعة (Handwriting)</option>
+        <option value="monospace">برمجي (Monospace)</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="status-bar">
+    <span id="statusText">اضغط على أي نص معاينة لتحميل ملف الخط مباشرة.</span>
+  </div>
+
+  <div class="fonts-grid" id="fontsGrid"></div>
+  <div class="sentinel" id="sentinel">جاري تحميل الخطوط...</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let allFonts = [];
+  let filteredFonts = [];
+  let renderedCount = 0;
+  const BATCH_SIZE = 30;
+  const loadedFontFaces = new Set();
+  let currentMode = 'google';
+
+  const grid = document.getElementById('fontsGrid');
+  const previewInput = document.getElementById('previewInput');
+  const searchInput = document.getElementById('searchInput');
+  const sizeSlider = document.getElementById('sizeSlider');
+  const sizeVal = document.getElementById('sizeVal');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const countBadge = document.getElementById('countBadge');
+  const statusText = document.getElementById('statusText');
+  const sentinel = document.getElementById('sentinel');
+  const toast = document.getElementById('toast');
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+      toast.style.display = 'none';
+    }, 3500);
+  }
+
