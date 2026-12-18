@@ -1,6 +1,8 @@
 /* Offline data layer: IndexedDB replaces the former Express API. */
 (() => {
  const DB='sanhan-education-local', VERSION=1;
+ /* ⭐ مسار ديناميكي ذكي لملف sanhan-data.json - يعمل في أي مكان */
+ const SEED_URL=(()=>{const scripts=document.getElementsByTagName('script');for(let s of scripts){if(s.src&&s.src.includes('/js/api.js')){return s.src.replace(/\/js\/api\.js.*$/,'/data/sanhan-data.json');}}return '/data/sanhan-data.json';})();
  const defaults={schools:[],employees:[],users:[],audit:[],settings:{systemName:'نظام سنحان التعليمي',directorate:'مديرية سنحان وبني بهلول',headerLines:['الجمهورية اليمنية - وزارة التربية والتعليم','مديرية سنحان وبني بهلول - الإدارة العامة','نظام إدارة المدارس والكوادر التربوية'],printFooter:'نظام سنحان التعليمي - 1448هـ',logo:''},backups:[]};
  let dbPromise;
  function db(){if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open(DB,VERSION);r.onupgradeneeded=()=>{const d=r.result;Object.keys(defaults).forEach(k=>{if(!d.objectStoreNames.contains(k))d.createObjectStore(k)});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});return dbPromise}
@@ -17,7 +19,33 @@
  async function syncSchools(){const em=await get('employees'),old=await get('schools'),map=new Map();for(const e of em){if(!e.schoolCode)continue;if(!map.has(e.schoolCode))map.set(e.schoolCode,{schoolCode:e.schoolCode,schoolName:e.schoolName||'مدرسة غير مسماة',directorate:e.directorateAfter||e.directorate||'سنحان وبني بهلول',createdAt:new Date().toISOString()});if(e.schoolName)map.get(e.schoolCode).schoolName=e.schoolName;}const oldMap=new Map(old.map(s=>[s.schoolCode,s]));await set('schools',[...map.values()].map(s=>({...s,createdAt:oldMap.get(s.schoolCode)?.createdAt||s.createdAt})));}
  async function snapshot(){return{createdAt:new Date().toISOString(),schools:await get('schools'),employees:await get('employees'),settings:await get('settings'),users:(await get('users')).map(({passwordHash,...u})=>u)}}
  async function backup(label='manual'){const b=await get('backups'),snap=await snapshot(),name=`${new Date().toISOString().replace(/[:.]/g,'-')}_${label}.json`;b.unshift({name,createdAt:snap.createdAt,data:snap});await set('backups',b.slice(0,30));return name}
- async function initialize(){const users=await get('users');if(!users.length){users.push({id:uid(),username:'admin',name:'مدير النظام',passwordHash:await digest('admin123'),role:'admin',active:true,lastLogin:null,createdAt:new Date().toISOString()});await set('users',users)}if(!localStorage.getItem('sanhan_local_install'))localStorage.setItem('sanhan_local_install','1')}
+
+ /* ============ ⭐ جديد: تحميل البيانات الأولية من JSON تلقائياً ============ */
+ async function seedFromJSON(){
+  try{
+   const em=await get('employees');
+   if(em&&em.length>0)return; // البيانات موجودة بالفعل، لا داعي للتحميل
+   console.log('📦 تحميل البيانات الأولية من JSON...');
+   const res=await fetch(SEED_URL);
+   if(!res.ok){console.warn('⚠️ لم يتم العثور على ملف البيانات:',SEED_URL);return;}
+   const data=await res.json();
+   if(data.schools&&data.schools.length){await set('schools',data.schools);console.log('✅ تم تحميل',data.schools.length,'مدرسة');}
+   if(data.employees&&data.employees.length){await set('employees',data.employees);console.log('✅ تم تحميل',data.employees.length,'موظف');}
+  }catch(err){
+   console.warn('⚠️ فشل تحميل البيانات الأولية:',err.message);
+  }
+ }
+
+ async function initialize(){
+  const users=await get('users');
+  if(!users.length){
+   users.push({id:uid(),username:'admin',name:'مدير النظام',passwordHash:await digest('admin123'),role:'admin',active:true,lastLogin:null,createdAt:new Date().toISOString()});
+   await set('users',users);
+  }
+  /* ⭐ استدعاء التحميل التلقائي من JSON */
+  await seedFromJSON();
+  if(!localStorage.getItem('sanhan_local_install'))localStorage.setItem('sanhan_local_install','1');
+ }
  const API={base:()=>'',url:p=>p,token,
  async request(url,options={}){await initialize();const method=(options.method||'GET').toUpperCase(),u=new URL(url,location.href),p=u.pathname.replace(/\/$/,'')||'/',parts=p.split('/').filter(Boolean),body=options.body;const logged=!!token();if(p==='/api/auth/login'&&method==='POST'){const data=JSON.parse(body||'{}'),users=await get('users'),user=users.find(x=>x.username===clean(data.username)&&x.active);if(!user||user.passwordHash!==await digest(String(data.password||'')))throw Error('اسم المستخدم أو كلمة المرور غير صحيحة');user.lastLogin=new Date().toISOString();await set('users',users);localStorage.setItem('sanhan_user_id',user.id);localStorage.setItem('sanhan_user',JSON.stringify({id:user.id,username:user.username,name:user.name,role:user.role,lastLogin:user.lastLogin}));localStorage.setItem('sanhan_token','LOCAL-'+user.id);await log('LOGIN','تسجيل دخول ناجح');return{token:token(),user:JSON.parse(localStorage.getItem('sanhan_user'))}}
  if(p==='/api/health')return{ok:true,mode:'offline-local'};
