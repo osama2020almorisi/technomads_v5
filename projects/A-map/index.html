@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>عارض الخرائط الفضائية فائق الدقة</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- html2canvas + jsPDF for high-res export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Inter', 'sans-serif'],
+            mono: ['Inter', 'monospace'],
+          },
+          colors: {
+            navy: '#0B132B',
+            slateDark: '#070B09',
+            neonCyan: '#00E5FF',
+            neonEmerald: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      overflow: hidden; background-color: #070B09; color: #F8FAFC;
+      font-family: 'Tajawal', 'Inter', sans-serif;
+    }
+    #map {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 1; background: #070B09;
+    }
+    .leaflet-tile-pane {
+      transition: filter 0.25s ease;
+      will-change: filter;
+    }
+    .leaflet-tile { image-rendering: -webkit-optimize-contrast; }
+    .glass-panel {
+      background: rgba(11, 19, 43, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .pulse-marker {
+      position: relative; width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pulse-marker .dot {
+      width: 12px; height: 12px; background: #00E5FF;
+      border: 2px solid #070B09; border-radius: 50%; z-index: 2;
+      box-shadow: 0 0 12px #00E5FF;
+    }
+    .pulse-marker .ring {
+      position: absolute; width: 100%; height: 100%; border-radius: 50%;
+      border: 2px solid #00E5FF; animation: pulseRing 1.8s infinite ease-out; opacity: 0.8;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.6); opacity: 0.9; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%;
+      height: 5px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16); outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 16px; height: 16px;
+      border-radius: 50%; background: #00E5FF; border: 2px solid #0B132B;
+      cursor: pointer; box-shadow: 0 0 10px rgba(0, 229, 255, 0.65);
+    }
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(0, 229, 255, 0.35); border-radius: 999px;
+    }
+    .leaflet-control-zoom { display: none !important; }
+    .leaflet-control-attribution {
+      background: rgba(7, 11, 9, 0.65) !important;
+      color: #94A3B8 !important; font-size: 10px !important;
+      border-top-left-radius: 8px;
+    }
+    .leaflet-control-attribution a { color: #00E5FF !important; }
+
+    /* ===== Print/Export UI ===== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 3000;
+      background: rgba(2, 6, 20, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px;
+      animation: fadeIn 0.18s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-card {
+      background: linear-gradient(160deg, rgba(11,19,43,0.98), rgba(6,12,26,0.98));
+      border: 1px solid rgba(0,229,255,0.28);
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      max-width: 720px; width: 100%;
+      max-height: 92vh; overflow-y: auto;
+      padding: 18px;
+      animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(18px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .opt-pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #CBD5E1; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-pill:hover { background: rgba(0,229,255,0.14); color: #fff; }
+    .opt-pill.active {
+      background: rgba(0,229,255,0.22);
+      color: #00E5FF;
+      border-color: rgba(0,229,255,0.6);
+      box-shadow: 0 0 12px rgba(0,229,255,0.35);
+    }
+    #exportPreviewWrap {
+      background:
+        linear-gradient(45deg, #0a1224 25%, transparent 25%),
+        linear-gradient(-45deg, #0a1224 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #0a1224 75%),
+        linear-gradient(-45deg, transparent 75%, #0a1224 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+      border: 1px solid rgba(0,229,255,0.25);
+      border-radius: 14px;
+      overflow: auto;
+      max-height: 340px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px;
+    }
+    #exportPreviewWrap img {
+      max-width: 100%; height: auto; border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .spinner {
+      width: 22px; height: 22px;
+      border: 3px solid rgba(0,229,255,0.25);
+      border-top-color: #00E5FF;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- SVG Sharpen Filter -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <filter id="sharpen-filter">
+        <feConvolveMatrix id="sharpen-matrix" order="3" preserveAlpha="true" kernelMatrix="
+          0 -0.25 0
+         -0.25 2 -0.25
+          0 -0.25 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Main Map -->
+  <div id="map"></div>
+
+  <!-- Top Search & Layers -->
+  <div class="fixed top-3 right-3 left-3 z-[1000] flex flex-col gap-2 pointer-events-none max-w-2xl mx-auto">
+    <div class="glass-panel rounded-2xl p-2 flex items-center gap-2 pointer-events-auto">
+      <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/15 text-neonCyan shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </div>
+      <input id="searchInput" type="text" placeholder="ابحث عن مدينة، حي، معلم، أو إحداثيات (مثال: يريم)..."
+        class="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base outline-none px-1" autocomplete="off" />
+      <button id="searchBtn" class="px-4 py-2 rounded-xl bg-gradient-to-l from-cyan-400 to-emerald-400 text-slateDark font-bold text-sm hover:opacity-90 active:scale-95 transition shrink-0 cursor-pointer">بحث</button>
+    </div>
+
+    <div id="searchResults" class="hidden glass-panel rounded-2xl overflow-hidden pointer-events-auto max-h-60 overflow-y-auto custom-scroll"></div>
+
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 pointer-events-auto no-scrollbar">
+      <button data-layer="googleHybrid" class="layer-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold glass-panel border-neonCyan text-neonCyan bg-cyan-500/20 whitespace-nowrap transition cursor-pointer">قمر صناعي + تسميات (Google)</button>
+      <button data-layer="googleSat" class="layer-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold glass-panel text-slate-200 hover:text-white whitespace-nowrap transition cursor-pointer">قمر صناعي صافي (Google)</button>
+      <button data-layer="esri" class="layer-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold glass-panel text-slate-200 hover:text-white whitespace-nowrap transition cursor-pointer">Esri فائق الدقة</button>
+      <button data-layer="osm" class="layer-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold glass-panel text-slate-200 hover:text-white whitespace-nowrap transition cursor-pointer">خريطة الشوارع (OSM)</button>
+    </div>
+  </div>
+
+  <!-- Left Actions -->
+  <div class="fixed left-3 bottom-24 sm:bottom-20 z-[1000] flex flex-col gap-2">
+    <button id="zoomInBtn" title="تكبير" class="glass-panel w-11 h-11 rounded-xl flex items-center justify-center text-white hover:text-neonCyan active:scale-95 transition text-xl font-bold cursor-pointer">+</button>
+    <button id="zoomOutBtn" title="تصغير" class="glass-panel w-11 h-11 rounded-xl flex items-center justify-center text-white hover:text-neonCyan active:scale-95 transition text-xl font-bold cursor-pointer">−</button>
+    <button id="locateYareemBtn" title="العودة إلى يريم" class="glass-panel w-11 h-11 rounded-xl flex items-center justify-center text-neonEmerald hover:bg-emerald-500/20 active:scale-95 transition cursor-pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+    </button>
+    <button id="measureToggleBtn" title="قياس المسافة" class="glass-panel w-11 h-11 rounded-xl flex items-center justify-center text-slate-200 hover:text-neonCyan active:scale-95 transition cursor-pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/>
+        <path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>
+      </svg>
+    </button>
+    <button id="toggleClarityBtn" title="لوحة تحسين الوضوح" class="glass-panel w-11 h-11 rounded-xl flex items-center justify-center text-neonCyan bg-cyan-500/15 border-neonCyan active:scale-95 transition cursor-pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+      </svg>
+    </button>
+    <!-- ===== NEW: PRINT / EXPORT BUTTON ===== -->
+    <button id="exportBtn" title="طباعة / تصدير الخريطة بدقة عالية" class="glass-panel w-11 h-11 rounded-xl flex items-center justify-center text-white bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border-fuchsia-400/40 active:scale-95 transition cursor-pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9V2h12v7"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8" rx="1"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Clarity Panel -->
+  <div id="clarityPanel" class="fixed right-3 bottom-24 sm:bottom-20 z-[1000] glass-panel rounded-2xl p-4 w-72 max-w-[calc(100vw-6rem)] transition-all duration-300">
+    <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-neonCyan shadow-[0_0_8px_#00E5FF]"></span>
+        <h2 class="text-sm font-bold text-white">تحسين الوضوح الفوري</h2>
+      </div>
+      <button id="closeClarityBtn" class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer">&times;</button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-1.5 mb-3">
+      <button data-preset="normal" class="preset-btn py-1.5 px-1 rounded-lg text-[11px] font-bold bg-white/10 hover:bg-cyan-500/20 text-white border border-white/10 transition cursor-pointer">طبيعي</button>
+      <button data-preset="sharp" class="preset-btn py-1.5 px-1 rounded-lg text-[11px] font-bold bg-cyan-500/20 text-neonCyan border border-neonCyan/60 transition cursor-pointer">حدة عالية</button>
+      <button data-preset="contrast" class="preset-btn py-1.5 px-1 rounded-lg text-[11px] font-bold bg-white/10 hover:bg-emerald-500/20 text-emerald-300 border border-white/10 transition cursor-pointer">تباين واضح</button>
+    </div>
+
+    <div class="space-y-2.5 text-xs">
+      <div>
+        <div class="flex justify-between mb-1 text-slate-300">
+          <span>الحدة (Sharpen)</span><span id="sharpVal" class="font-mono text-neonCyan">0.35</span>
+        </div>
+        <input id="sharpSlider" type="range" min="0" max="1" step="0.05" value="0.35" />
+      </div>
+      <div>
+        <div class="flex justify-between mb-1 text-slate-300">
+          <span>التباين (Contrast)</span><span id="contrastVal" class="font-mono text-neonCyan">115%</span>
+        </div>
+        <input id="contrastSlider" type="range" min="80" max="180" step="5" value="115" />
+      </div>
+      <div>
+        <div class="flex justify-between mb-1 text-slate-300">
+          <span>السطوع (Brightness)</span><span id="brightnessVal" class="font-mono text-neonCyan">105%</span>
+        </div>
+        <input id="brightnessSlider" type="range" min="70" max="150" step="5" value="105" />
+      </div>
+      <div>
+        <div class="flex justify-between mb-1 text-slate-300">
+          <span>تشبع الألوان (Saturation)</span><span id="saturateVal" class="font-mono text-neonCyan">115%</span>
+        </div>
+        <input id="saturateSlider" type="range" min="50" max="200" step="5" value="115" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2 mt-3.5 pt-3 border-t border-white/10">
+      <button id="quickZoomBtn" class="py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-neonCyan/40 text-neonCyan text-xs font-bold active:scale-95 transition cursor-pointer">تكبير سريع +2</button>
+      <button id="reloadTilesBtn" class="py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-neonEmerald/40 text-emerald-300 text-xs font-bold active:scale-95 transition cursor-pointer">تحديث البلاطات</button>
+    </div>
+  </div>
+
+  <!-- Measure Banner -->
+  <div id="measureBanner" class="hidden fixed top-36 right-1/2 translate-x-1/2 z-[1000] glass-panel rounded-full px-4 py-1.5 flex items-center gap-3 text-xs border-emerald-400/50">
+    <span class="text-emerald-300 font-bold">وضع القياس نشط: انقر على الخريطة لإضافة نقاط</span>
+    <span id="measureTotal" class="font-mono text-white bg-white/10 px-2 py-0.5 rounded-full">0 م</span>
+    <button id="clearMeasureBtn" class="text-rose-400 hover:text-rose-300 font-bold cursor-pointer">مسح</button>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="fixed bottom-3 right-3 left-3 z-[1000] flex justify-center pointer-events-none">
+    <div class="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-3 sm:gap-5 text-xs pointer-events-auto max-w-full overflow-x-auto">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="text-slate-400">الإحداثيات:</span>
+        <span id="coordsDisplay" class="font-mono text-white font-semibold" dir="ltr">14.29810, 44.37790</span>
+      </div>
+      <div class="h-4 w-px bg-white/15 shrink-0"></div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="text-slate-400">التكبير:</span>
+        <span id="zoomDisplay" class="font-mono text-neonCyan font-bold">Zoom: 17</span>
+      </div>
+      <button id="copyCoordsBtn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cyan-500/20 text-neonCyan font-bold transition shrink-0 cursor-pointer">نسخ</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[2000] glass-panel px-5 py-2.5 rounded-xl text-sm font-bold text-neonCyan border-neonCyan/50 shadow-2xl"></div>
+
+  <!-- ============================================================= -->
+  <!-- ============== EXPORT / PRINT MODAL (Hidden) ================ -->
+  <!-- ============================================================= -->
+  <div id="exportModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-fuchsia-400 shadow-[0_0_8px_#E879F9]"></span>
+          <h2 class="text-base font-extrabold text-white">تصدير الخريطة بدقة عالية</h2>
+        </div>
+        <button id="closeExportBtn" class="text-slate-400 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <p class="text-[12px] text-slate-400 mb-3 leading-relaxed">
+        سيتم التقاط <span class="text-neonCyan font-bold">الخريطة الظاهرة فقط</span> (بدون أي أزرار أو قوائم) بدقة فائقة.
+        اختر الدقة والصيغة ثم اضغط معاينة لرؤية النتيجة قبل الحفظ.
+      </p>
+
+      <!-- Format -->
+      <div class="mb-3">
+        <label class="block text-[11px] text-slate-400 mb-1.5 font-bold">صيغة الملف:</label>
+        <div class="flex gap-2" id="formatPills">
+          <button data-format="png" class="opt-pill active">PNG (فقدان ضئيل)</button>
+          <button data-format="jpeg" class="opt-pill">JPG (حجم أصغر)</button>
+          <button data-format="pdf" class="opt-pill">PDF (طباعة A4)</button>
+        </div>
+      </div>
+
+      <!-- Scale -->
+      <div class="mb-3">
+        <label class="block text-[11px] text-slate-400 mb-1.5 font-bold">مضاعف الدقة (Scale):</label>
+        <div class="flex gap-2 flex-wrap" id="scalePills">
+          <button data-scale="2" class="opt-pill">×2 (سريع)</button>
+          <button data-scale="3" class="opt-pill active">×3 (متوازن)</button>
+          <button data-scale="4" class="opt-pill">×4 (فائق الدقة)</button>
+        </div>
+        <p class="text-[10px] text-slate-500 mt-1.5">
+          الدقة النهائية = حجم الشاشة × المضاعف. استخدم ×4 لأعلى جودة طباعة.
+        </p>
+      </div>
+
+      <!-- Include options -->
+      <div class="mb-3 flex flex-wrap gap-3 text-[12px] text-slate-300">
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" id="incAttribution" checked class="accent-cyan-400" />
+          <span>إظهار شريط الحقوق (Attribution)</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" id="incWatermark" checked class="accent-cyan-400" />
+          <span>علامة مائية (إحداثيات + وقت)</span>
+        </label>
+      </div>
+
+      <!-- Preview -->
+      <div class="mb-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-[11px] text-slate-400 font-bold">المعاينة:</label>
+          <span id="exportInfo" class="text-[10px] font-mono text-neonCyan">—</span>
+        </div>
+        <div id="exportPreviewWrap" class="min-h-[160px]">
+          <div class="text-center text-slate-500 text-xs py-8">
+            اضغط "معاينة" لرؤية الصورة قبل الحفظ
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex gap-2 flex-wrap">
+        <button id="doPreviewBtn" class="flex-1 min-w-[110px] py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-neonCyan/50 text-neonCyan text-xs font-bold active:scale-95 transition cursor-pointer">
+          معاينة
+        </button>
+        <button id="doDownloadBtn" class="flex-1 min-w-[110px] py-2.5 rounded-xl bg-gradient-to-l from-fuchsia-500 to-cyan-400 text-slateDark text-xs font-extrabold active:scale-95 transition cursor-pointer">
+          تنزيل الملف
+        </button>
+        <button id="doPrintBtn" class="flex-1 min-w-[110px] py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-neonEmerald/50 text-emerald-300 text-xs font-bold active:scale-95 transition cursor-pointer">
+          طباعة مباشرة
+        </button>
+      </div>
+
+      <p class="text-[10px] text-slate-500 mt-3 text-center">
+        نصيحة: أغلق لوحة الوضوح قبل التصدير للحصول على أنظف نتيجة (أو اتركها لتُطبق الفلاتر).
+      </p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    /* =====================================================
+       MAP SETUP
+       ===================================================== */
+    const DEFAULT_LAT = 14.2981;
+    const DEFAULT_LNG = 44.3779;
+    const DEFAULT_ZOOM = 17;
+
+    const map = L.map('map', {
+      center: [DEFAULT_LAT, DEFAULT_LNG],
+      zoom: DEFAULT_ZOOM,
+      maxZoom: 22,
+      minZoom: 2,
+      zoomControl: false,
+      fadeAnimation: true,
+      zoomAnimation: true
+    });
+
+    const layers = {
+      googleHybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&hl=ar&x={x}&y={y}&z={z}', {
+        maxZoom: 22, maxNativeZoom: 20, attribution: 'Google Satellite Hybrid'
+      }),
+      googleSat: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 22, maxNativeZoom: 20, attribution: 'Google Satellite'
+      }),
+      esri: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 22, maxNativeZoom: 19, attribution: 'Tiles &copy; Esri World Imagery'
+      }),
+      osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 22, maxNativeZoom: 19, attribution: '&copy; OpenStreetMap'
+      })
+    };
+
+    let activeLayer = layers.googleHybrid;
+    activeLayer.addTo(map);
+
+    const pulseIcon = L.divIcon({
+      className: 'custom-pulse-icon',
+      html: `<div class="pulse-marker"><div class="ring"></div><div class="dot"></div></div>`,
+      iconSize: [22, 22], iconAnchor: [11, 11]
+    });
+
+    let searchMarker = L.marker([DEFAULT_LAT, DEFAULT_LNG], { icon: pulseIcon })
+      .addTo(map)
+      .bindPopup('<div style="text-align:right;font-family:Tajawal,sans-serif;color:#070B09;font-weight:bold;">يريم - بالقرب من مسجد القادسية</div>');
+
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 1800);
+    }
+
+    const coordsDisplay = document.getElementById('coordsDisplay');
+    const zoomDisplay = document.getElementById('zoomDisplay');
+    function updateStatus() {
+      const center = map.getCenter();
+      coordsDisplay.textContent = `${center.lat.toFixed(5)}, ${center.lng.toFixed(5)}`;
+      zoomDisplay.textContent = `Zoom: ${map.getZoom()}`;
+    }
+    map.on('move zoom', updateStatus);
+    updateStatus();
+
+    document.getElementById('copyCoordsBtn').addEventListener('click', () => {
+      const text = coordsDisplay.textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('تم نسخ الإحداثيات بنجاح'); }
+      catch { showToast('تعذر النسخ التلقائي'); }
+      document.body.removeChild(ta);
+    });
+
+    document.querySelectorAll('.layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.layer;
+        if (!layers[key]) return;
+        map.removeLayer(activeLayer);
+        activeLayer = layers[key];
+        activeLayer.addTo(map);
+        applyClarityFilters();
+        document.querySelectorAll('.layer-btn').forEach(b => {
+          b.classList.remove('border-neonCyan', 'text-neonCyan', 'bg-cyan-500/20');
+          b.classList.add('text-slate-200');
+        });
+        btn.classList.add('border-neonCyan', 'text-neonCyan', 'bg-cyan-500/20');
+        btn.classList.remove('text-slate-200');
+        showToast(`تم التبديل إلى: ${btn.textContent.trim()}`);
+      });
+    });
+
+    /* =====================================================
+       CLARITY FILTERS
+       ===================================================== */
+    const sharpSlider = document.getElementById('sharpSlider');
+    const contrastSlider = document.getElementById('contrastSlider');
+    const brightnessSlider = document.getElementById('brightnessSlider');
+    const saturateSlider = document.getElementById('saturateSlider');
+    const sharpVal = document.getElementById('sharpVal');
+    const contrastVal = document.getElementById('contrastVal');
+    const brightnessVal = document.getElementById('brightnessVal');
+    const saturateVal = document.getElementById('saturateVal');
+    const sharpenMatrix = document.getElementById('sharpen-matrix');
+
+    function applyClarityFilters() {
+      const s = parseFloat(sharpSlider.value);
+      const c = contrastSlider.value;
+      const b = brightnessSlider.value;
+      const sat = saturateSlider.value;
+      sharpVal.textContent = s.toFixed(2);
+      contrastVal.textContent = `${c}%`;
+      brightnessVal.textContent = `${b}%`;
+      saturateVal.textContent = `${sat}%`;
+      const center = 1 + 4 * s;
+      const edge = -s;
+      sharpenMatrix.setAttribute('kernelMatrix', `0 ${edge} 0 ${edge} ${center} ${edge} 0 ${edge} 0`);
+      const tilePane = document.querySelector('.leaflet-tile-pane');
+      if (tilePane) {
+        const sharpFilter = s > 0 ? 'url(#sharpen-filter) ' : '';
+        tilePane.style.filter = `${sharpFilter}contrast(${c}%) brightness(${b}%) saturate(${sat}%)`;
+      }
+    }
+    [sharpSlider, contrastSlider, brightnessSlider, saturateSlider].forEach(el => el.addEventListener('input', applyClarityFilters));
+
+    const presets = {
+      normal: { s: 0, c: 100, b: 100, sat: 100 },
+      sharp: { s: 0.35, c: 115, b: 105, sat: 115 },
+      contrast: { s: 0.65, c: 145, b: 108, sat: 130 }
+    };
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = presets[btn.dataset.preset];
+        if (!p) return;
+        sharpSlider.value = p.s; contrastSlider.value = p.c;
+        brightnessSlider.value = p.b; saturateSlider.value = p.sat;
+        applyClarityFilters();
+      });
+    });
+    applyClarityFilters();
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => map.zoomIn());
+    document.getElementById('zoomOutBtn').addEventListener('click', () => map.zoomOut());
+    document.getElementById('locateYareemBtn').addEventListener('click', () => {
+      map.flyTo([DEFAULT_LAT, DEFAULT_LNG], DEFAULT_ZOOM, { duration: 1.2 });
+    });
+    document.getElementById('quickZoomBtn').addEventListener('click', () => {
+      const target = Math.min(map.getZoom() + 2, 22);
+      map.setZoom(target, { animate: true });
+      showToast(`تم التكبير إلى المستوى ${target}`);
+    });
+    document.getElementById('reloadTilesBtn').addEventListener('click', () => {
+      if (activeLayer && typeof activeLayer.redraw === 'function') {
+        activeLayer.redraw(); showToast('تم تحديث بلاطات الخريطة');
+      }
+    });
+
+    const clarityPanel = document.getElementById('clarityPanel');
+    document.getElementById('toggleClarityBtn').addEventListener('click', () => clarityPanel.classList.toggle('hidden'));
+    document.getElementById('closeClarityBtn').addEventListener('click', () => clarityPanel.classList.add('hidden'));
+
+    /* =====================================================
+       SEARCH
+       ===================================================== */
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const searchResults = document.getElementById('searchResults');
+
+    async function performSearch() {
+      const query = searchInput.value.trim();
+      if (!query) return;
+      const coordMatch = query.match(/^(-?\d+(\.\d+)?)\s*,\s*(-?\d+(\.\d+)?)$/);
+      if (coordMatch) {
+        goToLocation(parseFloat(coordMatch[1]), parseFloat(coordMatch[3]),
+          `إحداثيات: ${parseFloat(coordMatch[1]).toFixed(5)}, ${parseFloat(coordMatch[3]).toFixed(5)}`);
+        return;
+      }
+      searchResults.innerHTML = `<div class="p-3 text-center text-xs text-slate-300">جارٍ البحث...</div>`;
+      searchResults.classList.remove('hidden');
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&accept-language=ar,en&limit=6&q=${encodeURIComponent(query)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data || data.length === 0) {
+          searchResults.innerHTML = `<div class="p-3 text-center text-xs text-rose-300">لم يتم العثور على نتائج مطابقة</div>`;
+          return;
+        }
+        searchResults.innerHTML = data.map(item => `
+          <button class="w-full text-right px-4 py-2.5 text-xs sm:text-sm text-slate-100 hover:bg-cyan-500/20 border-b border-white/5 last:border-none transition flex flex-col gap-0.5 cursor-pointer"
+            data-lat="${item.lat}" data-lng="${item.lon}" data-name="${item.display_name.replace(/"/g, '&quot;')}">
+            <span class="font-bold text-white truncate">${item.display_name.split(',')[0]}</span>
+            <span class="text-[11px] text-slate-400 truncate">${item.display_name}</span>
+          </button>
+        `).join('');
+        searchResults.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            goToLocation(parseFloat(btn.dataset.lat), parseFloat(btn.dataset.lng), btn.dataset.name);
+            searchResults.classList.add('hidden');
+          });
+        });
+      } catch {
+        searchResults.innerHTML = `<div class="p-3 text-center text-xs text-rose-300">حدث خطأ أثناء الاتصال بخدمة البحث</div>`;
+      }
+    }
+
+    function goToLocation(lat, lng, label) {
+      map.flyTo([lat, lng], 18, { duration: 1.4 });
+      if (searchMarker) map.removeLayer(searchMarker);
+      searchMarker = L.marker([lat, lng], { icon: pulseIcon }).addTo(map)
+        .bindPopup(`<div style="text-align:right;font-family:Tajawal,sans-serif;color:#070B09;font-size:12px;"><b>${label}</b><br><span style="direction:ltr;display:inline-block;">${lat.toFixed(5)}, ${lng.toFixed(5)}</span></div>`)
+        .openPopup();
+    }
+    searchBtn.addEventListener('click', performSearch);
+    searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') performSearch(); });
+
+    /* =====================================================
+       MEASURE TOOL
+       ===================================================== */
+    let measureMode = false;
+    let measurePoints = [], measureMarkers = [];
+    let measureLine = L.polyline([], { color: '#00E5FF', weight: 3, dashArray: '6, 6' }).addTo(map);
+    const measureToggleBtn = document.getElementById('measureToggleBtn');
+    const measureBanner = document.getElementById('measureBanner');
+    const measureTotal = document.getElementById('measureTotal');
+
+    map.on('click', e => {
+      if (!searchResults.classList.contains('hidden')) searchResults.classList.add('hidden');
+      if (measureMode) addMeasurePoint(e.latlng);
+    });
+
+    function addMeasurePoint(latlng) {
+      measurePoints.push(latlng);
+      const dot = L.circleMarker(latlng, {
+        radius: 5, color: '#070B09', fillColor: '#10B981', fillOpacity: 1, weight: 2
+      }).addTo(map);
+      measureMarkers.push(dot);
+      measureLine.setLatLngs(measurePoints);
+      let total = 0;
+      for (let i = 1; i < measurePoints.length; i++) total += map.distance(measurePoints[i - 1], measurePoints[i]);
+      measureTotal.textContent = total >= 1000 ? `${(total / 1000).toFixed(2)} كم` : `${Math.round(total)} م`;
+    }
+
+    measureToggleBtn.addEventListener('click', () => {
+      measureMode = !measureMode;
+      measureBanner.classList.toggle('hidden', !measureMode);
+      measureToggleBtn.classList.toggle('bg-emerald-500/25', measureMode);
+      measureToggleBtn.classList.toggle('text-emerald-300', measureMode);
+      showToast(measureMode ? 'انقر على الخريطة لقياس المسافة' : 'تم إيقاف وضع القياس');
+    });
+
+    document.getElementById('clearMeasureBtn').addEventListener('click', () => {
+      measurePoints = [];
+      measureMarkers.forEach(m => map.removeLayer(m));
+      measureMarkers = [];
+      measureLine.setLatLngs([]);
+      measureTotal.textContent = '0 م';
+    });
+
+    /* =====================================================
+       ✦ HIGH-RES EXPORT / PRINT ENGINE ✦
+       ===================================================== */
+    const exportModal = document.getElementById('exportModal');
+    const closeExportBtn = document.getElementById('closeExportBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const exportPreviewWrap = document.getElementById('exportPreviewWrap');
+    const exportInfo = document.getElementById('exportInfo');
+    const doPreviewBtn = document.getElementById('doPreviewBtn');
+    const doDownloadBtn = document.getElementById('doDownloadBtn');
+    const doPrintBtn = document.getElementById('doPrintBtn');
+    const incAttributionEl = document.getElementById('incAttribution');
+    const incWatermarkEl = document.getElementById('incWatermark');
+
+    let exportFormat = 'png';
+    let exportScale = 3;
+    let lastBlobUrl = null;
+    let lastCanvasDataUrl = null;
+    let lastMime = 'image/png';
+    let lastFileName = '';
+
+    // Toggle format / scale pills
+    document.querySelectorAll('#formatPills .opt-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#formatPills .opt-pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        exportFormat = p.dataset.format;
+      });
+    });
+    document.querySelectorAll('#scalePills .opt-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#scalePills .opt-pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        exportScale = parseInt(p.dataset.scale, 10);
+      });
+    });
+
+    exportBtn.addEventListener('click', () => {
+      exportModal.classList.remove('hidden');
+    });
+    closeExportBtn.addEventListener('click', () => {
+      exportModal.classList.add('hidden');
+    });
+    exportModal.addEventListener('click', e => {
+      if (e.target === exportModal) exportModal.classList.add('hidden');
+    });
+
+    /* ---------- CORE CAPTURE: only the map canvas ---------- */
+    async function captureMapCanvas(scale) {
+      // 1) hide every floating UI overlay to avoid capturing it
+      const overlays = [
+        ...document.querySelectorAll('.fixed, .leaflet-control-container'),
+        document.getElementById('clarityPanel'),
+        document.getElementById('measureBanner'),
+        document.getElementById('toast'),
+        document.getElementById('exportModal')
+      ].filter(Boolean);
+
+      // remember previous display states
+      const prev = overlays.map(el => el.style.display);
+      overlays.forEach(el => {
+        if (el.id === 'exportModal') return; // modal itself handled separately
+        el.dataset._prevDisplay = el.style.display;
+        el.style.display = 'none';
+      });
+      // also hide the modal backdrop temporarily
+      exportModal.style.display = 'none';
+
+      // ensure all tiles are fully loaded & rendered
+      await new Promise(r => setTimeout(r, 60));
+      map.invalidateSize(false);
+      await new Promise(r => setTimeout(r, 120));
+
+      // 2) target element = map container
+      const target = document.getElementById('map');
+
+      let canvas;
+      try {
+        canvas = await html2canvas(target, {
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: '#070B09',
+          scale: scale,
+          logging: false,
+          imageTimeout: 15000,
+          removeContainer: true,
+          windowWidth: window.innerWidth,
+          windowHeight: window.innerHeight,
+          // draw map container at its exact full-screen size
+          width: target.clientWidth,
+          height: target.clientHeight
+        });
+      } catch (err) {
+        // restore UI
+        overlays.forEach((el, i) => {
+          if (el.id === 'exportModal') return;
+          el.style.display = el.dataset._prevDisplay ?? '';
+        });
+        exportModal.style.display = '';
+        throw err;
+      }
+
+      // restore UI overlays
+      overlays.forEach((el) => {
+        if (el.id === 'exportModal') return;
+        el.style.display = el.dataset._prevDisplay ?? '';
+      });
+      exportModal.style.display = '';
+
+      // 3) Optional: draw attribution + watermark on canvas
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+
+      // attribution
+      if (incAttributionEl.checked) {
+        const attrText = getAttributionText();
+        const pad = Math.round(12 * scale);
+        ctx.save();
+        const fs = Math.round(11 * scale);
+        ctx.font = `bold ${fs}px Tajawal, sans-serif`;
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.textBaseline = 'bottom';
+        ctx.textAlign = 'left';
+        const tw = ctx.measureText(attrText).width;
+        ctx.fillRect(pad - 6, H - pad - fs - 4, tw + 12, fs + 10);
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fillText(attrText, pad, H - pad);
+        ctx.restore();
+      }
+
+      // watermark
+      if (incWatermarkEl.checked) {
+        const now = new Date();
+        const stamp = `${now.toLocaleDateString('ar-EG')} - ${now.toLocaleTimeString('ar-EG')}`;
+        const center = map.getCenter();
+        const zoom = map.getZoom();
+        const wm1 = `الإحداثيات: ${center.lat.toFixed(5)}, ${center.lng.toFixed(5)}`;
+        const wm2 = `Zoom: ${zoom} • ${stamp}`;
+        const fs = Math.round(12 * scale);
+        const pad = Math.round(12 * scale);
+        ctx.save();
+        ctx.font = `bold ${fs}px Tajawal, sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        const w1 = ctx.measureText(wm1).width;
+        const w2 = ctx.measureText(wm2).width;
+        const boxW = Math.max(w1, w2) + 16;
+        ctx.fillRect(W - pad - boxW, H - pad - fs * 2.6 - 8, boxW, fs * 2.6 + 12);
+        ctx.fillStyle = '#00E5FF';
+        ctx.fillText(wm1, W - pad, H - pad - fs - 2);
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText(wm2, W - pad, H - pad);
+        ctx.restore();
+      }
+
+      return canvas;
+    }
+
+    function getAttributionText() {
+      // Try to read active layer attribution from DOM
+      const attrEl = document.querySelector('.leaflet-control-attribution');
+      if (attrEl) return attrEl.textContent.replace(/\s+/g, ' ').trim();
+      return 'Map data © Google / Esri / OpenStreetMap';
+    }
+
+    /* ---------- Preview ---------- */
+    doPreviewBtn.addEventListener('click', async () => {
+      doPreviewBtn.disabled = true;
+      doPreviewBtn.innerHTML = `<span class="inline-flex items-center gap-2"><span class="spinner"></span> جارٍ...</span>`;
+      try {
+        const canvas = await captureMapCanvas(exportScale);
+        const mime = exportFormat === 'jpeg' ? 'image/jpeg' : 'image/png';
+        const quality = exportFormat === 'jpeg' ? 0.95 : 1;
+        lastCanvasDataUrl = canvas.toDataURL(mime, quality);
+        lastMime = mime;
+
+        exportPreviewWrap.innerHTML = `<img src="${lastCanvasDataUrl}" alt="preview" />`;
+        exportInfo.textContent = `${canvas.width}×${canvas.height}px · ${exportFormat.toUpperCase()}`;
+        showToast('تم إنشاء المعاينة بنجاح');
+      } catch (err) {
+        console.error(err);
+        exportPreviewWrap.innerHTML = `<div class="text-rose-300 text-xs p-4 text-center">تعذر إنشاء المعاينة. جرّب دقة أقل أو أعد المحاولة.</div>`;
+        showToast('حدث خطأ أثناء المعاينة');
+      } finally {
+        doPreviewBtn.disabled = false;
+        doPreviewBtn.textContent = 'معاينة';
+      }
+    });
+
+    /* ---------- Download ---------- */
+    doDownloadBtn.addEventListener('click', async () => {
+      doDownloadBtn.disabled = true;
+      const original = doDownloadBtn.textContent;
+      doDownloadBtn.innerHTML = `<span class="inline-flex items-center gap-2"><span class="spinner"></span> جارٍ...</span>`;
+
+      try {
+        const canvas = await captureMapCanvas(exportScale);
+        const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+        lastFileName = `map-${stamp}`;
+
+        if (exportFormat === 'pdf') {
+          const { jsPDF } = window.jspdf;
+          // A4 landscape by default for maps (more map area)
+          const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+          const pageW = pdf.internal.pageSize.getWidth();
+          const pageH = pdf.internal.pageSize.getHeight();
+          const imgData = canvas.toDataURL('image/jpeg', 0.96);
+          const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
+          const drawW = canvas.width * ratio;
+          const drawH = canvas.height * ratio;
+          const x = (pageW - drawW) / 2;
+          const y = (pageH - drawH) / 2;
+          pdf.addImage(imgData, 'JPEG', x, y, drawW, drawH, undefined, 'FAST');
+          pdf.save(`${lastFileName}.pdf`);
+          showToast('تم تنزيل ملف PDF');
+        } else {
+          const mime = exportFormat === 'jpeg' ? 'image/jpeg' : 'image/png';
+          const quality = exportFormat === 'jpeg' ? 0.95 : 1;
+          const dataUrl = canvas.toDataURL(mime, quality);
+
+          // Download via blob (more reliable + smaller)
+          const blob = await (await fetch(dataUrl)).blob();
+          const url = URL.createObjectURL(blob);
+          if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+          lastBlobUrl = url;
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${lastFileName}.${exportFormat === 'jpeg' ? 'jpg' : 'png'}`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`تم تنزيل الصورة (${canvas.width}×${canvas.height})`);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('تعذر تنزيل الملف. جرّب دقة أقل.');
+      } finally {
+        doDownloadBtn.disabled = false;
+        doDownloadBtn.textContent = original;
+      }
+    });
+
+    /* ---------- Direct Print ---------- */
+    doPrintBtn.addEventListener('click', async () => {
+      doPrintBtn.disabled = true;
+      const original = doPrintBtn.textContent;
+      doPrintBtn.innerHTML = `<span class="inline-flex items-center gap-2"><span class="spinner"></span> جارٍ...</span>`;
+      try {
+        const canvas = await captureMapCanvas(Math.min(exportScale, 3));
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
+
+        // Build a print-only iframe
+        const iframe = document.createElement('iframe');
+        iframe.style.position = 'fixed';
+        iframe.style.right = '0'; iframe.style.bottom = '0';
+        iframe.style.width = '0'; iframe.style.height = '0';
+        iframe.style.border = '0';
+        document.body.appendChild(iframe);
+
+        const doc = iframe.contentWindow.document;
+        doc.open();
+        doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>طباعة الخريطة</title>
+          <style>
+            @page { size: A4 landscape; margin: 8mm; }
+            html, body { margin:0; padding:0; }
+            img { width:100%; height:auto; display:block; }
+          </style></head><body>
+          <img src="${dataUrl}" />
+          </body></html>`);
+        doc.close();
+
+        iframe.onload = () => {
+          setTimeout(() => {
+            try {
+              iframe.contentWindow.focus();
+              iframe.contentWindow.print();
+            } catch (e) {
+              showToast('تعذر فتح نافذة الطباعة');
+            }
+            setTimeout(() => document.body.removeChild(iframe), 1500);
+          }, 350);
+        };
+        showToast('جارٍ تحضير الطباعة...');
+      } catch (err) {
+        console.error(err);
+        showToast('تعذر تحضير الطباعة');
+      } finally {
+        doPrintBtn.disabled = false;
+        doPrintBtn.textContent = original;
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        exportModal.classList.add('hidden');
+        clarityPanel.classList.add('hidden');
+        searchResults.classList.add('hidden');
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        exportModal.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

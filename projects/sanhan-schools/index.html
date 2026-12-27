@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام سنحان التعليمي - إدارة المدارس والكوادر</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+    --primary:#1e5aa8; --primary-2:#2f7bd1; --accent:#0e9f6e; --danger:#dc2626;
+    --border:#e5e7eb; --shadow:0 4px 18px rgba(0,0,0,.06);
+  }
+  body.dark{
+    --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8;
+    --border:#334155; --shadow:0 4px 18px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box; font-family:"Segoe UI",Tahoma,Arial,sans-serif;}
+  body{margin:0; background:var(--bg); color:var(--text); transition:.2s;}
+  .app{display:flex; min-height:100vh;}
+  /* Sidebar */
+  .sidebar{
+    width:250px; background:linear-gradient(180deg,var(--primary),var(--primary-2));
+    color:#fff; padding:18px 12px; display:flex; flex-direction:column; gap:6px;
+    position:sticky; top:0; height:100vh; overflow:auto;
+  }
+  .brand{font-size:18px; font-weight:700; text-align:center; margin-bottom:10px; line-height:1.4;}
+  .brand small{display:block; font-size:11px; opacity:.85; font-weight:400;}
+  .nav-item{
+    padding:10px 14px; border-radius:10px; cursor:pointer; font-size:14px;
+    display:flex; align-items:center; gap:8px; transition:.15s;
+  }
+  .nav-item:hover{background:rgba(255,255,255,.15);}
+  .nav-item.active{background:#fff; color:var(--primary); font-weight:600;}
+  /* Main */
+  .main{flex:1; padding:18px 22px; overflow:auto;}
+  .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  .topbar h1{font-size:20px; margin:0;}
+  .btn{
+    border:none; padding:9px 16px; border-radius:9px; cursor:pointer; font-size:13px;
+    background:var(--primary); color:#fff; transition:.15s;
+  }
+  .btn:hover{opacity:.9;}
+  .btn.ghost{background:transparent; color:var(--text); border:1px solid var(--border);}
+  .btn.accent{background:var(--accent);}
+  .btn.danger{background:var(--danger);}
+  /* Cards */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-bottom:20px;}
+  .card{
+    background:var(--card); border-radius:14px; padding:16px; box-shadow:var(--shadow);
+    border:1px solid var(--border);
+  }
+  .card .num{font-size:26px; font-weight:800; color:var(--primary);}
+  .card .lbl{font-size:13px; color:var(--muted); margin-top:4px;}
+  /* Table */
+  .panel{
+    background:var(--card); border-radius:14px; padding:16px; box-shadow:var(--shadow);
+    border:1px solid var(--border); margin-bottom:18px;
+  }
+  .panel h2{font-size:16px; margin:0 0 12px;}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; align-items:center;}
+  input[type=text], select, input[type=number], input[type=date]{
+    padding:8px 12px; border-radius:9px; border:1px solid var(--border);
+    background:var(--bg); color:var(--text); font-size:13px; outline:none;
+  }
+  input[type=text]:focus, select:focus{border-color:var(--primary);}
+  .table-wrap{overflow:auto; max-height:65vh; border-radius:10px; border:1px solid var(--border);}
+  table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  th{
+    background:var(--primary); color:#fff; padding:9px 10px; text-align:right;
+    position:sticky; top:0; white-space:nowrap; z-index:2;
+  }
+  td{padding:8px 10px; border-bottom:1px solid var(--border); white-space:nowrap;}
+  tr:nth-child(even) td{background:rgba(0,0,0,.02);}
+  body.dark tr:nth-child(even) td{background:rgba(255,255,255,.03);}
+  tr:hover td{background:rgba(47,123,209,.08);}
+  .badge{padding:2px 8px; border-radius:20px; font-size:11px; font-weight:600;}
+  .badge.green{background:#d1fae5; color:#065f46;}
+  .badge.red{background:#fee2e2; color:#991b1b;}
+  .badge.orange{background:#ffedd5; color:#9a3412;}
+  .badge.blue{background:#dbeafe; color:#1e40af;}
+  /* Modal */
+  .modal{
+    position:fixed; inset:0; background:rgba(0,0,0,.5); display:none;
+    align-items:center; justify-content:center; z-index:50; padding:20px;
+  }
+  .modal.open{display:flex;}
+  .modal-content{
+    background:var(--card); border-radius:16px; padding:22px; max-width:900px; width:100%;
+    max-height:90vh; overflow:auto; box-shadow:0 20px 60px rgba(0,0,0,.3);
+  }
+  .form-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;}
+  .form-grid label{font-size:12px; color:var(--muted); display:block; margin-bottom:4px;}
+  .form-grid input,.form-grid select{width:100%;}
+  .modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:18px;}
+  .empty{text-align:center; padding:40px; color:var(--muted);}
+  .toast{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    background:var(--accent); color:#fff; padding:12px 22px; border-radius:10px;
+    font-size:14px; opacity:0; transition:.3s; z-index:100; pointer-events:none;
+  }
+  .toast.show{opacity:1;}
+  .progress{height:6px; background:var(--border); border-radius:6px; overflow:hidden; margin-top:8px;}
+  .progress > i{display:block; height:100%; background:var(--accent); width:0; transition:.3s;}
+  .tabs{display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap;}
+  .tab{
+    padding:8px 16px; border-radius:9px; cursor:pointer; font-size:13px;
+    background:transparent; border:1px solid var(--border); color:var(--text);
+  }
+  .tab.active{background:var(--primary); color:#fff; border-color:var(--primary);}
+  @media(max-width:900px){
+    .sidebar{width:64px; padding:12px 6px;}
+    .sidebar .brand, .nav-item span{display:none;}
+    .nav-item{justify-content:center; padding:12px 6px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">🏫 نظام سنحان التعليمي<small>إدارة المدارس والكوادر التربوية</small></div>
+    <div class="nav-item active" data-page="dashboard">📊 <span>لوحة التحكم</span></div>
+    <div class="nav-item" data-page="schools">🏫 <span>المدارس</span></div>
+    <div class="nav-item" data-page="staff">👨‍🏫 <span>الكوادر</span></div>
+    <div class="nav-item" data-page="stats">📈 <span>الإحصائيات</span></div>
+    <div class="nav-item" data-page="settings">⚙️ <span>الإعدادات</span></div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">لوحة التحكم</h1>
+      <div style="display:flex; gap:8px;">
+        <button class="btn ghost" id="themeBtn">🌙 الوضع الداكن</button>
+        <button class="btn accent" id="importBtn">📥 استيراد Excel</button>
+        <input type="file" id="fileInput" accept=".xlsx,.xls" style="display:none">
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <section id="page-dashboard">
+      <div class="cards" id="dashCards"></div>
+      <div class="panel">
+        <h2>ملخص سريع</h2>
+        <div id="dashSummary"></div>
+      </div>
+    </section>
+
+    <!-- Schools -->
+    <section id="page-schools" style="display:none">
+      <div class="panel">
+        <div class="toolbar">
+          <input type="text" id="schoolSearch" placeholder="🔍 بحث بالاسم أو المدينة...">
+          <select id="schoolFilterGov"><option value="">كل المحافظات</option></select>
+          <select id="schoolFilterType"><option value="">كل المراحل</option></select>
+          <select id="schoolFilterStatus"><option value="">كل الحالات</option></select>
+          <button class="btn" id="addSchoolBtn">➕ إضافة مدرسة</button>
+          <button class="btn ghost" id="exportSchoolsBtn">📤 تصدير Excel</button>
+        </div>
+        <div class="table-wrap">
+          <table id="schoolsTable">
+            <thead><tr>
+              <th>#</th><th>اسم المدرسة</th><th>المحافظة</th><th>المديرية</th><th>العزلة</th>
+              <th>المرحلة</th><th>الجنس</th><th>الحالة</th><th>الإشراف</th><th>سنة التشغيل</th><th>إجراءات</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Staff -->
+    <section id="page-staff" style="display:none">
+      <div class="panel">
+        <div class="toolbar">
+          <input type="text" id="staffSearch" placeholder="🔍 بحث بالاسم أو الكود...">
+          <button class="btn" id="addStaffBtn">➕ إضافة كادر</button>
+          <button class="btn ghost" id="exportStaffBtn">📤 تصدير Excel</button>
+        </div>
+        <div class="table-wrap">
+          <table id="staffTable">
+            <thead><tr>
+              <th>#</th><th>الاسم الثلاثي</th><th>الرقم المالي</th><th>الكود</th>
+              <th>الوظيفة</th><th>الحالة الوظيفية</th><th>المدرسة</th><th>التلفون</th><th>الجنس</th><th>إجراءات</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="page-stats" style="display:none">
+      <div class="panel">
+        <h2>إحصائيات الطلاب والتجهيزات</h2>
+        <div class="cards" id="statsCards"></div>
+        <div class="table-wrap">
+          <table id="statsTable">
+            <thead><tr>
+              <th>المدرسة</th><th>إجمالي الطلاب</th><th>ذكور</th><th>إناث</th>
+              <th>المعيدين</th><th>الأيتام</th><th>أبناء الشهداء</th><th>النازحين</th><th>المعاقين</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="page-settings" style="display:none">
+      <div class="panel">
+        <h2>الإعدادات والبيانات</h2>
+        <p style="font-size:13px; color:var(--muted);">
+          يتم تخزين البيانات محليًا في متصفحك (LocalStorage). يمكنك استيراد ملف Excel أو تصدير البيانات.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button class="btn accent" id="importBtn2">📥 استيراد Excel</button>
+          <button class="btn ghost" id="exportAllBtn">📤 تصدير كل البيانات</button>
+          <button class="btn danger" id="clearBtn">🗑️ مسح كل البيانات</button>
+        </div>
+        <div class="progress" id="importProgress" style="display:none"><i></i></div>
+        <p id="importStatus" style="font-size:13px; color:var(--muted); margin-top:8px;"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle">إضافة</h2>
+    <div class="form-grid" id="modalForm"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modalCancel">إلغاء</button>
+      <button class="btn accent" id="modalSave">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   نظام سنحان التعليمي - إدارة المدارس والكوادر
+   ============================================================ */
+const LS_KEY = 'sanhan_edu_db_v1';
+let DB = { schools: [], staff: [], stats: [] };
+let currentPage = 'dashboard';
+
+/* ---------- Utilities ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const toast = msg => {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+};
+const uid = () => 'id_' + Math.random().toString(36).slice(2, 10);
+const num = v => (v === '' || v == null || isNaN(v)) ? 0 : Number(v);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Storage ---------- */
+function saveDB(){ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){ DB = JSON.parse(raw); }
+  }catch(e){ console.warn('load error', e); }
+}
+loadDB();
+
+/* ---------- Field mappings (from Excel headers) ---------- */
+const SCHOOL_FIELDS = {
+  'بيانات المدرسة - المسلسل العام - id_school1':'id_school',
+  'بيانات المدرسة - المحافظة - رمز - id_gov':'gov_id',
+  'بيانات المدرسة - اسم - GOV_DA':'gov_name',
+  'بيانات المدرسة - المديرية - رمز - id_dist':'dist_id',
+  'بيانات المدرسة - اسم - DIST_DA':'dist_name',
+  'بيانات المدرسة - العزلة - رمز - id_ozla':'ozla_id',
+  'بيانات المدرسة - اسم - SUBDIST_DA':'ozla_name',
+  'بيانات المدرسة - المدينة /القرية - رمز - id_city':'city_id',
+  'بيانات المدرسة - اسم - VILLAGE_NAME':'city_name',
+  'بيانات المدرسة - الحي - رمز - id_hee':'hai_id',
+  'بيانات المدرسة - اسم - HAI_DA':'hai_name',
+  'بيانات المدرسة - الحارة /المحلة - رمز - id_mahla':'mahla_id',
+  'بيانات المدرسة - اسم - PP_DA':'mahla_name',
+  'بيانات المدرسة - الحالة الحضرية - رمز - id_admu':'admu_id',
+  'بيانات المدرسة - اسم - URB_RUR_DA':'admu_name',
+  'بيانات المدرسة - رقم المبنى - no_build':'no_build',
+  'بيانات المدرسة - عدد المدارس بالمبنى - no_school':'no_school',
+  'بيانات المدرسة - م.المدرسة بالعزلة - sryl_school_ozla':'sryl_school_ozla',
+  'بيانات المدرسة - اسم الشارع - n_street':'n_street',
+  'بيانات المدرسة - رقم التلفون - tel1':'tel',
+  'بيانات المدرسة - م.المدرسة بالمبنى - sryl_school_build':'sryl_school_build',
+  'بيانات المدرسة - اسم المدرسة - name_school':'name',
+  'بيانات المدرسة - اسم المدرسة في حالة التعديل':'name_edit',
+  'بيانات المدرسة - حالة التشغيل - رمز - school_opr':'opr_id',
+  'بيانات المدرسة - اسم - school_opr_AR':'opr_name',
+  'بيانات المدرسة - جهة الاشراف - رمز - school_kind':'kind_id',
+  'بيانات المدرسة - اسم - school_kind_AR':'kind_name',
+  'بيانات المدرسة - المرحلة (نوع التعليم) - رمز - school_type':'type_id',
+  'بيانات المدرسة - اسم - school_type_AR':'type_name',
+  'بيانات المدرسة - الجنس - رمز - school_gender':'gender_id',
+  'بيانات المدرسة - اسم - school_gender_AR':'gender_name',
+  'بيانات المدرسة - الفترة - رمز - school_shift':'shift_id',
+  'بيانات المدرسة - اسم - school_shift_AR':'shift_name',
+  'بيانات المدرسة - سنة تشغيل المدرسة - year_work':'year_work',
+  'بيانات المدرسة - وجود سور':'has_wall',
+  'بيانات المدرسة - اكتمال السور':'wall_complete',
+  'بيانات المدرسة - وجود طريق':'has_road',
+  'بيانات المدرسة - الطريق':'road_type',
+  'بيانات المدرسة - توفر الكهرباء':'has_elec',
+  'بيانات المدرسة - مصدر الكهرباء':'elec_source',
+  'بيانات المدرسة - توفر المياه':'has_water',
+  'بيانات المدرسة - مصدر المياه':'water_source',
+  'بيانات المدرسة - وجود حمامات':'has_bath',
+  'بيانات المدرسة - عدد الحمامات - ذكور':'bath_male',
+  'بيانات المدرسة - اناث':'bath_female',
+  'بيانات المدرسة - مختلط':'bath_mixed',
+  'بيانات المدرسة - عدد الغرف من العام السابق - دراسية أساسي':'rooms_prev_basic',
+  'بيانات المدرسة - دراسية ثانوي':'rooms_prev_sec',
+  'بيانات المدرسة - خدمية':'rooms_prev_serv',
+  'بيانات المدرسة - عدد الغرف المضافة العام الحالي - دراسية أساسي':'rooms_add_basic',
+  'بيانات المدرسة - دراسية ثانوي (2)':'rooms_add_sec',
+  'بيانات المدرسة - خدمية (2)':'rooms_add_serv',
+  'بيانات المدرسة - عدد الغرف الصالحة - دراسية أساسي':'rooms_good_basic',
+  'بيانات المدرسة - دراسية ثانوي (3)':'rooms_good_sec',
+  'بيانات المدرسة - خدمية (3)':'rooms_good_serv',
+  'بيانات المدرسة - عدد الغرف التي بحاجة للترميم - دراسية أساسي':'rooms_repair_basic',
+  'بيانات المدرسة - دراسية ثانوي (4)':'rooms_repair_sec',
+  'بيانات المدرسة - خدمية (4)':'rooms_repair_serv',
+  'بيانات المدرسة - عدد الغرف الغير صالحة (الايلة للسقوط) - دراسية أساسي':'rooms_bad_basic',
+  'بيانات المدرسة - دراسية ثانوي (5)':'rooms_bad_sec',
+  'بيانات المدرسة - خدمية (5)':'rooms_bad_serv',
+  'بيانات المدرسة - الموجود من العام السابق - مقادعد مزدوجة':'seats_prev_double',
+  'بيانات المدرسة - مقاعد مفردة':'seats_prev_single',
+  'بيانات المدرسة - معمل علوم':'lab_prev_sci',
+  'بيانات المدرسة - معمل حاسوب':'lab_prev_comp',
+  'بيانات المدرسة - سبورات':'boards_prev',
+  'بيانات المدرسة - المضافة خلال العام الحالي - مقادعد مزدوجة':'seats_add_double',
+  'بيانات المدرسة - مقاعد مفردة (2)':'seats_add_single',
+  'بيانات المدرسة - معمل علوم (2)':'lab_add_sci',
+  'بيانات المدرسة - معمل حاسوب (2)':'lab_add_comp',
+  'بيانات المدرسة - سبورات (2)':'boards_add',
+  'بيانات المدرسة - التجهيزات الصالحة - مقادعد مزدوجة':'seats_good_double',
+  'بيانات المدرسة - مقاعد مفردة (3)':'seats_good_single',
+  'بيانات المدرسة - معمل علوم (3)':'lab_good_sci',
+  'بيانات المدرسة - معمل حاسوب (3)':'lab_good_comp',
+  'بيانات المدرسة - سبورات (3)':'boards_good',
+  'بيانات المدرسة - التجهيزات التي بحاجة الى ترميم - مقادعد مزدوجة':'seats_repair_double',
+  'بيانات المدرسة - مقاعد مفردة (4)':'seats_repair_single',
+  'بيانات المدرسة - معمل علوم (4)':'lab_repair_sci',
+  'بيانات المدرسة - معمل حاسوب (4)':'lab_repair_comp',
+  'بيانات المدرسة - سبورات (4)':'boards_repair',
+  'بيانات المدرسة - التجهيزات الغير صالحة (التالفة - مقادعد مزدوجة':'seats_bad_double',
+  'بيانات المدرسة - مقاعد مفردة (5)':'seats_bad_single',
+  'بيانات المدرسة - معمل علوم (5)':'lab_bad_sci',
+  'بيانات المدرسة - معمل حاسوب (5)':'lab_bad_comp',
+  'بيانات المدرسة - سبورات (5)':'boards_bad'
+};
+
+const STAFF_FIELDS = {
+  'بيانات الكادر - الاسم الثلاتي_واللقب':'name',
+  'بيانات الكادر - الرقم المالي':'financial_no',
+  'بيانات الكادر - الكود':'code',
+  'بيانات الكادر - الحالة_الوظيفية_بعد':'status',
+  'بيانات الكادر - الوظيفة_بعد':'job',
+  'بيانات الكادر - اسم_المدرسة_بعد_الاختلال':'school_name',
+  'بيانات الكادر - التلفون':'phone',
+  'بيانات الكادر - الجنس':'gender',
+  'بيانات الكادر - رمز_المدرسة_بعد_الاختلال1':'school_code',
+  'بيانات الكادر - المديرية':'dist',
+  'بيانات الكادر - المديرية_بعد':'dist_after',
+  'بيانات الكادر - الحالة_الوظيفية_بعد (2)':'status2',
+  'بيانات الكادر - الوظيفة_بعد (2)':'job2',
+  'بيانات الكادر - المؤهل الحالي':'qualification'
+};
+
+/* ---------- Excel Import ---------- */
+function handleFile(file){
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const data = new Uint8Array(e.target.result);
+      const wb = XLSX.read(data, {type:'array'});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:''});
+      if(!rows.length) return toast('الملف فارغ');
+      const headers = rows[0].map(h => String(h).trim());
+      const body = rows.slice(1);
+
+      // Determine if staff rows or school rows
+      const isStaff = headers.some(h => h.includes('بيانات الكادر'));
+      let importedSchools = 0, importedStaff = 0;
+
+      if(isStaff){
+        // This sheet has both school and staff columns (as in the file)
+        body.forEach(r => {
+          const rec = {};
+          headers.forEach((h, i) => {
+            const val = r[i] ?? '';
+            if(SCHOOL_FIELDS[h]) rec[SCHOOL_FIELDS[h]] = val;
+            if(STAFF_FIELDS[h]) rec[STAFF_FIELDS[h]] = val;
+          });
+          // If it has school name -> school record
+          if(rec.id_school || rec.name){
+            DB.schools.push({...rec, _id: uid()});
+            importedSchools++;
+          }
+          // If it has staff name -> staff record
+          if(rec.financial_no || rec.code || (rec.name && rec.job)){
+            DB.staff.push({...rec, _id: uid()});
+            importedStaff++;
+          }
+        });
+      } else {
+        // Normal school sheet
+        body.forEach(r => {
+          const rec = {};
+          headers.forEach((h, i) => {
+            if(SCHOOL_FIELDS[h]) rec[SCHOOL_FIELDS[h]] = r[i] ?? '';
+          });
+          if(rec.name || rec.id_school){
+            DB.schools.push({...rec, _id: uid()});
+            importedSchools++;
+          }
+        });
+      }
+
+      saveDB();
+      toast(`تم استيراد ${importedSchools} مدرسة و ${importedStaff} كادر`);
+      renderAll();
+    }catch(err){
+      console.error(err);
+      toast('خطأ في قراءة الملف: ' + err.message);
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+/* ---------- Import triggers ---------- */
+$('#importBtn').onclick = () => $('#fileInput').click();
+$('#importBtn2').onclick = () => $('#fileInput').click();
+$('#fileInput').onchange = e => { if(e.target.files[0]) handleFile(e.target.files[0]); e.target.value=''; };
+
+/* ---------- Navigation ---------- */
+$$('.nav-item').forEach(el => {
+  el.onclick = () => {
+    $$('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+    const page = el.dataset.page;
+    currentPage = page;
+    ['dashboard','schools','staff','stats','settings'].forEach(p => {
+      $('#page-'+p).style.display = (p===page) ? '' : 'none';
+    });
+    $('#pageTitle').textContent = el.textContent.trim();
+    renderAll();
+  };
+});
+
+/* ---------- Theme ---------- */
+$('#themeBtn').onclick = () => {
+  document.body.classList.toggle('dark');
+  const dark = document.body.classList.contains('dark');
+  $('#themeBtn').textContent = dark ? '☀️ الوضع الفاتح' : '🌙 الوضع الداكن';
+  localStorage.setItem('sanhan_theme', dark ? 'dark' : 'light');
+};
+if(localStorage.getItem('sanhan_theme') === 'dark'){ document.body.classList.add('dark'); }
+
+/* ---------- Render Dashboard ---------- */
+function renderDashboard(){
+  const s = DB.schools, st = DB.staff;
+  const active = s.filter(x => String(x.opr_name||'').includes('عاملة')).length;
+  const gov = s.filter(x => String(x.kind_name||'').includes('حكومي')).length;
+  const privateS = s.filter(x => String(x.kind_name||'').includes('خاص')).length;
+  const totalStudents = s.reduce((a,b) => a + num(b.total_students || b.students_total || 0), 0);
+
+  $('#dashCards').innerHTML = `
+    <div class="card"><div class="num">${s.length}</div><div class="lbl">إجمالي المدارس</div></div>
+    <div class="card"><div class="num">${active}</div><div class="lbl">مدارس عاملة</div></div>
+    <div class="card"><div class="num">${gov}</div><div class="lbl">مدارس حكومية</div></div>
+    <div class="card"><div class="num">${privateS}</div><div class="lbl">مدارس أهلية/خاصة</div></div>
+    <div class="card"><div class="num">${st.length}</div><div class="lbl">الكوادر التربوية</div></div>
+    <div class="card"><div class="num">${totalStudents}</div><div class="lbl">إجمالي الطلاب</div></div>
+  `;
+  $('#dashSummary').innerHTML = `
+    <p style="font-size:13.5px; line-height:1.9;">
+      📌 <b>عدد المدارس:</b> ${s.length} مدرسة<br>
+      👨‍🏫 <b>عدد الكوادر:</b> ${st.length} كادر<br>
+      🏛️ <b>المحافظة:</b> ${[...new Set(s.map(x=>x.gov_name).filter(Boolean))].join('، ') || '—'}<br>
+      🏘️ <b>المديرية:</b> ${[...new Set(s.map(x=>x.dist_name).filter(Boolean))].join('، ') || '—'}<br>
+      📊 <b>العزلات:</b> ${[...new Set(s.map(x=>x.ozla_name).filter(Boolean))].length} عزلة
+    </p>
+  `;
+}
+
+/* ---------- Render Schools ---------- */
+function renderSchools(){
+  const search = ($('#schoolSearch').value || '').trim().toLowerCase();
+  const gov = $('#schoolFilterGov').value;
+  const type = $('#schoolFilterType').value;
+  const status = $('#schoolFilterStatus').value;
+
+  // populate filters
+  if($('#schoolFilterGov').options.length <= 1){
+    [...new Set(DB.schools.map(x=>x.gov_name).filter(Boolean))].forEach(g => {
+      $('#schoolFilterGov').insertAdjacentHTML('beforeend', `<option>${esc(g)}</option>`);
+    });
+  }
+  if($('#schoolFilterType').options.length <= 1){
+    [...new Set(DB.schools.map(x=>x.type_name).filter(Boolean))].forEach(t => {
+      $('#schoolFilterType').insertAdjacentHTML('beforeend', `<option>${esc(t)}</option>`);
+    });
+  }
+  if($('#schoolFilterStatus').options.length <= 1){
+    [...new Set(DB.schools.map(x=>x.opr_name).filter(Boolean))].forEach(t => {
+      $('#schoolFilterStatus').insertAdjacentHTML('beforeend', `<option>${esc(t)}</option>`);
+    });
+  }
+
+  let list = DB.schools.filter(x => {
+    if(search){
+      const hay = [x.name, x.city_name, x.ozla_name, x.dist_name].join(' ').toLowerCase();
+      if(!hay.includes(search)) return false;
+    }
+    if(gov && x.gov_name !== gov) return false;
+    if(type && x.type_name !== type) return false;
+    if(status && x.opr_name !== status) return false;
+    return true;
+  });
+
+  const tbody = $('#schoolsTable tbody');
+  tbody.innerHTML = list.map((s, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td>${esc(s.name||'—')}</td>
+      <td>${esc(s.gov_name||'—')}</td>
+      <td>${esc(s.dist_name||'—')}</td>
+      <td>${esc(s.ozla_name||'—')}</td>
+      <td>${esc(s.type_name||'—')}</td>
+      <td>${esc(s.gender_name||'—')}</td>
+      <td>${badge(s.opr_name)}</td>
+      <td>${esc(s.kind_name||'—')}</td>
+      <td>${esc(s.year_work||'—')}</td>
+      <td>
+        <button class="btn ghost" style="padding:4px 8px; font-size:11px;" onclick="editSchool('${s._id}')">✏️</button>
+        <button class="btn danger" style="padding:4px 8px; font-size:11px;" onclick="deleteSchool('${s._id}')">🗑️</button>
+      </td>
+    </tr>
+  `).join('') || `<tr><td colspan="11" class="empty">لا توجد مدارس</td></tr>`;
+}
+
+function badge(v){
+  const s = String(v||'');
+  if(s.includes('عاملة')) return `<span class="badge green">${esc(s)}</span>`;
+  if(s.includes('لم تصل')) return `<span class="badge orange">${esc(s)}</span>`;
+  if(s.includes('مغلقة')) return `<span class="badge red">${esc(s)}</span>`;
+  return `<span class="badge blue">${esc(s||'—')}</span>`;
+}
+
+/* ---------- Render Staff ---------- */
+function renderStaff(){
+  const search = ($('#staffSearch').value || '').trim().toLowerCase();
+  let list = DB.staff.filter(x => {
+    if(!search) return true;
+    return [x.name, x.code, x.financial_no, x.job, x.school_name].join(' ').toLowerCase().includes(search);
+  });
+  const tbody = $('#staffTable tbody');
+  tbody.innerHTML = list.map((s, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td>${esc(s.name||'—')}</td>
+      <td>${esc(s.financial_no||'—')}</td>
+      <td>${esc(s.code||'—')}</td>
+      <td>${esc(s.job||'—')}</td>
+      <td>${esc(s.status||'—')}</td>
+      <td>${esc(s.school_name||'—')}</td>
+      <td>${esc(s.phone||'—')}</td>
+      <td>${esc(s.gender||'—')}</td>
+      <td>
+        <button class="btn ghost" style="padding:4px 8px; font-size:11px;" onclick="editStaff('${s._id}')">✏️</button>
+        <button class="btn danger" style="padding:4px 8px; font-size:11px;" onclick="deleteStaff('${s._id}')">🗑️</button>
+      </td>
+    </tr>
+  `).join('') || `<tr><td colspan="10" class="empty">لا توجد كوادر</td></tr>`;
+}
+
+/* ---------- Render Stats ---------- */
+function renderStats(){
+  const s = DB.schools;
+  const totalStudents = s.reduce((a,b) => a + num(b.total_students||0), 0);
+  const totalMale = s.reduce((a,b) => a + num(b.male_students||0), 0);
+  const totalFemale = s.reduce((a,b) => a + num(b.female_students||0), 0);
+  const totalOrphans = s.reduce((a,b) => a + num(b.orphans||0), 0);
+
+  $('#statsCards').innerHTML = `
+    <div class="card"><div class="num">${totalStudents}</div><div class="lbl">إجمالي الطلاب</div></div>
+    <div class="card"><div class="num">${totalMale}</div><div class="lbl">ذكور</div></div>
+    <div class="card"><div class="num">${totalFemale}</div><div class="lbl">إناث</div></div>
+    <div class="card"><div class="num">${totalOrphans}</div><div class="lbl">الأيتام</div></div>
+  `;
+
+  const tbody = $('#statsTable tbody');
+  tbody.innerHTML = s.map(x => `
+    <tr>
+      <td>${esc(x.name||'—')}</td>
+      <td>${num(x.total_students)}</td>
+      <td>${num(x.male_students)}</td>
+      <td>${num(x.female_students)}</td>
+      <td>${num(x.repeaters)}</td>
+      <td>${num(x.orphans)}</td>
+      <td>${num(x.martyrs_children)}</td>
+      <td>${num(x.displaced)}</td>
+      <td>${num(x.disabled)}</td>
+    </tr>
+  `).join('') || `<tr><td colspan="9" class="empty">لا توجد إحصائيات</td></tr>`;
+}
+
+/* ---------- Render All ---------- */
+function renderAll(){
+  if(currentPage === 'dashboard') renderDashboard();
+  if(currentPage === 'schools') renderSchools();
+  if(currentPage === 'staff') renderStaff();
+  if(currentPage === 'stats') renderStats();
+}
+
+/* ---------- CRUD: Schools ---------- */
+let editingSchool = null;
+function openSchoolModal(school){
+  editingSchool = school || null;
+  $('#modalTitle').textContent = school ? 'تعديل مدرسة' : 'إضافة مدرسة';
+  const f = school || {};
+  $('#modalForm').innerHTML = `
+    ${field('name','اسم المدرسة', f.name)}
+    ${field('gov_name','المحافظة', f.gov_name)}
+    ${field('dist_name','المديرية', f.dist_name)}
+    ${field('ozla_name','العزلة', f.ozla_name)}
+    ${field('city_name','المدينة/القرية', f.city_name)}
+    ${field('type_name','المرحلة', f.type_name)}
+    ${field('gender_name','الجنس', f.gender_name)}
+    ${field('opr_name','حالة التشغيل', f.opr_name)}
+    ${field('kind_name','جهة الإشراف', f.kind_name)}
+    ${field('year_work','سنة التشغيل', f.year_work)}
+    ${field('tel','التلفون', f.tel)}
+  `;
+  $('#modal').classList.add('open');
+}
+function field(key, label, val){
+  return `<div><label>${label}</label><input type="text" data-key="${key}" value="${esc(val||'')}"></div>`;
+}
+$('#modalCancel').onclick = () => $('#modal').classList.remove('open');
+$('#modalSave').onclick = () => {
+  const data = {};
+  $$('#modalForm [data-key]').forEach(el => data[el.dataset.key] = el.value);
+  if(editingSchool){
+    Object.assign(editingSchool, data);
+  } else {
+    DB.schools.push({...data, _id: uid()});
+  }
+  saveDB();
+  $('#modal').classList.remove('open');
+  toast('تم الحفظ');
+  renderAll();
+};
+window.editSchool = id => {
+  const s = DB.schools.find(x => x._id === id);
+  if(s) openSchoolModal(s);
+};
+window.deleteSchool = id => {
+  if(!confirm('حذف المدرسة؟')) return;
+  DB.schools = DB.schools.filter(x => x._id !== id);
+  saveDB(); renderAll(); toast('تم الحذف');
+};
+$('#addSchoolBtn').onclick = () => openSchoolModal(null);
+
+/* ---------- CRUD: Staff ---------- */
+let editingStaff = null;
+function openStaffModal(staff){
+  editingStaff = staff || null;
+  $('#modalTitle').textContent = staff ? 'تعديل كادر' : 'إضافة كادر';
+  const f = staff || {};
+  $('#modalForm').innerHTML = `
+    ${field('name','الاسم الثلاثي', f.name)}
+    ${field('financial_no','الرقم المالي', f.financial_no)}
+    ${field('code','الكود', f.code)}
+    ${field('job','الوظيفة', f.job)}
+    ${field('status','الحالة الوظيفية', f.status)}
+    ${field('school_name','المدرسة', f.school_name)}
+    ${field('phone','التلفون', f.phone)}
+    ${field('gender','الجنس', f.gender)}
+    ${field('qualification','المؤهل', f.qualification)}
+  `;
+  $('#modal').classList.add('open');
+}
+window.editStaff = id => {
+  const s = DB.staff.find(x => x._id === id);
+  if(s) openStaffModal(s);
+};
+window.deleteStaff = id => {
+  if(!confirm('حذف الكادر؟')) return;
+  DB.staff = DB.staff.filter(x => x._id !== id);
+  saveDB(); renderAll(); toast('تم الحذف');
+};
+$('#addStaffBtn').onclick = () => openStaffModal(null);
+
+/* ---------- Export ---------- */
+$('#exportSchoolsBtn').onclick = () => exportSheet(DB.schools, 'المدارس');
+$('#exportStaffBtn').onclick = () => exportSheet(DB.staff, 'الكوادر');
+$('#exportAllBtn').onclick = () => exportSheet(DB.schools, 'المدارس_والكوادر');
+function exportSheet(data, name){
+  const ws = XLSX.utils.json_to_sheet(data.map(({_id, ...rest}) => rest));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, name);
+  XLSX.writeFile(wb, `${name}.xlsx`);
+}
+
+/* ---------- Clear ---------- */
+$('#clearBtn').onclick = () => {
+  if(!confirm('سيتم مسح كل البيانات. متابعة؟')) return;
+  DB = { schools: [], staff: [], stats: [] };
+  saveDB(); renderAll(); toast('تم المسح');
+};
+
+/* ---------- Search listeners ---------- */
+$('#schoolSearch').oninput = renderSchools;
+$('#schoolFilterGov').onchange = renderSchools;
+$('#schoolFilterType').onchange = renderSchools;
+$('#schoolFilterStatus').onchange = renderSchools;
+$('#staffSearch').oninput = renderStaff;
+
+/* ---------- Init ---------- */
+renderAll();
+</script>
+</body>
+</html>
