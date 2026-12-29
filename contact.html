@@ -159,7 +159,7 @@
     <h2 class="contact-title">أرسل رسالة</h2>
     <p class="contact-subtitle">املأ النموذج وسنرد عليك في أقرب وقت.</p>
 
-    <form id="project-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-validate-form class="form-grid mt-6">
+    <form id="project-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-validate-form class="form-grid mt-6" action="/thank-you.html">
      <input type="hidden" name="form-name" value="contact">
      <p class="sr-only"><label>لا تملأ هذا الحقل <input name="bot-field"></label></p>
 
@@ -180,16 +180,42 @@
       <input id="phone" name="phone" type="tel" placeholder="+967...">
      </div>
 
+     <!-- ===== قائمة مخصصة (Custom Dropdown) ===== -->
      <div class="field">
-      <label for="service">الخدمة المطلوبة</label>
-      <select id="service" name="service">
-       <option value="web">تطوير موقع</option>
-       <option value="app">تطبيق جوال</option>
-       <option value="ui">UI/UX</option>
-       <option value="automation">أتمتة</option>
-       <option value="consulting">استشارة تقنية</option>
-       <option value="other">أخرى</option>
-      </select>
+      <label id="service-label">الخدمة المطلوبة</label>
+      <div class="custom-select" data-dropdown>
+       <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="service-label">
+        <span class="custom-select-value">
+         <i class="fa-solid fa-globe"></i>
+         <span>تطوير موقع</span>
+        </span>
+        <i class="fa-solid fa-chevron-down custom-select-arrow"></i>
+       </button>
+
+       <ul class="custom-select-menu" role="listbox" aria-labelledby="service-label">
+        <li class="custom-select-option selected" role="option" data-value="web" aria-selected="true">
+         <i class="fa-solid fa-globe"></i> <span>تطوير موقع</span>
+        </li>
+        <li class="custom-select-option" role="option" data-value="app" aria-selected="false">
+         <i class="fa-solid fa-mobile-screen-button"></i> <span>تطبيق جوال</span>
+        </li>
+        <li class="custom-select-option" role="option" data-value="ui" aria-selected="false">
+         <i class="fa-solid fa-pen-ruler"></i> <span>UI/UX</span>
+        </li>
+        <li class="custom-select-option" role="option" data-value="automation" aria-selected="false">
+         <i class="fa-solid fa-gears"></i> <span>أتمتة</span>
+        </li>
+        <li class="custom-select-option" role="option" data-value="consulting" aria-selected="false">
+         <i class="fa-solid fa-lightbulb"></i> <span>استشارة تقنية</span>
+        </li>
+        <li class="custom-select-option" role="option" data-value="other" aria-selected="false">
+         <i class="fa-solid fa-ellipsis"></i> <span>أخرى</span>
+        </li>
+       </ul>
+
+       <!-- القيمة التي تُرسل مع النموذج -->
+       <input type="hidden" name="service" value="web">
+      </div>
      </div>
 
      <div class="field full">
@@ -202,6 +228,9 @@
       <button class="btn btn-primary btn-lg btn-block" type="submit">
        إرسال الطلب <i class="fa-solid fa-paper-plane"></i>
       </button>
+      <p class="small muted" style="margin-top:8px;text-align:center">
+       <i class="fa-solid fa-lock"></i> بياناتك محفوظة ولن تُستخدم إلا للتواصل بخصوص مشروعك.
+      </p>
      </div>
     </form>
    </div>
@@ -386,5 +415,69 @@
 </div>
 
 <script type="module" src="assets/js/main.js"></script>
+
+<!-- ===== سكريبت القائمة المخصصة ===== -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const dropdown = document.querySelector('[data-dropdown]');
+  if (!dropdown) return;
+
+  const trigger = dropdown.querySelector('.custom-select-trigger');
+  const valueEl = dropdown.querySelector('.custom-select-value span');
+  const iconEl = dropdown.querySelector('.custom-select-value i');
+  const menu = dropdown.querySelector('.custom-select-menu');
+  const options = dropdown.querySelectorAll('.custom-select-option');
+  const hiddenInput = dropdown.querySelector('input[type="hidden"]');
+
+  const closeMenu = () => {
+    dropdown.classList.remove('open');
+    trigger.setAttribute('aria-expanded', 'false');
+  };
+
+  const openMenu = () => {
+    dropdown.classList.add('open');
+    trigger.setAttribute('aria-expanded', 'true');
+  };
+
+  // فتح/إغلاق عند الضغط
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dropdown.classList.contains('open') ? closeMenu() : openMenu();
+  });
+
+  // اختيار خيار
+  options.forEach(option => {
+    option.addEventListener('click', () => {
+      options.forEach(o => {
+        o.classList.remove('selected');
+        o.setAttribute('aria-selected', 'false');
+      });
+      option.classList.add('selected');
+      option.setAttribute('aria-selected', 'true');
+
+      // تحديث النص والأيقونة الظاهرة
+      const iconClass = option.querySelector('i')?.className || '';
+      const text = option.querySelector('span')?.textContent || '';
+      if (valueEl) valueEl.textContent = text;
+      if (iconEl) iconEl.className = iconClass;
+
+      // تحديث القيمة المخفية للنموذج
+      if (hiddenInput) hiddenInput.value = option.dataset.value;
+
+      closeMenu();
+    });
+  });
+
+  // إغلاق عند الضغط خارج القائمة
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) closeMenu();
+  });
+
+  // إغلاق عند الضغط على Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+});
+</script>
 </body>
 </html>

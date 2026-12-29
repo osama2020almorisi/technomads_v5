@@ -1,5 +1,5 @@
 /* ============================================================
-   CONTACT PAGE STYLES
+   CONTACT PAGE STYLES — مطور (قائمة مخصصة زجاجية داكنة + أيقونات)
    ============================================================ */
 
 /* ===== Page Hero ===== */
@@ -25,31 +25,16 @@
 
 /* ===== Form Card ===== */
 .contact-form-card .card-body{padding:32px 28px}
-.contact-title{
-  font-size:1.6rem;
-  margin:0 0 6px;
-}
-.contact-subtitle{
-  color:var(--muted);
-  font-size:.92rem;
-  margin:0;
-}
+.contact-title{font-size:1.6rem;margin:0 0 6px}
+.contact-subtitle{color:var(--muted);font-size:.92rem;margin:0}
 
-.form-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1 / -1}
-.field label{
-  font-size:.88rem;
-  font-weight:700;
-  color:var(--text);
-}
+.field label{font-size:.88rem;font-weight:700;color:var(--text)}
 .field .required{color:var(--secondary)}
+
 .field input,
-.field select,
 .field textarea{
   padding:12px 14px;
   border:1px solid var(--border);
@@ -63,29 +48,165 @@
 }
 .field textarea{resize:vertical;min-height:120px}
 .field input:focus,
-.field select:focus,
 .field textarea:focus{
   outline:none;
   border-color:var(--accent);
   box-shadow:0 0 0 3px rgba(78,205,196,.15);
 }
-.field .field-error{
-  color:var(--danger);
-  font-size:.78rem;
-  display:none;
+
+/* ============================================================
+   CUSTOM DROPDOWN — قائمة منسدلة زجاجية داكنة بأيقونات
+   ============================================================ */
+.custom-select{
+  position:relative;
+  width:100%;
 }
+
+.custom-select-trigger{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--text);
+  font-family:inherit;
+  font-size:.92rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.custom-select-trigger:hover{
+  border-color:rgba(78,205,196,.45);
+}
+.custom-select.open .custom-select-trigger{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(78,205,196,.15);
+}
+
+.custom-select-value{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.custom-select-value i{
+  color:#2dd4bf;
+  font-size:.9rem;
+  flex-shrink:0;
+}
+
+.custom-select-arrow{
+  color:var(--muted);
+  font-size:.8rem;
+  transition:transform .25s ease;
+  flex-shrink:0;
+}
+.custom-select.open .custom-select-arrow{
+  transform:rotate(180deg);
+  color:#2dd4bf;
+}
+
+/* القائمة المنبثقة */
+.custom-select-menu{
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  left:0;
+  margin:0;
+  padding:8px;
+  list-style:none;
+  background:rgba(13,20,38,.96);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;
+  box-shadow:0 20px 50px rgba(0,0,0,.55);
+  z-index:50;
+  max-height:280px;
+  overflow-y:auto;
+
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-8px) scale(.98);
+  transform-origin:top center;
+  transition:opacity .2s ease,transform .2s ease,visibility .2s;
+}
+.custom-select.open .custom-select-menu{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0) scale(1);
+}
+
+.custom-select-option{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:10px;
+  color:#cbd5e1;
+  font-size:.88rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .2s,color .2s,transform .15s;
+}
+.custom-select-option i{
+  width:18px;
+  text-align:center;
+  color:#94a3b8;
+  font-size:.85rem;
+  transition:color .2s;
+}
+.custom-select-option:hover{
+  background:rgba(45,212,191,.1);
+  color:#fff;
+  transform:translateX(-2px);
+}
+.custom-select-option:hover i{color:#2dd4bf}
+
+.custom-select-option.selected{
+  background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(59,130,246,.15));
+  color:#fff;
+  border:1px solid rgba(45,212,191,.35);
+}
+.custom-select-option.selected i{color:#2dd4bf}
+
+/* الوضع الفاتح */
+[data-theme="light"] .custom-select-trigger{
+  background:#fff;
+  color:#0f172a;
+  border-color:rgba(15,23,42,.12);
+}
+[data-theme="light"] .custom-select-menu{
+  background:rgba(255,255,255,.98);
+  border-color:rgba(15,23,42,.08);
+  box-shadow:0 20px 50px rgba(19,26,70,.18);
+}
+[data-theme="light"] .custom-select-option{color:#334155}
+[data-theme="light"] .custom-select-option i{color:#64748b}
+[data-theme="light"] .custom-select-option:hover{
+  background:rgba(13,148,136,.08);
+  color:#0f172a;
+}
+[data-theme="light"] .custom-select-option.selected{
+  background:rgba(13,148,136,.12);
+  color:#0f172a;
+  border-color:rgba(13,148,136,.3);
+}
+
+/* ===== رسائل الخطأ ===== */
+.field .field-error{color:var(--danger);font-size:.78rem;display:none}
 .field.invalid input,
-.field.invalid select,
-.field.invalid textarea{
-  border-color:var(--danger);
-}
+.field.invalid textarea{border-color:var(--danger)}
 .field.invalid .field-error{display:block}
 
 /* ===== Contact Info ===== */
-.contact-info{
-  display:grid;
-  gap:12px;
-}
+.contact-info{display:grid;gap:12px}
 
 .contact-item{
   display:flex;
@@ -117,27 +238,15 @@
   color:var(--accent-dark);
   font-size:1.1rem;
 }
-.contact-item strong{
-  display:block;
-  font-size:.95rem;
-  color:var(--text);
-  margin-bottom:2px;
-}
-.contact-item p{
-  margin:0;
-  font-size:.82rem;
-  color:var(--muted);
-}
+.contact-item strong{display:block;font-size:.95rem;color:var(--text);margin-bottom:2px}
+.contact-item p{margin:0;font-size:.82rem;color:var(--muted)}
 .contact-arrow{
   margin-inline-start:auto;
   color:var(--muted);
   font-size:.8rem;
   transition:transform .2s,color .2s;
 }
-.contact-item:hover .contact-arrow{
-  transform:translateX(-4px);
-  color:var(--accent);
-}
+.contact-item:hover .contact-arrow{transform:translateX(-4px);color:var(--accent)}
 
 /* ===== Map ===== */
 .map{
@@ -162,8 +271,9 @@
   .contact-title{font-size:1.3rem}
   .form-grid{grid-template-columns:1fr;gap:14px}
   .field input,
-  .field select,
   .field textarea{padding:11px 13px;font-size:.9rem}
+  .custom-select-trigger{padding:11px 13px;font-size:.9rem}
+  .custom-select-option{padding:10px;font-size:.86rem}
   .contact-item{padding:14px}
   .contact-icon{width:42px;height:42px;font-size:1rem}
   .contact-item strong{font-size:.9rem}
