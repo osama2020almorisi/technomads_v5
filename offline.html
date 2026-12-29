@@ -49,5 +49,11 @@
 <div class="cookie-banner"><h3>خصوصيتك مهمة</h3><p>نستخدم التخزين المحلي لحفظ تفضيلات الموقع مثل الوضع واللغة. لا نبيع بياناتك.</p><div class="cookie-actions"><button class="btn btn-primary btn-sm" data-cookie-accept>موافق</button><button class="btn btn-ghost btn-sm" data-cookie-close>إغلاق</button></div></div>
 <div class="install-prompt"><div class="install-prompt-content"><img class="install-icon" src="assets/images/icons/icon-96.svg" alt=""><div><strong>ثبّت TechNomads</strong><p class="small">أضف الموقع إلى الشاشة الرئيسية للوصول السريع.</p></div></div><div class="install-actions"><button class="btn btn-primary btn-sm" data-install>تثبيت</button><button class="btn btn-ghost btn-sm" data-install-close>لاحقًا</button></div></div>
 <div class="page-loader"><div class="loader-inner"><img class="loader-logo" src="assets/images/logo/logo-icon.svg" alt=""><div class="loader-ring" aria-label="جار التحميل"></div></div></div>
-<script type="module" src="assets/js/main.js"></script>
+ <script type="module" src="assets/js/main.js"></script>
+<script>
+  // في حال عدم تحميل main.js خلال 2 ثانية، أخفِ الـloader
+  setTimeout(() => {
+    document.querySelector('.page-loader')?.classList.add('loaded');
+  }, 2000);
+</script>
 </body></html>

@@ -60,3 +60,77 @@ html{overflow-x:hidden}body{overflow-x:hidden;transition:background-color .25s,c
 @media(prefers-reduced-motion:reduce){
   .hero-gradient-text{animation:none}
 }
+
+/* ============================================================
+   OFFLINE BAR — شريط إشعار انقطاع الإنترنت
+   ============================================================ */
+#offline-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #7f1d1d, #991b1b);
+  color: #fff;
+  font-family: 'Tajawal', Arial, sans-serif;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+}
+#offline-bar.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.offline-bar-icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 1rem;
+}
+.offline-bar-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.offline-bar-text strong { font-size: 0.88rem; }
+.offline-bar-text small { font-size: 0.72rem; opacity: 0.85; }
+
+.offline-bar-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.offline-bar-retry:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* على الجوال: نص أصغر وزر أصغر */
+@media (max-width: 520px) {
+  #offline-bar { padding: 9px 12px; gap: 10px; }
+  .offline-bar-text small { display: none; }
+  .offline-bar-text strong { font-size: 0.82rem; }
+  .offline-bar-retry { padding: 6px 10px; font-size: 0.72rem; }
+  .offline-bar-retry i { display: none; }
+}
