@@ -562,3 +562,163 @@ select.inp { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.
 .inp-wrap .inp[dir="ltr"] { padding-left: 14px; padding-right: 42px; }
 .inp-wrap:has(.peek) .inp[dir="ltr"] { padding-left: 46px; }
 .inp-wrap:has(.peek) .inp { padding-inline-end: 46px; }
+
+
+
+
+/* ===================================================================
+   إصلاح جدول كشف الحساب على الهاتف (تمرير داخلي بدون تمدد الصفحة)
+   =================================================================== */
+@media (max-width: 900px) {
+
+  /* 1) منع شريط التنقل السفلي من تغطية المحتوى */
+  .view {
+    padding-bottom: calc(var(--bn-h) + var(--safe-b) + 96px);
+  }
+
+  /* 2) أهم سطر: السماح للحاويات بالانكماش داخل Grid */
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    max-width: 100%;
+    padding-bottom: calc(var(--bn-h) + 24px);
+  }
+  .detail-grid > *,
+  .detail-grid .card,
+  .detail-grid .card-bd,
+  .detail-grid .tbl-wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* 3) صندوق التمرير الأفقي */
+  .detail-grid .tbl-wrap {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--surface);
+  }
+
+  /* 4) الجدول يأخذ عرضاً ثابتاً أكبر من الشاشة ليُمرّر داخلياً */
+  .detail-grid .tbl {
+    width: max-content;
+    min-width: 680px;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  /* 5) منع كسر النصوص */
+  .detail-grid .tbl th,
+  .detail-grid .tbl td {
+    white-space: nowrap;
+    padding: 12px 14px;
+    font-size: var(--text-sm);
+  }
+
+  /* 6) عمود البيان يسمح بالالتفاف عند الطول الشديد */
+  .detail-grid .tbl th:nth-child(2),
+  .detail-grid .tbl td:nth-child(2) {
+    white-space: normal;
+    min-width: 200px;
+    max-width: 280px;
+  }
+
+  /* 7) تثبيت عمود التاريخ أثناء التمرير */
+  .detail-grid .tbl th:first-child,
+  .detail-grid .tbl td:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--surface);
+    z-index: 2;
+    box-shadow: 2px 0 6px -2px rgba(0, 0, 0, .18);
+  }
+  .detail-grid .tbl th:first-child {
+    background: var(--surface-2);
+    z-index: 3;
+  }
+
+  /* 8) شريط تمرير أنيق */
+  .detail-grid .tbl-wrap::-webkit-scrollbar { height: 6px; }
+  .detail-grid .tbl-wrap::-webkit-scrollbar-thumb {
+    background: var(--line-2);
+    border-radius: 99px;
+  }
+  .detail-grid .tbl-wrap::-webkit-scrollbar-track { background: transparent; }
+
+  /* 9) حماية إضافية للصفحة من التمدد الأفقي */
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+}
+
+/* 10) تصغير أزرار رأس البطاقة على الشاشات الصغيرة جداً */
+@media (max-width: 640px) {
+  .detail-grid .card-hd {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .detail-grid .card-hd .btn-sm {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+
+
+
+
+
+
+/* ===== إصلاح الشريط العلوي بعد إضافة الشعار ===== */
+@media (max-width: 900px) {
+  /* تصغير الشعار حتى لا يزاحم العنوان */
+  #topLogo img {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 6px !important;
+    padding: 1px !important;
+  }
+  #topLogo {
+    display: flex;
+    align-items: center;
+  }
+
+  /* إعطاء العنوان مساحة أكبر ومنع القطع المبكر */
+  .top h1 {
+    font-size: var(--text-base);
+    max-width: 46vw;
+  }
+  .top .crumb {
+    font-size: 10px;
+  }
+
+  /* تصغير الشعار على الشاشات الصغيرة جداً */
+  @media (max-width: 380px) {
+    #topLogo img {
+      width: 22px !important;
+      height: 22px !important;
+    }
+  }
+}
+
+/* ===== إصلاح قطع الأرقام في بطاقات المؤشرات (KPIs) ===== */
+@media (max-width: 640px) {
+  .kpi-val {
+    font-size: 1.05rem;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.35;
+  }
+  .kpi-val .cur {
+    font-size: 0.7em;
+  }
+}

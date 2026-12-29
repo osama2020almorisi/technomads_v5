@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <!-- ===== SEO ===== -->
-<title>فهرس المشاريع | TechNomads — دليل شامل لأكثر من 500 صفحة</title>
-<meta name="description" content="فهرس شامل لجميع مشاريع وصفحات TechNomads — أكثر من 500 صفحة تقنية في 25+ مشروعاً. دليل كامل ومنظّم لمحركات البحث وللزوار.">
+<title>فهرس المشاريع | TechNomads — دليل شامل لجميع المشاريع والإصدارات</title>
+<meta name="description" content="فهرس شامل لجميع مشاريع وصفحات وإصدارات TechNomads — دليل كامل ومنظّم لمحركات البحث وللزوار.">
 <meta name="keywords" content="فهرس مشاريع TechNomads, جميع المشاريع, دليل المشاريع, مشاريع تقنية, صفحات الموقع">
 <meta name="author" content="TechNomads">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -22,7 +23,7 @@
 <!-- ===== Canonical ===== -->
 <link rel="canonical" href="https://te-2026.netlify.app/projects-index.html">
 <link rel="alternate" hreflang="ar" href="https://te-2026.netlify.app/projects-index.html">
-<link rel="alternate" hreflang="en" href="https://te-2026.netlify.app/projects-index.html">
+<link rel="alternate" hreflang="x-default" href="https://te-2026.netlify.app/projects-index.html">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
 
 <!-- ===== PWA + Icons ===== -->
@@ -40,17 +41,30 @@
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/pages/projects-index.css">
 
+<style>
+  .pi-link--featured { color: var(--accent, #2A2D7C); font-weight: 600; }
+  .pi-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 12px 0; }
+  .pi-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pi-empty-state { display: none; text-align: center; padding: 36px 20px; border: 1px dashed var(--border, rgba(128,128,128,.3)); border-radius: 14px; margin: 16px 0; }
+  .pi-empty-state.is-visible { display: block; }
+  .pi-cta-card { padding: clamp(30px,6vw,70px); background: var(--gradient); color: #fff; text-align: center; }
+  .pi-cta-card h2, .pi-cta-card p { color: #fff; }
+  .pi-cta-card p { opacity: .92; margin: 12px auto 22px; max-width: 650px; }
+  .pi-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .btn-outline-light { border: 1px solid rgba(255,255,255,.35); color: #fff; background: rgba(255,255,255,.08); }
+</style>
+
 <!-- ===== Open Graph ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TechNomads">
 <meta property="og:title" content="فهرس المشاريع | TechNomads">
-<meta property="og:description" content="أكثر من 500 صفحة تقنية في 25+ مشروعاً.">
+<meta property="og:description" content="دليل شامل لجميع مشاريع وصفحات وإصدارات TechNomads.">
 <meta property="og:url" content="https://te-2026.netlify.app/projects-index.html">
 <meta property="og:image" content="https://te-2026.netlify.app/assets/images/og/og-1.svg">
 <meta property="og:locale" content="ar_YE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="فهرس المشاريع | TechNomads">
-<meta name="twitter:description" content="أكثر من 500 صفحة تقنية">
+<meta name="twitter:description" content="دليل شامل لجميع مشاريع وصفحات وإصدارات TechNomads">
 <meta name="twitter:image" content="https://te-2026.netlify.app/assets/images/og/og-1.svg">
 
 <!-- ===== Google Analytics ===== -->
@@ -106,9 +120,14 @@
    <span>TechNomads</span>
   </a>
   <nav class="nav-links" aria-label="التنقل الرئيسي">
-   <a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="services.html">الخدمات</a>
-   <a href="portfolio.html">المشاريع</a><a href="team.html">الفريق</a><a href="pricing.html">الأسعار</a>
-   <a href="faq.html">الأسئلة</a><a href="contact.html">تواصل</a>
+   <a href="index.html">الرئيسية</a>
+   <a href="about.html">من نحن</a>
+   <a href="services.html">الخدمات</a>
+   <a href="portfolio.html">المشاريع</a>
+   <a href="team.html">الفريق</a>
+   <a href="pricing.html">الأسعار</a>
+   <a href="faq.html">الأسئلة</a>
+   <a href="contact.html">تواصل</a>
   </nav>
   <div class="nav-actions">
    <button class="icon-btn" data-theme-toggle aria-label="تبديل الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
@@ -123,8 +142,8 @@
 <section class="page-hero" aria-labelledby="index-hero-title">
  <div class="container">
   <span class="badge"><i class="fa-solid fa-folder-tree"></i> دليل شامل</span>
-  <h1 id="index-hero-title" style="margin-top:14px"><span class="hero-gradient-text">فهرس المشاريع</span></h1>
-  <p>جميع المشاريع والصفحات في مكان واحد — دليل شامل محدث لمحركات البحث وللزوار.</p>
+  <h1 id="index-hero-title"><span class="hero-gradient-text">فهرس المشاريع</span></h1>
+  <p>جميع المشاريع والصفحات والإصدارات في مكان واحد — دليل كامل محدث وفق هيكلية المستودع.</p>
  </div>
 </section>
 
@@ -133,17 +152,17 @@
  <div class="pi-stats">
   <div class="pi-stat">
    <i class="fa-solid fa-cube"></i>
-   <strong>25+</strong>
-   <span>مشروعاً</span>
+   <strong id="piProjectsCount">45+</strong>
+   <span>مشروعاً ونظاماً</span>
   </div>
   <div class="pi-stat">
    <i class="fa-solid fa-file-lines"></i>
-   <strong>500+</strong>
-   <span>صفحة</span>
+   <strong id="piLinksCount">0</strong>
+   <span>صفحة وإصداراً</span>
   </div>
   <div class="pi-stat">
    <i class="fa-solid fa-layer-group"></i>
-   <strong>18</strong>
+   <strong id="piSectionsCount">18</strong>
    <span>قسماً</span>
   </div>
  </div>
@@ -162,550 +181,682 @@
    <a href="#section-5"><i class="fa-solid fa-prescription-bottle"></i> الصيدلية</a>
    <a href="#section-6"><i class="fa-solid fa-plane"></i> السفر</a>
    <a href="#section-7"><i class="fa-solid fa-broom"></i> التنظيف</a>
-   <a href="#section-8"><i class="fa-solid fa-database"></i> التخزين</a>
+   <a href="#section-8"><i class="fa-solid fa-database"></i> التخزين والروابط</a>
    <a href="#section-9"><i class="fa-solid fa-store"></i> متنوعة</a>
    <a href="#section-10"><i class="fa-solid fa-book"></i> القرّاء</a>
    <a href="#section-11"><i class="fa-solid fa-palette"></i> RANG</a>
    <a href="#section-12"><i class="fa-solid fa-mosque"></i> ديوان الحكمة</a>
    <a href="#section-13"><i class="fa-solid fa-tree"></i> الشجرة</a>
-   <a href="#section-14"><i class="fa-solid fa-file"></i> إضافية</a>
+   <a href="#section-14"><i class="fa-solid fa-school"></i> مدارس سنحان</a>
+   <a href="#section-15"><i class="fa-solid fa-trophy"></i> الدوريات</a>
+   <a href="#section-16"><i class="fa-solid fa-graduation-cap"></i> المدرسة</a>
+   <a href="#section-17"><i class="fa-solid fa-file"></i> إضافية</a>
   </div>
  </div>
 </section>
 
-<!-- ===== SEARCH BOX ===== -->
+<!-- ===== SEARCH & TOOLBAR ===== -->
 <section class="container">
- <div class="pi-search-box">
-  <i class="fa-solid fa-magnifying-glass"></i>
-  <input type="text" id="piSearchInput" placeholder="ابحث عن مشروع أو صفحة..." aria-label="بحث في المشاريع">
-  <button class="pi-search-clear" id="piSearchClear" aria-label="مسح البحث" style="display:none">
-   <i class="fa-solid fa-times"></i>
-  </button>
+ <div class="pi-toolbar">
+  <div class="pi-search-box" style="flex:1;min-width:260px">
+   <i class="fa-solid fa-magnifying-glass"></i>
+   <input type="text" id="piSearchInput" placeholder="ابحث عن مشروع، إصدار، مسار، أو صفحة..." aria-label="بحث في المشاريع">
+   <button class="pi-search-clear" id="piSearchClear" aria-label="مسح البحث" hidden>
+    <i class="fa-solid fa-times"></i>
+   </button>
+  </div>
+  <div class="pi-toolbar-actions">
+   <button type="button" class="btn btn-ghost btn-sm" id="piExpandAll"><i class="fa-solid fa-angles-down"></i> توسيع الكل</button>
+   <button type="button" class="btn btn-ghost btn-sm" id="piCollapseAll"><i class="fa-solid fa-angles-up"></i> طي الكل</button>
+  </div>
  </div>
- <div class="pi-search-info" id="piSearchInfo" style="display:none"></div>
+ <div class="pi-search-info" id="piSearchInfo" hidden></div>
 </section>
 
 <!-- ===== SECTIONS ===== -->
 <section class="container pi-container">
 
- <!-- ===== 0: الصفحات الرئيسية ===== -->
+ <!-- 0: الصفحات الرئيسية -->
  <div class="pi-section" id="section-0">
   <button class="pi-section-header" aria-expanded="true">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-house"></i>
-    <span>الصفحات الرئيسية</span>
-    <span class="pi-count">8 صفحات</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-house"></i><span>الصفحات الرئيسية</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body">
-   <a href="index.html" class="pi-link"><i class="fa-solid fa-file"></i> الرئيسية</a>
-   <a href="about.html" class="pi-link"><i class="fa-solid fa-file"></i> من نحن</a>
-   <a href="services.html" class="pi-link"><i class="fa-solid fa-file"></i> الخدمات</a>
-   <a href="portfolio.html" class="pi-link"><i class="fa-solid fa-file"></i> معرض الأعمال</a>
-   <a href="team.html" class="pi-link"><i class="fa-solid fa-file"></i> الفريق</a>
-   <a href="contact.html" class="pi-link"><i class="fa-solid fa-file"></i> اتصل بنا</a>
-   <a href="projects-index.html" class="pi-link"><i class="fa-solid fa-file"></i> دليل المشاريع</a>
-   <a href="404.html" class="pi-link"><i class="fa-solid fa-file"></i> صفحة 404</a>
+   <a href="index.html" class="pi-link"><i class="fa-solid fa-file"></i> الرئيسية (index.html)</a>
+   <a href="about.html" class="pi-link"><i class="fa-solid fa-file"></i> من نحن (about.html)</a>
+   <a href="services.html" class="pi-link"><i class="fa-solid fa-file"></i> الخدمات (services.html)</a>
+   <a href="portfolio.html" class="pi-link"><i class="fa-solid fa-file"></i> معرض الأعمال (portfolio.html)</a>
+   <a href="team.html" class="pi-link"><i class="fa-solid fa-file"></i> الفريق (team.html)</a>
+   <a href="pricing.html" class="pi-link"><i class="fa-solid fa-file"></i> الأسعار (pricing.html)</a>
+   <a href="faq.html" class="pi-link"><i class="fa-solid fa-file"></i> الأسئلة الشائعة (faq.html)</a>
+   <a href="contact.html" class="pi-link"><i class="fa-solid fa-file"></i> اتصل بنا (contact.html)</a>
+   <a href="projects-index.html" class="pi-link"><i class="fa-solid fa-file"></i> دليل المشاريع (projects-index.html)</a>
+   <a href="control.html" class="pi-link"><i class="fa-solid fa-file"></i> لوحة التحكم (control.html)</a>
+   <a href="privacy.html" class="pi-link"><i class="fa-solid fa-file"></i> سياسة الخصوصية (privacy.html)</a>
+   <a href="terms.html" class="pi-link"><i class="fa-solid fa-file"></i> الشروط والأحكام (terms.html)</a>
+   <a href="offline.html" class="pi-link"><i class="fa-solid fa-file"></i> وضع عدم الاتصال (offline.html)</a>
+   <a href="404.html" class="pi-link"><i class="fa-solid fa-file"></i> صفحة 404 (404.html)</a>
   </div>
  </div>
 
- <!-- ===== 1: الترفيه ===== -->
+ <!-- 1: الترفيه -->
  <div class="pi-section" id="section-1">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-gamepad"></i>
-    <span>قسم الترفيه</span>
-    <span class="pi-count">7 صفحات</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-gamepad"></i><span>قسم الترفيه</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="entertainment/play.html" class="pi-link"><i class="fa-solid fa-file"></i> مركز الترفيه</a>
-   <a href="entertainment/memory-game.html" class="pi-link"><i class="fa-solid fa-file"></i> لعبة الذاكرة</a>
-   <a href="entertainment/the-age.html" class="pi-link"><i class="fa-solid fa-file"></i> حاسبة العمر</a>
-   <a href="entertainment/code-lab.html" class="pi-link"><i class="fa-solid fa-file"></i> معمل الكود</a>
-   <a href="entertainment/color-generator.html" class="pi-link"><i class="fa-solid fa-file"></i> مولد الألوان</a>
-   <a href="entertainment/image-editor.html" class="pi-link"><i class="fa-solid fa-file"></i> محرر الصور</a>
-   <a href="entertainment/quiz-game.html" class="pi-link"><i class="fa-solid fa-file"></i> لعبة الاختبارات</a>
+   <a href="entertainment/play.html" class="pi-link"><i class="fa-solid fa-file"></i> مركز الترفيه (play.html)</a>
+   <a href="entertainment/memory-game.html" class="pi-link"><i class="fa-solid fa-file"></i> لعبة الذاكرة (memory-game.html)</a>
+   <a href="entertainment/the-age.html" class="pi-link"><i class="fa-solid fa-file"></i> حاسبة العمر (the-age.html)</a>
+   <a href="entertainment/code-lab.html" class="pi-link"><i class="fa-solid fa-file"></i> معمل الكود (code-lab.html)</a>
+   <a href="entertainment/color-generator.html" class="pi-link"><i class="fa-solid fa-file"></i> مولد الألوان (color-generator.html)</a>
+   <a href="entertainment/image-editor.html" class="pi-link"><i class="fa-solid fa-file"></i> محرر الصور (image-editor.html)</a>
+   <a href="entertainment/quiz-game.html" class="pi-link"><i class="fa-solid fa-file"></i> لعبة الاختبارات (quiz-game.html)</a>
   </div>
  </div>
 
- <!-- ===== 2: حاسبة العمر ===== -->
+ <!-- 2: حاسبة العمر -->
  <div class="pi-section" id="section-2">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-calculator"></i>
-    <span>حاسبة العمر</span>
-    <span class="pi-count">10 صفحات</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-calculator"></i><span>حاسبة العمر (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/age-calculator/index.html" class="pi-link"><i class="fa-solid fa-file"></i> الرئيسي</a>
-   <a href="projects/age-calculator/age-calculator-app/index.html" class="pi-link"><i class="fa-solid fa-file"></i> V1 - الرئيسية</a>
-   <a href="projects/age-calculator/age-calculator-app/calculator.html" class="pi-link"><i class="fa-solid fa-file"></i> V1 - الحاسبة</a>
-   <a href="projects/age-calculator/age-calculator-app/add-birthday.html" class="pi-link"><i class="fa-solid fa-file"></i> V1 - إضافة ميلاد</a>
-   <a href="projects/age-calculator/age-calculator-app/upcoming.html" class="pi-link"><i class="fa-solid fa-file"></i> V1 - المناسبات</a>
-   <a href="projects/age-calculator/age-calculator-app-v2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> V2 - الرئيسية</a>
-   <a href="projects/age-calculator/age-calculator-app-v2/calculator.html" class="pi-link"><i class="fa-solid fa-file"></i> V2 - الحاسبة</a>
-   <a href="projects/age-calculator/age-calculator-app-v2/add-birthday.html" class="pi-link"><i class="fa-solid fa-file"></i> V2 - إضافة ميلاد</a>
-   <a href="projects/age-calculator/age-calculator-app-v2/upcoming.html" class="pi-link"><i class="fa-solid fa-file"></i> V2 - المناسبات</a>
-   <a href="projects/age-calculator-app-v2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> V2 مستقل</a>
+   <a href="projects/age-calculator/index.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator/index.html</a>
+   <a href="projects/age-calculator/age-calculator-app/index.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app (V1)/index.html</a>
+   <a href="projects/age-calculator/age-calculator-app/calculator.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app (V1)/calculator.html</a>
+   <a href="projects/age-calculator/age-calculator-app/add-birthday.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app (V1)/add-birthday.html</a>
+   <a href="projects/age-calculator/age-calculator-app/upcoming.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app (V1)/upcoming.html</a>
+   <a href="projects/age-calculator/age-calculator-app-v2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app-v2 (داخل age-calculator)/index.html</a>
+   <a href="projects/age-calculator/age-calculator-app-v2/calculator.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app-v2/calculator.html</a>
+   <a href="projects/age-calculator/age-calculator-app-v2/add-birthday.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app-v2/add-birthday.html</a>
+   <a href="projects/age-calculator/age-calculator-app-v2/upcoming.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app-v2/upcoming.html</a>
+   <a href="projects/age-calculator-app-v2/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> age-calculator-app-v2 (مستقل)/index.html</a>
+   <a href="projects/age-calculator-app-v2/calculator.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app-v2 (مستقل)/calculator.html</a>
+   <a href="projects/age-calculator-app-v2/add-birthday.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app-v2 (مستقل)/add-birthday.html</a>
+   <a href="projects/age-calculator-app-v2/upcoming.html" class="pi-link"><i class="fa-solid fa-file"></i> age-calculator-app-v2 (مستقل)/upcoming.html</a>
   </div>
  </div>
 
- <!-- ===== 3: التحاليل الطبية ===== -->
+ <!-- 3: التحاليل الطبية -->
  <div class="pi-section" id="section-3">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-microscope"></i>
-    <span>التحاليل الطبية</span>
-    <span class="pi-count">11 صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-microscope"></i><span>التحاليل الطبية (MedicalAnalysisApp)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/MedicalAnalysisApp/index.html" class="pi-link"><i class="fa-solid fa-file"></i> الرئيسية</a>
-   <a href="projects/MedicalAnalysisApp/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> لوحة التحكم</a>
-   <a href="projects/MedicalAnalysisApp/analysis.html" class="pi-link"><i class="fa-solid fa-file"></i> التحاليل</a>
-   <a href="projects/MedicalAnalysisApp/patients.html" class="pi-link"><i class="fa-solid fa-file"></i> المرضى</a>
-   <a href="projects/MedicalAnalysisApp/reports.html" class="pi-link"><i class="fa-solid fa-file"></i> التقارير</a>
-   <a href="projects/MedicalAnalysisApp/notifications.html" class="pi-link"><i class="fa-solid fa-file"></i> الإشعارات</a>
-   <a href="projects/MedicalAnalysisApp/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> الإعدادات</a>
-   <a href="projects/MedicalAnalysisApp/login.html" class="pi-link"><i class="fa-solid fa-file"></i> تسجيل الدخول</a>
-   <a href="projects/MedicalAnalysisApp/register.html" class="pi-link"><i class="fa-solid fa-file"></i> إنشاء حساب</a>
-   <a href="projects/MedicalAnalysisApp/forgot-password.html" class="pi-link"><i class="fa-solid fa-file"></i> نسيت كلمة المرور</a>
-   <a href="projects/MedicalAnalysisApp/medication-manager/index.html" class="pi-link"><i class="fa-solid fa-file"></i> مدير الدواء</a>
+   <a href="projects/MedicalAnalysisApp/index.html" class="pi-link"><i class="fa-solid fa-file"></i> index.html</a>
+   <a href="projects/MedicalAnalysisApp/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> dashboard.html</a>
+   <a href="projects/MedicalAnalysisApp/analysis.html" class="pi-link"><i class="fa-solid fa-file"></i> analysis.html</a>
+   <a href="projects/MedicalAnalysisApp/patients.html" class="pi-link"><i class="fa-solid fa-file"></i> patients.html</a>
+   <a href="projects/MedicalAnalysisApp/reports.html" class="pi-link"><i class="fa-solid fa-file"></i> reports.html</a>
+   <a href="projects/MedicalAnalysisApp/notifications.html" class="pi-link"><i class="fa-solid fa-file"></i> notifications.html</a>
+   <a href="projects/MedicalAnalysisApp/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> settings.html</a>
+   <a href="projects/MedicalAnalysisApp/login.html" class="pi-link"><i class="fa-solid fa-file"></i> login.html</a>
+   <a href="projects/MedicalAnalysisApp/login%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> login (1).html — إصدار</a>
+   <a href="projects/MedicalAnalysisApp/register.html" class="pi-link"><i class="fa-solid fa-file"></i> register.html</a>
+   <a href="projects/MedicalAnalysisApp/forgot-password.html" class="pi-link"><i class="fa-solid fa-file"></i> forgot-password.html</a>
+   <a href="projects/MedicalAnalysisApp/medication-manager/index.html" class="pi-link"><i class="fa-solid fa-file"></i> medication-manager/index.html</a>
+   <a href="projects/MedicalAnalysisApp/medication-manager/index%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> medication-manager/index (1).html — إصدار</a>
   </div>
  </div>
 
- <!-- ===== 4: النظام المحاسبي ===== -->
+ <!-- 4: الأنظمة المحاسبية -->
  <div class="pi-section" id="section-4">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-chart-line"></i>
-    <span>الأنظمة المحاسبية</span>
-    <span class="pi-count">40+ صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-chart-line"></i><span>الأنظمة المحاسبية (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/financial-accountant/index.html" class="pi-link"><i class="fa-solid fa-file"></i> financial-accountant الرئيسية</a>
-   <a href="projects/financial-accountant/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> لوحة التحكم</a>
-   <a href="projects/financial-accountant/auth/login.html" class="pi-link"><i class="fa-solid fa-file"></i> تسجيل الدخول</a>
-   <a href="projects/financial-accountant/auth/register.html" class="pi-link"><i class="fa-solid fa-file"></i> إنشاء حساب</a>
-   <a href="projects/financial-accountant/customers/list.html" class="pi-link"><i class="fa-solid fa-file"></i> قائمة العملاء</a>
-   <a href="projects/financial-accountant/customers/create.html" class="pi-link"><i class="fa-solid fa-file"></i> إضافة عميل</a>
-   <a href="projects/financial-accountant/customers/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> تعديل عميل</a>
-   <a href="projects/financial-accountant/customers/view.html" class="pi-link"><i class="fa-solid fa-file"></i> عرض عميل</a>
-   <a href="projects/financial-accountant/invoices/list.html" class="pi-link"><i class="fa-solid fa-file"></i> قائمة الفواتير</a>
-   <a href="projects/financial-accountant/invoices/create.html" class="pi-link"><i class="fa-solid fa-file"></i> إنشاء فاتورة</a>
-   <a href="projects/financial-accountant/invoices/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> تعديل فاتورة</a>
-   <a href="projects/financial-accountant/invoices/view.html" class="pi-link"><i class="fa-solid fa-file"></i> عرض فاتورة</a>
-   <a href="projects/financial-accountant/products/list.html" class="pi-link"><i class="fa-solid fa-file"></i> قائمة المنتجات</a>
-   <a href="projects/financial-accountant/products/create.html" class="pi-link"><i class="fa-solid fa-file"></i> إضافة منتج</a>
-   <a href="projects/financial-accountant/products/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> تعديل منتج</a>
-   <a href="projects/financial-accountant/products/view.html" class="pi-link"><i class="fa-solid fa-file"></i> عرض منتج</a>
-   <a href="projects/financial-accountant/expenses/list.html" class="pi-link"><i class="fa-solid fa-file"></i> قائمة المصروفات</a>
-   <a href="projects/financial-accountant/expenses/create.html" class="pi-link"><i class="fa-solid fa-file"></i> إضافة مصروف</a>
-   <a href="projects/financial-accountant/expenses/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> تعديل مصروف</a>
-   <a href="projects/financial-accountant/expenses/view.html" class="pi-link"><i class="fa-solid fa-file"></i> عرض مصروف</a>
-   <a href="projects/financial-accountant/reports/financial.html" class="pi-link"><i class="fa-solid fa-file"></i> تقرير مالي</a>
-   <a href="projects/financial-accountant/reports/sales.html" class="pi-link"><i class="fa-solid fa-file"></i> تقرير مبيعات</a>
-   <a href="projects/financial-accountant/reports/tax.html" class="pi-link"><i class="fa-solid fa-file"></i> تقرير ضرائب</a>
-   <a href="projects/financial-accountant/settings/company.html" class="pi-link"><i class="fa-solid fa-file"></i> إعدادات الشركة</a>
-   <a href="projects/financial-accountant/settings/preferences.html" class="pi-link"><i class="fa-solid fa-file"></i> التفضيلات</a>
-   <a href="projects/financial-accountant/settings/profile.html" class="pi-link"><i class="fa-solid fa-file"></i> الملف الشخصي</a>
-   <a href="projects/financial-accountant/settings/users.html" class="pi-link"><i class="fa-solid fa-file"></i> المستخدمين</a>
-   <a href="projects/financial-accountant/account.html" class="pi-link"><i class="fa-solid fa-file"></i> الحسابات</a>
-   <a href="projects/financial-accountant/emergency.html" class="pi-link"><i class="fa-solid fa-file"></i> الطوارئ</a>
-   <!-- al-mohaseb-pro -->
-   <a href="projects/al-mohaseb-pro/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>al-mohaseb-pro</strong> - الرئيسية</a>
-   <a href="projects/al-mohaseb-pro/pages/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - لوحة التحكم</a>
-   <a href="projects/al-mohaseb-pro/pages/auth/register.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - تسجيل</a>
-   <a href="projects/al-mohaseb-pro/pages/customers/list.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - العملاء</a>
-   <a href="projects/al-mohaseb-pro/pages/customers/create.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - إضافة عميل</a>
-   <a href="projects/al-mohaseb-pro/pages/customers/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - تعديل عميل</a>
-   <a href="projects/al-mohaseb-pro/pages/invoices/list.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - الفواتير</a>
-   <a href="projects/al-mohaseb-pro/pages/invoices/create.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - إنشاء فاتورة</a>
-   <a href="projects/al-mohaseb-pro/pages/invoices/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - تعديل فاتورة</a>
-   <a href="projects/al-mohaseb-pro/pages/invoices/view.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - عرض فاتورة</a>
-   <a href="projects/al-mohaseb-pro/pages/products/list.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - المنتجات</a>
-   <a href="projects/al-mohaseb-pro/pages/products/create.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - إضافة منتج</a>
-   <a href="projects/al-mohaseb-pro/pages/products/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - تعديل منتج</a>
-   <a href="projects/al-mohaseb-pro/pages/expenses/list.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - المصروفات</a>
-   <a href="projects/al-mohaseb-pro/pages/expenses/create.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - إضافة مصروف</a>
-   <a href="projects/al-mohaseb-pro/pages/expenses/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - تعديل مصروف</a>
-   <a href="projects/al-mohaseb-pro/pages/reports/financial.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - تقرير مالي</a>
-   <a href="projects/al-mohaseb-pro/pages/reports/sales.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - تقرير مبيعات</a>
-   <a href="projects/al-mohaseb-pro/pages/reports/expenses.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - تقرير مصروفات</a>
-   <a href="projects/al-mohaseb-pro/pages/settings/company.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - الشركة</a>
-   <a href="projects/al-mohaseb-pro/pages/settings/profile.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - الملف</a>
-   <a href="projects/al-mohaseb-pro/pages/settings/users.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - المستخدمين</a>
-   <a href="projects/al-mohaseb-pro/pages/settings/backup.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb - النسخ الاحتياطي</a>
+   <a href="projects/financial-accountant/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> financial-accountant/index.html</a>
+   <a href="projects/financial-accountant/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> financial-accountant/dashboard.html</a>
+   <a href="projects/financial-accountant/dashboard%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> financial-accountant/dashboard (1).html — إصدار</a>
+   <a href="projects/financial-accountant/account.html" class="pi-link"><i class="fa-solid fa-file"></i> financial-accountant/account.html</a>
+   <a href="projects/financial-accountant/emergency.html" class="pi-link"><i class="fa-solid fa-file"></i> financial-accountant/emergency.html</a>
+   <a href="projects/financial-accountant/auth/login.html" class="pi-link"><i class="fa-solid fa-file"></i> financial-accountant/auth/login.html</a>
+   <a href="projects/financial-accountant/auth/register.html" class="pi-link"><i class="fa-solid fa-file"></i> financial-accountant/auth/register.html</a>
+   <a href="projects/financial-accountant/customers/list.html" class="pi-link"><i class="fa-solid fa-file"></i> customers/list.html</a>
+   <a href="projects/financial-accountant/customers/create.html" class="pi-link"><i class="fa-solid fa-file"></i> customers/create.html</a>
+   <a href="projects/financial-accountant/customers/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> customers/edit.html</a>
+   <a href="projects/financial-accountant/customers/view.html" class="pi-link"><i class="fa-solid fa-file"></i> customers/view.html</a>
+   <a href="projects/financial-accountant/invoices/list.html" class="pi-link"><i class="fa-solid fa-file"></i> invoices/list.html</a>
+   <a href="projects/financial-accountant/invoices/create.html" class="pi-link"><i class="fa-solid fa-file"></i> invoices/create.html</a>
+   <a href="projects/financial-accountant/invoices/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> invoices/edit.html</a>
+   <a href="projects/financial-accountant/invoices/view.html" class="pi-link"><i class="fa-solid fa-file"></i> invoices/view.html</a>
+   <a href="projects/financial-accountant/products/list.html" class="pi-link"><i class="fa-solid fa-file"></i> products/list.html</a>
+   <a href="projects/financial-accountant/products/create.html" class="pi-link"><i class="fa-solid fa-file"></i> products/create.html</a>
+   <a href="projects/financial-accountant/products/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> products/edit.html</a>
+   <a href="projects/financial-accountant/products/view.html" class="pi-link"><i class="fa-solid fa-file"></i> products/view.html</a>
+   <a href="projects/financial-accountant/expenses/list.html" class="pi-link"><i class="fa-solid fa-file"></i> expenses/list.html</a>
+   <a href="projects/financial-accountant/expenses/create.html" class="pi-link"><i class="fa-solid fa-file"></i> expenses/create.html</a>
+   <a href="projects/financial-accountant/expenses/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> expenses/edit.html</a>
+   <a href="projects/financial-accountant/expenses/view.html" class="pi-link"><i class="fa-solid fa-file"></i> expenses/view.html</a>
+   <a href="projects/financial-accountant/reports/financial.html" class="pi-link"><i class="fa-solid fa-file"></i> reports/financial.html</a>
+   <a href="projects/financial-accountant/reports/sales.html" class="pi-link"><i class="fa-solid fa-file"></i> reports/sales.html</a>
+   <a href="projects/financial-accountant/reports/tax.html" class="pi-link"><i class="fa-solid fa-file"></i> reports/tax.html</a>
+   <a href="projects/financial-accountant/settings/company.html" class="pi-link"><i class="fa-solid fa-file"></i> settings/company.html</a>
+   <a href="projects/financial-accountant/settings/preferences.html" class="pi-link"><i class="fa-solid fa-file"></i> settings/preferences.html</a>
+   <a href="projects/financial-accountant/settings/profile.html" class="pi-link"><i class="fa-solid fa-file"></i> settings/profile.html</a>
+   <a href="projects/financial-accountant/settings/users.html" class="pi-link"><i class="fa-solid fa-file"></i> settings/users.html</a>
+
+   <a href="projects/al-mohaseb-pro/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> al-mohaseb-pro/index.html</a>
+   <a href="projects/al-mohaseb-pro/pages/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/pages/dashboard.html</a>
+   <a href="projects/al-mohaseb-pro/pages/auth/register.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/pages/auth/register.html</a>
+   <a href="projects/al-mohaseb-pro/pages/customers/list.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/customers/list.html</a>
+   <a href="projects/al-mohaseb-pro/pages/customers/create.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/customers/create.html</a>
+   <a href="projects/al-mohaseb-pro/pages/customers/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/customers/edit.html</a>
+   <a href="projects/al-mohaseb-pro/pages/invoices/list.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/invoices/list.html</a>
+   <a href="projects/al-mohaseb-pro/pages/invoices/create.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/invoices/create.html</a>
+   <a href="projects/al-mohaseb-pro/pages/invoices/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/invoices/edit.html</a>
+   <a href="projects/al-mohaseb-pro/pages/invoices/view.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/invoices/view.html</a>
+   <a href="projects/al-mohaseb-pro/pages/products/list.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/products/list.html</a>
+   <a href="projects/al-mohaseb-pro/pages/products/create.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/products/create.html</a>
+   <a href="projects/al-mohaseb-pro/pages/products/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/products/edit.html</a>
+   <a href="projects/al-mohaseb-pro/pages/expenses/list.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/expenses/list.html</a>
+   <a href="projects/al-mohaseb-pro/pages/expenses/create.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/expenses/create.html</a>
+   <a href="projects/al-mohaseb-pro/pages/expenses/edit.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/expenses/edit.html</a>
+   <a href="projects/al-mohaseb-pro/pages/reports/financial.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/reports/financial.html</a>
+   <a href="projects/al-mohaseb-pro/pages/reports/sales.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/reports/sales.html</a>
+   <a href="projects/al-mohaseb-pro/pages/reports/expenses.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/reports/expenses.html</a>
+   <a href="projects/al-mohaseb-pro/pages/settings/company.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/settings/company.html</a>
+   <a href="projects/al-mohaseb-pro/pages/settings/profile.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/settings/profile.html</a>
+   <a href="projects/al-mohaseb-pro/pages/settings/users.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/settings/users.html</a>
+   <a href="projects/al-mohaseb-pro/pages/settings/backup.html" class="pi-link"><i class="fa-solid fa-file"></i> al-mohaseb-pro/settings/backup.html</a>
+
+   <a href="projects/almohaseb-pro/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> almohaseb-pro (PWA)/index.html</a>
   </div>
  </div>
 
- <!-- ===== 5: الصيدلية ===== -->
+ <!-- 5: الصيدلية -->
  <div class="pi-section" id="section-5">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-prescription-bottle"></i>
-    <span>نظام الصيدلية</span>
-    <span class="pi-count">11 صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-prescription-bottle"></i><span>نظام الصيدلية</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/pharmacy-website/index.html" class="pi-link"><i class="fa-solid fa-file"></i> الرئيسية</a>
-   <a href="projects/pharmacy-website/login.html" class="pi-link"><i class="fa-solid fa-file"></i> تسجيل الدخول</a>
-   <a href="projects/pharmacy-website/medicines.html" class="pi-link"><i class="fa-solid fa-file"></i> الأدوية</a>
-   <a href="projects/pharmacy-website/customers.html" class="pi-link"><i class="fa-solid fa-file"></i> العملاء</a>
-   <a href="projects/pharmacy-website/sales.html" class="pi-link"><i class="fa-solid fa-file"></i> المبيعات</a>
-   <a href="projects/pharmacy-website/purchases.html" class="pi-link"><i class="fa-solid fa-file"></i> المشتريات</a>
-   <a href="projects/pharmacy-website/suppliers.html" class="pi-link"><i class="fa-solid fa-file"></i> الموردين</a>
-   <a href="projects/pharmacy-website/reports.html" class="pi-link"><i class="fa-solid fa-file"></i> التقارير</a>
-   <a href="projects/pharmacy-website/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> الإعدادات</a>
-   <a href="projects/pharmacy-website/profile.html" class="pi-link"><i class="fa-solid fa-file"></i> الملف الشخصي</a>
-   <a href="projects/pharmacy-website/backup.html" class="pi-link"><i class="fa-solid fa-file"></i> النسخ الاحتياطي</a>
+   <a href="projects/pharmacy-website/index.html" class="pi-link"><i class="fa-solid fa-file"></i> index.html</a>
+   <a href="projects/pharmacy-website/login.html" class="pi-link"><i class="fa-solid fa-file"></i> login.html</a>
+   <a href="projects/pharmacy-website/medicines.html" class="pi-link"><i class="fa-solid fa-file"></i> medicines.html</a>
+   <a href="projects/pharmacy-website/customers.html" class="pi-link"><i class="fa-solid fa-file"></i> customers.html</a>
+   <a href="projects/pharmacy-website/sales.html" class="pi-link"><i class="fa-solid fa-file"></i> sales.html</a>
+   <a href="projects/pharmacy-website/purchases.html" class="pi-link"><i class="fa-solid fa-file"></i> purchases.html</a>
+   <a href="projects/pharmacy-website/suppliers.html" class="pi-link"><i class="fa-solid fa-file"></i> suppliers.html</a>
+   <a href="projects/pharmacy-website/reports.html" class="pi-link"><i class="fa-solid fa-file"></i> reports.html</a>
+   <a href="projects/pharmacy-website/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> settings.html</a>
+   <a href="projects/pharmacy-website/profile.html" class="pi-link"><i class="fa-solid fa-file"></i> profile.html</a>
+   <a href="projects/pharmacy-website/backup.html" class="pi-link"><i class="fa-solid fa-file"></i> backup.html</a>
   </div>
  </div>
 
- <!-- ===== 6: وكالات السفر ===== -->
+ <!-- 6: وكالات السفر -->
  <div class="pi-section" id="section-6">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-plane"></i>
-    <span>وكالات السفر</span>
-    <span class="pi-count">65+ صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-plane"></i><span>وكالات السفر (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/travel-agency/index.html" class="pi-link"><i class="fa-solid fa-file"></i> travel-agency الرئيسية</a>
-   <a href="projects/travel-agency/aman_travel_system/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Aman System - الرئيسية</a>
-   <a href="projects/travel-agency/aman_travel_system/flights.html" class="pi-link"><i class="fa-solid fa-file"></i> Aman - الرحلات</a>
-   <a href="projects/travel-agency/aman_travel_system/umrah.html" class="pi-link"><i class="fa-solid fa-file"></i> Aman - العمرة</a>
-   <a href="projects/travel-agency/aman_travel_system/visas.html" class="pi-link"><i class="fa-solid fa-file"></i> Aman - التأشيرات</a>
-   <a href="projects/travel-agency/aman_travel_system/clients.html" class="pi-link"><i class="fa-solid fa-file"></i> Aman - العملاء</a>
-   <a href="projects/travel-agency/aman_travel_system/notifications.html" class="pi-link"><i class="fa-solid fa-file"></i> Aman - الإشعارات</a>
-   <a href="projects/travel-agency/aman_travel_system/backup.html" class="pi-link"><i class="fa-solid fa-file"></i> Aman - النسخ الاحتياطي</a>
-   <a href="projects/travel-agency/Am-main/Am-main/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main - الرئيسية</a>
-   <a href="projects/travel-agency/Am-main/Am-main/flights.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main - الرحلات</a>
-   <a href="projects/travel-agency/Am-main/Am-main/umrah.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main - العمرة</a>
-   <a href="projects/travel-agency/Am-main/Am-main/visas.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main - التأشيرات</a>
-   <a href="projects/travel-agency/Am-main/Am-main/clients.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main - العملاء</a>
-   <a href="projects/travel-agency/Am-main/Am-main/notifications.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main - الإشعارات</a>
-   <a href="projects/travel-agency/Am-main/Am-main/backup.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main - النسخ الاحتياطي</a>
-   <a href="projects/travel-agency/y-main/y-main/index.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - الرئيسية</a>
-   <a href="projects/travel-agency/y-main/y-main/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - لوحة التحكم</a>
-   <a href="projects/travel-agency/y-main/y-main/flight.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - الرحلات</a>
-   <a href="projects/travel-agency/y-main/y-main/hotel.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - الفنادق</a>
-   <a href="projects/travel-agency/y-main/y-main/embassy.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - السفارة</a>
-   <a href="projects/travel-agency/y-main/y-main/evisa.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - التأشيرة الإلكترونية</a>
-   <a href="projects/travel-agency/y-main/y-main/visa-packages.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - باقات التأشيرات</a>
-   <a href="projects/travel-agency/y-main/y-main/visa-req.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - متطلبات التأشيرة</a>
-   <a href="projects/travel-agency/y-main/y-main/trip.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - الرحلة</a>
-   <a href="projects/travel-agency/y-main/y-main/itinerary.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - جدول الرحلة</a>
-   <a href="projects/travel-agency/y-main/y-main/insurance.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - التأمين</a>
-   <a href="projects/travel-agency/y-main/y-main/sim.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - SIM</a>
-   <a href="projects/travel-agency/y-main/y-main/track.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - تتبع</a>
-   <a href="projects/travel-agency/y-main/y-main/travel-agency/index.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main - Travel Agency</a>
-   <a href="projects/travel-agency/Yemeni/index.html" class="pi-link"><i class="fa-solid fa-file"></i> الوكالة اليمنية</a>
-   <a href="projects/travel-agency/project_airline_booking/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AC%D8%B2-%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86/index.html" class="pi-link"><i class="fa-solid fa-file"></i> حجز الطيران</a>
-   <a href="projects/yunes-travel/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>yunes-travel</strong> - الرئيسية</a>
-   <a href="projects/yunes-travel/about.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - من نحن</a>
-   <a href="projects/yunes-travel/services.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - الخدمات</a>
-   <a href="projects/yunes-travel/destinations.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - الوجهات</a>
-   <a href="projects/yunes-travel/packages.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - الباقات</a>
-   <a href="projects/yunes-travel/blog.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - المدونة</a>
-   <a href="projects/yunes-travel/article.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - مقال</a>
-   <a href="projects/yunes-travel/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - تواصل</a>
-   <a href="projects/yunes-travel/request.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - طلب</a>
-   <a href="projects/yunes-travel/faq.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - الأسئلة</a>
-   <a href="projects/yunes-travel/404.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel - 404</a>
+   <a href="projects/travel-agency/index.html" class="pi-link"><i class="fa-solid fa-file"></i> travel-agency/index.html</a>
+
+   <a href="projects/travel-agency/aman_travel_system/index.html" class="pi-link"><i class="fa-solid fa-file"></i> aman_travel_system/index.html</a>
+   <a href="projects/travel-agency/aman_travel_system/flights.html" class="pi-link"><i class="fa-solid fa-file"></i> aman_travel_system/flights.html</a>
+   <a href="projects/travel-agency/aman_travel_system/umrah.html" class="pi-link"><i class="fa-solid fa-file"></i> aman_travel_system/umrah.html</a>
+   <a href="projects/travel-agency/aman_travel_system/visas.html" class="pi-link"><i class="fa-solid fa-file"></i> aman_travel_system/visas.html</a>
+   <a href="projects/travel-agency/aman_travel_system/clients.html" class="pi-link"><i class="fa-solid fa-file"></i> aman_travel_system/clients.html</a>
+   <a href="projects/travel-agency/aman_travel_system/notifications.html" class="pi-link"><i class="fa-solid fa-file"></i> aman_travel_system/notifications.html</a>
+   <a href="projects/travel-agency/aman_travel_system/backup.html" class="pi-link"><i class="fa-solid fa-file"></i> aman_travel_system/backup.html</a>
+
+   <a href="projects/travel-agency/Am-main/Am-main/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main/Am-main/index.html</a>
+   <a href="projects/travel-agency/Am-main/Am-main/flights.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main/Am-main/flights.html</a>
+   <a href="projects/travel-agency/Am-main/Am-main/umrah.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main/Am-main/umrah.html</a>
+   <a href="projects/travel-agency/Am-main/Am-main/visas.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main/Am-main/visas.html</a>
+   <a href="projects/travel-agency/Am-main/Am-main/clients.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main/Am-main/clients.html</a>
+   <a href="projects/travel-agency/Am-main/Am-main/notifications.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main/Am-main/notifications.html</a>
+   <a href="projects/travel-agency/Am-main/Am-main/backup.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main/Am-main/backup.html</a>
+   <a href="projects/travel-agency/Am-main/Am-main/r.html" class="pi-link"><i class="fa-solid fa-file"></i> Am-main/Am-main/r.html</a>
+
+   <a href="projects/travel-agency/y-main/flight.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/flight.html</a>
+   <a href="projects/travel-agency/y-main/y-main/index.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/index.html</a>
+   <a href="projects/travel-agency/y-main/y-main/index2.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/index2.html</a>
+   <a href="projects/travel-agency/y-main/y-main/index3.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/index3.html</a>
+   <a href="projects/travel-agency/y-main/y-main/index4.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/index4.html</a>
+   <a href="projects/travel-agency/y-main/y-main/index5.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/index5.html</a>
+   <a href="projects/travel-agency/y-main/y-main/index6.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/index6.html</a>
+   <a href="projects/travel-agency/y-main/y-main/index7.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/index7.html</a>
+   <a href="projects/travel-agency/y-main/y-main/index8.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/index8.html</a>
+   <a href="projects/travel-agency/y-main/y-main/A.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/A.html</a>
+   <a href="projects/travel-agency/y-main/y-main/B.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/B.html</a>
+   <a href="projects/travel-agency/y-main/y-main/o.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/o.html</a>
+   <a href="projects/travel-agency/y-main/y-main/s.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/s.html</a>
+   <a href="projects/travel-agency/y-main/y-main/v.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/v.html</a>
+   <a href="projects/travel-agency/y-main/y-main/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/dashboard.html</a>
+   <a href="projects/travel-agency/y-main/y-main/flight.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/flight.html</a>
+   <a href="projects/travel-agency/y-main/y-main/flight%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/flight (1).html — إصدار</a>
+   <a href="projects/travel-agency/y-main/y-main/flight%20(2).html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/flight (2).html — إصدار</a>
+   <a href="projects/travel-agency/y-main/y-main/hotel.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/hotel.html</a>
+   <a href="projects/travel-agency/y-main/y-main/embassy.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/embassy.html</a>
+   <a href="projects/travel-agency/y-main/y-main/evisa.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/evisa.html</a>
+   <a href="projects/travel-agency/y-main/y-main/visa-packages.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/visa-packages.html</a>
+   <a href="projects/travel-agency/y-main/y-main/visa-req.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/visa-req.html</a>
+   <a href="projects/travel-agency/y-main/y-main/trip.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/trip.html</a>
+   <a href="projects/travel-agency/y-main/y-main/itinerary.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/itinerary.html</a>
+   <a href="projects/travel-agency/y-main/y-main/insurance.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/insurance.html</a>
+   <a href="projects/travel-agency/y-main/y-main/sim.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/sim.html</a>
+   <a href="projects/travel-agency/y-main/y-main/track.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/track.html</a>
+   <a href="projects/travel-agency/y-main/y-main/travel-agency/index.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/travel-agency/index.html</a>
+   <a href="projects/travel-agency/y-main/y-main/travel-agency/1.html" class="pi-link"><i class="fa-solid fa-file"></i> y-main/y-main/travel-agency/1.html</a>
+
+   <a href="projects/travel-agency/Yemeni/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Yemeni/index.html</a>
+   <a href="projects/travel-agency/Yemeni/index%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> Yemeni/index (1).html — إصدار</a>
+   <a href="projects/travel-agency/project_airline_booking/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AC%D8%B2-%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86/index.html" class="pi-link"><i class="fa-solid fa-file"></i> مشروع-حجز-الطيران/index.html</a>
+   <a href="projects/travel-agency/project_airline_booking/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AC%D8%B2-%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86/index%20(%D9%A1).html" class="pi-link"><i class="fa-solid fa-file"></i> مشروع-حجز-الطيران/index (١).html — إصدار</a>
+   <a href="projects/travel-agency/project_airline_booking/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AD%D8%AC%D8%B2-%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86/index%20(%D9%A2).html" class="pi-link"><i class="fa-solid fa-file"></i> مشروع-حجز-الطيران/index (٢).html — إصدار</a>
+
+   <a href="projects/yunes-travel/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> yunes-travel/index.html</a>
+   <a href="projects/yunes-travel/2.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/2.html</a>
+   <a href="projects/yunes-travel/about.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/about.html</a>
+   <a href="projects/yunes-travel/services.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/services.html</a>
+   <a href="projects/yunes-travel/destinations.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/destinations.html</a>
+   <a href="projects/yunes-travel/packages.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/packages.html</a>
+   <a href="projects/yunes-travel/dv-2027.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/dv-2027.html</a>
+   <a href="projects/yunes-travel/blog.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/blog.html</a>
+   <a href="projects/yunes-travel/article.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/article.html</a>
+   <a href="projects/yunes-travel/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/contact.html</a>
+   <a href="projects/yunes-travel/request.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/request.html</a>
+   <a href="projects/yunes-travel/thanks.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/thanks.html</a>
+   <a href="projects/yunes-travel/faq.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/faq.html</a>
+   <a href="projects/yunes-travel/privacy.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/privacy.html</a>
+   <a href="projects/yunes-travel/terms.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/terms.html</a>
+   <a href="projects/yunes-travel/404.html" class="pi-link"><i class="fa-solid fa-file"></i> yunes-travel/404.html</a>
   </div>
  </div>
 
- <!-- ===== 7: خدمات التنظيف ===== -->
+ <!-- 7: خدمات التنظيف -->
  <div class="pi-section" id="section-7">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-broom"></i>
-    <span>خدمات التنظيف</span>
-    <span class="pi-count">13 صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-broom"></i><span>خدمات التنظيف (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/Cleaning%20Services/index.html" class="pi-link"><i class="fa-solid fa-file"></i> الرئيسية</a>
-   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/index.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur PRO - الرئيسية</a>
-   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/about.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur PRO - من نحن</a>
-   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur PRO - تواصل</a>
-   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/services.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur PRO - الخدمات</a>
-   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/datenschutz.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur PRO - الخصوصية</a>
-   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/impressum.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur PRO - إمبريسيوم</a>
-   <a href="projects/Cleaning%20Services/harmurservice-V1/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Harmur V1 - الرئيسية</a>
-   <a href="projects/Cleaning%20Services/harmurservice-V1/about.html" class="pi-link"><i class="fa-solid fa-file"></i> Harmur V1 - من نحن</a>
-   <a href="projects/Cleaning%20Services/harmurservice-V1/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> Harmur V1 - تواصل</a>
-   <a href="projects/Cleaning%20Services/harmurservice-V1/services.html" class="pi-link"><i class="fa-solid fa-file"></i> Harmur V1 - الخدمات</a>
-   <a href="projects/Cleaning%20Services/harmurservice-V1/datenschutz.html" class="pi-link"><i class="fa-solid fa-file"></i> Harmur V1 - الخصوصية</a>
-   <a href="projects/Cleaning%20Services/harmurservice-V1/impressum.html" class="pi-link"><i class="fa-solid fa-file"></i> Harmur V1 - إمبريسيوم</a>
+   <a href="projects/Cleaning%20Services/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Cleaning Services/index.html</a>
+   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/index.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur-Service-PRO/index.html</a>
+   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/about.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur-Service-PRO/about.html</a>
+   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur-Service-PRO/contact.html</a>
+   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/services.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur-Service-PRO/services.html</a>
+   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/datenschutz.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur-Service-PRO/datenschutz.html</a>
+   <a href="projects/Cleaning%20Services/HarMur-Service-PRO/impressum.html" class="pi-link"><i class="fa-solid fa-file"></i> HarMur-Service-PRO/impressum.html</a>
+   <a href="projects/Cleaning%20Services/harmurservice-V1/index.html" class="pi-link"><i class="fa-solid fa-file"></i> harmurservice-V1/index.html</a>
+   <a href="projects/Cleaning%20Services/harmurservice-V1/about.html" class="pi-link"><i class="fa-solid fa-file"></i> harmurservice-V1/about.html</a>
+   <a href="projects/Cleaning%20Services/harmurservice-V1/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> harmurservice-V1/contact.html</a>
+   <a href="projects/Cleaning%20Services/harmurservice-V1/services.html" class="pi-link"><i class="fa-solid fa-file"></i> harmurservice-V1/services.html</a>
+   <a href="projects/Cleaning%20Services/harmurservice-V1/datenschutz.html" class="pi-link"><i class="fa-solid fa-file"></i> harmurservice-V1/datenschutz.html</a>
+   <a href="projects/Cleaning%20Services/harmurservice-V1/impressum.html" class="pi-link"><i class="fa-solid fa-file"></i> harmurservice-V1/impressum.html</a>
   </div>
  </div>
 
- <!-- ===== 8: التخزين المحلي ===== -->
+ <!-- 8: التخزين وإدارة الروابط -->
  <div class="pi-section" id="section-8">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-database"></i>
-    <span>التخزين وإدارة الروابط</span>
-    <span class="pi-count">6 صفحات</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-database"></i><span>التخزين وإدارة الروابط (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/localStorage/index.html" class="pi-link"><i class="fa-solid fa-file"></i> localStorage - الرئيسية</a>
-   <a href="projects/localStorage/localStorage-V1/index.html" class="pi-link"><i class="fa-solid fa-file"></i> localStorage V1</a>
-   <a href="projects/localStorage/localStorage-V2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> localStorage V2</a>
-   <a href="projects/Link_management/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Link_management</a>
-   <a href="projects/Link_management/1.html" class="pi-link"><i class="fa-solid fa-file"></i> Link_management - 1</a>
-   <a href="projects/Link_management_v2/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>Link_management_v2</strong></a>
+   <a href="projects/localStorage/index.html" class="pi-link"><i class="fa-solid fa-file"></i> localStorage/index.html</a>
+   <a href="projects/localStorage/localStorage-V1/index.html" class="pi-link"><i class="fa-solid fa-file"></i> localStorage-V1/index.html</a>
+   <a href="projects/localStorage/localStorage-V2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> localStorage-V2/index.html</a>
+   <a href="projects/Link_management/Index.html" class="pi-link"><i class="fa-solid fa-file"></i> Link_management/Index.html</a>
+   <a href="projects/Link_management/1.html" class="pi-link"><i class="fa-solid fa-file"></i> Link_management/1.html</a>
+   <a href="projects/Link_management_v2/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> Link_management_v2/index.html</a>
+   <a href="projects/Link_management_v2/index2.html" class="pi-link"><i class="fa-solid fa-file"></i> Link_management_v2/index2.html</a>
   </div>
  </div>
 
- <!-- ===== 9: مشاريع متنوعة ===== -->
+ <!-- 9: مشاريع متنوعة وأدوات -->
  <div class="pi-section" id="section-9">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-store"></i>
-    <span>مشاريع متنوعة</span>
-    <span class="pi-count">100+ صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-store"></i><span>مشاريع متنوعة وأدوات (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/app-store/index.html" class="pi-link"><i class="fa-solid fa-file"></i> متجر التطبيقات</a>
-   <a href="projects/booking-system/index.html" class="pi-link"><i class="fa-solid fa-file"></i> نظام الحجوزات</a>
-   <a href="projects/brand-identity/index.html" class="pi-link"><i class="fa-solid fa-file"></i> الهوية التجارية</a>
-   <a href="projects/Cinema/index.html" class="pi-link"><i class="fa-solid fa-file"></i> نظام السينما</a>
-   <a href="projects/Cinema/%D9%85%D8%AC%D9%84%D8%AF%20%D9%A1/index.html" class="pi-link"><i class="fa-solid fa-file"></i> السينما (مجلد ١)</a>
-   <a href="projects/code-editor/index.html" class="pi-link"><i class="fa-solid fa-file"></i> محرر الأكواد</a>
-   <a href="projects/color-generator/index.html" class="pi-link"><i class="fa-solid fa-file"></i> مولد الألوان</a>
-   <a href="projects/ecommerce-website/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>المتجر الإلكتروني</strong></a>
-   <a href="projects/ecommerce-website/about.html" class="pi-link"><i class="fa-solid fa-file"></i> المتجر - من نحن</a>
-   <a href="projects/ecommerce-website/admin.html" class="pi-link"><i class="fa-solid fa-file"></i> المتجر - الإدارة</a>
-   <a href="projects/ecommerce-website/cart.html" class="pi-link"><i class="fa-solid fa-file"></i> المتجر - السلة</a>
-   <a href="projects/ecommerce-website/404.html" class="pi-link"><i class="fa-solid fa-file"></i> المتجر - 404</a>
-   <a href="projects/ecommerce-website/index2.html" class="pi-link"><i class="fa-solid fa-file"></i> المتجر - index2</a>
-   <a href="projects/educational-app/index.html" class="pi-link"><i class="fa-solid fa-file"></i> تطبيق تعليمي</a>
-   <a href="projects/fileuploader/index.html" class="pi-link"><i class="fa-solid fa-file"></i> رفع الملفات</a>
-   <a href="projects/health-system/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>health-system</strong> - الرئيسية</a>
-   <a href="projects/health-system/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> health - لوحة التحكم</a>
-   <a href="projects/health-system/analysis.html" class="pi-link"><i class="fa-solid fa-file"></i> health - التحاليل</a>
-   <a href="projects/health-system/patients.html" class="pi-link"><i class="fa-solid fa-file"></i> health - المرضى</a>
-   <a href="projects/health-system/reports.html" class="pi-link"><i class="fa-solid fa-file"></i> health - التقارير</a>
-   <a href="projects/health-system/notifications.html" class="pi-link"><i class="fa-solid fa-file"></i> health - الإشعارات</a>
-   <a href="projects/health-system/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> health - الإعدادات</a>
-   <a href="projects/health-system/login.html" class="pi-link"><i class="fa-solid fa-file"></i> health - الدخول</a>
-   <a href="projects/health-system/register.html" class="pi-link"><i class="fa-solid fa-file"></i> health - التسجيل</a>
-   <a href="projects/health-system/forgot-password.html" class="pi-link"><i class="fa-solid fa-file"></i> health - نسيت كلمة المرور</a>
-   <a href="projects/health-system/medication-manager/index.html" class="pi-link"><i class="fa-solid fa-file"></i> health - مدير الدواء</a>
-   <a href="projects/image-editor/index.html" class="pi-link"><i class="fa-solid fa-file"></i> محرر الصور</a>
-   <a href="projects/logo-design/index.html" class="pi-link"><i class="fa-solid fa-file"></i> تصميم شعارات</a>
-   <a href="projects/marketing-campaign/index.html" class="pi-link"><i class="fa-solid fa-file"></i> حملة تسويقية</a>
-   <a href="projects/memory-game/index.html" class="pi-link"><i class="fa-solid fa-file"></i> لعبة الذاكرة</a>
-   <a href="projects/project-structure/index.html" class="pi-link"><i class="fa-solid fa-file"></i> هيكل المشروع</a>
-   <a href="projects/project-structure/structure-explorer.html" class="pi-link"><i class="fa-solid fa-file"></i> مستكشف الهيكل</a>
-   <a href="projects/quiz-platform/index.html" class="pi-link"><i class="fa-solid fa-file"></i> منصة اختبارات</a>
-   <a href="projects/treemix_app/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Treemix App</a>
-   <a href="projects/treemix_app/admin.html" class="pi-link"><i class="fa-solid fa-file"></i> Treemix Admin</a>
-   <a href="projects/wifi-auto-connect/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Wifi Auto Connect</a>
-   <a href="projects/wifi-extractor/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Wifi Extractor</a>
-   <a href="projects/wit/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Wit Project</a>
+   <a href="projects/A-map/index.html" class="pi-link"><i class="fa-solid fa-file"></i> A-map/index.html</a>
+   <a href="projects/_bundle/index.html" class="pi-link"><i class="fa-solid fa-file"></i> _bundle/index.html</a>
+   <a href="projects/alassimi/index.html" class="pi-link"><i class="fa-solid fa-file"></i> alassimi/index.html</a>
+   <a href="projects/alassimi-honey/index.html" class="pi-link"><i class="fa-solid fa-file"></i> alassimi-honey/index.html</a>
+   <a href="projects/app-store/index.html" class="pi-link"><i class="fa-solid fa-file"></i> app-store/index.html</a>
+   <a href="projects/booking-system/index.html" class="pi-link"><i class="fa-solid fa-file"></i> booking-system/index.html</a>
+   <a href="projects/brand-identity/index.html" class="pi-link"><i class="fa-solid fa-file"></i> brand-identity/index.html</a>
+   <a href="projects/Cinema/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Cinema/index.html</a>
+   <a href="projects/Cinema/%D9%85%D8%AC%D9%84%D8%AF%20%D9%A1/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Cinema/مجلد ١/index.html</a>
+   <a href="projects/code-editor/index.html" class="pi-link"><i class="fa-solid fa-file"></i> code-editor/index.html</a>
+   <a href="projects/color-generator/index.html" class="pi-link"><i class="fa-solid fa-file"></i> color-generator/index.html</a>
+   <a href="projects/ecommerce-website/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> ecommerce-website/index.html</a>
+   <a href="projects/ecommerce-website/index2.html" class="pi-link"><i class="fa-solid fa-file"></i> ecommerce-website/index2.html</a>
+   <a href="projects/ecommerce-website/about.html" class="pi-link"><i class="fa-solid fa-file"></i> ecommerce-website/about.html</a>
+   <a href="projects/ecommerce-website/admin.html" class="pi-link"><i class="fa-solid fa-file"></i> ecommerce-website/admin.html</a>
+   <a href="projects/ecommerce-website/cart.html" class="pi-link"><i class="fa-solid fa-file"></i> ecommerce-website/cart.html</a>
+   <a href="projects/ecommerce-website/404.html" class="pi-link"><i class="fa-solid fa-file"></i> ecommerce-website/404.html</a>
+   <a href="projects/educational-app/index.html" class="pi-link"><i class="fa-solid fa-file"></i> educational-app/index.html</a>
+   <a href="projects/fileuploader/index.html" class="pi-link"><i class="fa-solid fa-file"></i> fileuploader/index.html</a>
+   <a href="projects/fileuploader/about.html" class="pi-link"><i class="fa-solid fa-file"></i> fileuploader/about.html</a>
+   <a href="projects/fileuploader/404.html" class="pi-link"><i class="fa-solid fa-file"></i> fileuploader/404.html</a>
+   <a href="projects/fonts/font-studio.html" class="pi-link"><i class="fa-solid fa-file"></i> fonts/font-studio.html</a>
+   <a href="projects/health-system/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> health-system/index.html</a>
+   <a href="projects/health-system/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/dashboard.html</a>
+   <a href="projects/health-system/analysis.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/analysis.html</a>
+   <a href="projects/health-system/patients.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/patients.html</a>
+   <a href="projects/health-system/reports.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/reports.html</a>
+   <a href="projects/health-system/notifications.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/notifications.html</a>
+   <a href="projects/health-system/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/settings.html</a>
+   <a href="projects/health-system/login.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/login.html</a>
+   <a href="projects/health-system/register.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/register.html</a>
+   <a href="projects/health-system/forgot-password.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/forgot-password.html</a>
+   <a href="projects/health-system/medication-manager/index.html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/medication-manager/index.html</a>
+   <a href="projects/health-system/medication-manager/index%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> health-system/medication-manager/index (1).html — إصدار</a>
+   <a href="projects/image-editor/index.html" class="pi-link"><i class="fa-solid fa-file"></i> image-editor/index.html</a>
+   <a href="projects/logo-design/index.html" class="pi-link"><i class="fa-solid fa-file"></i> logo-design/index.html</a>
+   <a href="projects/marketing-campaign/index.html" class="pi-link"><i class="fa-solid fa-file"></i> marketing-campaign/index.html</a>
+   <a href="projects/memory-game/index.html" class="pi-link"><i class="fa-solid fa-file"></i> memory-game/index.html</a>
+   <a href="projects/Pdf/pdf.html" class="pi-link"><i class="fa-solid fa-file"></i> Pdf/pdf.html</a>
+   <a href="projects/project-structure/index.html" class="pi-link"><i class="fa-solid fa-file"></i> project-structure/index.html</a>
+   <a href="projects/project-structure/structure-explorer.html" class="pi-link"><i class="fa-solid fa-file"></i> project-structure/structure-explorer.html</a>
+   <a href="projects/project-structure/structure-explorer%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> project-structure/structure-explorer (1).html — إصدار</a>
+   <a href="projects/quiz-platform/index.html" class="pi-link"><i class="fa-solid fa-file"></i> quiz-platform/index.html</a>
+   <a href="projects/treemix_app/index.html" class="pi-link"><i class="fa-solid fa-file"></i> treemix_app/index.html</a>
+   <a href="projects/treemix_app/admin.html" class="pi-link"><i class="fa-solid fa-file"></i> treemix_app/admin.html</a>
+   <a href="projects/wifi-auto-connect/index.html" class="pi-link"><i class="fa-solid fa-file"></i> wifi-auto-connect/index.html</a>
+   <a href="projects/wifi-extractor/index.html" class="pi-link"><i class="fa-solid fa-file"></i> wifi-extractor/index.html</a>
+   <a href="projects/wit/index.html" class="pi-link"><i class="fa-solid fa-file"></i> wit/index.html</a>
+
    <!-- delivery-app -->
-   <a href="projects/delivery-app/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>تطبيق التوصيل</strong> - الرئيسية</a>
-   <a href="projects/delivery-app/admin-dashboard/pages/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - لوحة المشرفين</a>
-   <a href="projects/delivery-app/admin-dashboard/pages/orders.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - الطلبات</a>
-   <a href="projects/delivery-app/admin-dashboard/pages/drivers.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - السائقين</a>
-   <a href="projects/delivery-app/admin-dashboard/pages/customers.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - العملاء</a>
-   <a href="projects/delivery-app/admin-dashboard/pages/zones.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - المناطق</a>
-   <a href="projects/delivery-app/admin-dashboard/pages/reports.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - التقارير</a>
-   <a href="projects/delivery-app/admin-dashboard/pages/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - الإعدادات</a>
-   <a href="projects/delivery-app/admin-dashboard/pages/login.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - دخول المشرف</a>
-   <a href="projects/delivery-app/customer-app/pages/home.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - الرئيسية (العميل)</a>
-   <a href="projects/delivery-app/customer-app/pages/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - لوحة العميل</a>
-   <a href="projects/delivery-app/customer-app/pages/orders.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - الطلبات (العميل)</a>
-   <a href="projects/delivery-app/customer-app/pages/tracking.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - تتبع</a>
-   <a href="projects/delivery-app/customer-app/pages/new-order.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - طلب جديد</a>
-   <a href="projects/delivery-app/customer-web/pages/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - الويب</a>
-   <a href="projects/delivery-app/customer-web/pages/services.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - خدمات الويب</a>
-   <a href="projects/delivery-app/customer-web/pages/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - تواصل الويب</a>
-   <a href="projects/delivery-app/customer-web/pages/track.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - تتبع الويب</a>
-   <a href="projects/delivery-app/customer-web/pages/404.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - 404</a>
-   <a href="projects/delivery-app/driver-app/pages/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - السائق</a>
-   <a href="projects/delivery-app/driver-app/pages/orders.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - طلبات السائق</a>
-   <a href="projects/delivery-app/driver-app/pages/earnings.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - أرباح السائق</a>
-   <a href="projects/delivery-app/driver-app/pages/history.html" class="pi-link"><i class="fa-solid fa-file"></i> Delivery - سجل السائق</a>
+   <a href="projects/delivery-app/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> delivery-app/index.html</a>
+   <a href="projects/delivery-app/admin-dashboard/pages/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/admin-dashboard/dashboard.html</a>
+   <a href="projects/delivery-app/admin-dashboard/pages/orders.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/admin-dashboard/orders.html</a>
+   <a href="projects/delivery-app/admin-dashboard/pages/drivers.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/admin-dashboard/drivers.html</a>
+   <a href="projects/delivery-app/admin-dashboard/pages/customers.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/admin-dashboard/customers.html</a>
+   <a href="projects/delivery-app/admin-dashboard/pages/zones.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/admin-dashboard/zones.html</a>
+   <a href="projects/delivery-app/admin-dashboard/pages/reports.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/admin-dashboard/reports.html</a>
+   <a href="projects/delivery-app/admin-dashboard/pages/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/admin-dashboard/settings.html</a>
+   <a href="projects/delivery-app/admin-dashboard/pages/login.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/admin-dashboard/login.html</a>
+   <a href="projects/delivery-app/customer-app/pages/home.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/home.html</a>
+   <a href="projects/delivery-app/customer-app/pages/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/dashboard.html</a>
+   <a href="projects/delivery-app/customer-app/pages/orders.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/orders.html</a>
+   <a href="projects/delivery-app/customer-app/pages/tracking.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/tracking.html</a>
+   <a href="projects/delivery-app/customer-app/pages/new-order.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/new-order.html</a>
+   <a href="projects/delivery-app/customer-app/pages/payment.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/payment.html</a>
+   <a href="projects/delivery-app/customer-app/pages/profile.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/profile.html</a>
+   <a href="projects/delivery-app/customer-app/pages/login.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/login.html</a>
+   <a href="projects/delivery-app/customer-app/pages/register.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/register.html</a>
+   <a href="projects/delivery-app/customer-app/pages/earnings.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/earnings.html</a>
+   <a href="projects/delivery-app/customer-app/pages/history.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-app/history.html</a>
+   <a href="projects/delivery-app/customer-web/pages/index.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/index.html</a>
+   <a href="projects/delivery-app/customer-web/pages/about.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/about.html</a>
+   <a href="projects/delivery-app/customer-web/pages/services.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/services.html</a>
+   <a href="projects/delivery-app/customer-web/pages/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/contact.html</a>
+   <a href="projects/delivery-app/customer-web/pages/track.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/track.html</a>
+   <a href="projects/delivery-app/customer-web/pages/tracking.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/tracking.html</a>
+   <a href="projects/delivery-app/customer-web/pages/new-order.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/new-order.html</a>
+   <a href="projects/delivery-app/customer-web/pages/orders.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/orders.html</a>
+   <a href="projects/delivery-app/customer-web/pages/login.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/login.html</a>
+   <a href="projects/delivery-app/customer-web/pages/register.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/register.html</a>
+   <a href="projects/delivery-app/customer-web/pages/404.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/customer-web/404.html</a>
+   <a href="projects/delivery-app/driver-app/pages/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/driver-app/dashboard.html</a>
+   <a href="projects/delivery-app/driver-app/pages/orders.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/driver-app/orders.html</a>
+   <a href="projects/delivery-app/driver-app/pages/earnings.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/driver-app/earnings.html</a>
+   <a href="projects/delivery-app/driver-app/pages/history.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/driver-app/history.html</a>
+   <a href="projects/delivery-app/driver-app/pages/profile.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/driver-app/profile.html</a>
+   <a href="projects/delivery-app/driver-app/pages/login.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/driver-app/login.html</a>
+   <a href="projects/delivery-app/driver-app/pages/register.html" class="pi-link"><i class="fa-solid fa-file"></i> delivery-app/driver-app/register.html</a>
   </div>
  </div>
 
- <!-- ===== 10: القرّاء ===== -->
+ <!-- 10: قارئات الكتب -->
  <div class="pi-section" id="section-10">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-book"></i>
-    <span>قارئات الكتب</span>
-    <span class="pi-count">35+ صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-book"></i><span>قارئات الكتب (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/bidaya_reader/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>bidaya_reader</strong> - الرئيسية</a>
-   <a href="projects/bidaya_reader/reader.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya - القارئ</a>
-   <a href="projects/bidaya_reader/bookmarks.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya - الإشارات</a>
-   <a href="projects/bidaya_reader/history.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya - السجل</a>
-   <a href="projects/bidaya_reader/import.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya - الاستيراد</a>
-   <a href="projects/bidaya_reader/search.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya - البحث</a>
-   <a href="projects/bidaya_reader/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya - الإعدادات</a>
-   <a href="projects/bidaya_reader/about.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya - من نحن</a>
-   <a href="projects/bidaya-reader-pro/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>bidaya-reader-pro</strong> - الرئيسية</a>
-   <a href="projects/bidaya-reader-pro/library.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - المكتبة</a>
-   <a href="projects/bidaya-reader-pro/reader.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - القارئ</a>
-   <a href="projects/bidaya-reader-pro/editor.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - المحرر</a>
-   <a href="projects/bidaya-reader-pro/export.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - التصدير</a>
-   <a href="projects/bidaya-reader-pro/import.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - الاستيراد</a>
-   <a href="projects/bidaya-reader-pro/bookmarks.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - الإشارات</a>
-   <a href="projects/bidaya-reader-pro/history.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - السجل</a>
-   <a href="projects/bidaya-reader-pro/search.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - البحث</a>
-   <a href="projects/bidaya-reader-pro/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - الإعدادات</a>
-   <a href="projects/bidaya-reader-pro/about.html" class="pi-link"><i class="fa-solid fa-file"></i> pro - من نحن</a>
-   <a href="projects/ward-epub/index.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-epub</a>
-   <a href="projects/ward-reader/index.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader</a>
-   <a href="projects/ward-reader2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader2</a>
-   <a href="projects/ward-reader2/1.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader2 - 1</a>
-   <a href="projects/ward-reader3/index.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader3</a>
-   <a href="projects/ward-reader3/1.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader3 - 1</a>
+   <a href="projects/bidaya_reader/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> bidaya_reader/index.html</a>
+   <a href="projects/bidaya_reader/reader.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya_reader/reader.html</a>
+   <a href="projects/bidaya_reader/bookmarks.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya_reader/bookmarks.html</a>
+   <a href="projects/bidaya_reader/history.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya_reader/history.html</a>
+   <a href="projects/bidaya_reader/import.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya_reader/import.html</a>
+   <a href="projects/bidaya_reader/search.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya_reader/search.html</a>
+   <a href="projects/bidaya_reader/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya_reader/settings.html</a>
+   <a href="projects/bidaya_reader/about.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya_reader/about.html</a>
+   <a href="projects/bidaya_reader/test.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya_reader/test.html</a>
+   <a href="projects/bidaya_reader/test2.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya_reader/test2.html</a>
+
+   <a href="projects/bidaya-reader-pro/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> bidaya-reader-pro/index.html</a>
+   <a href="projects/bidaya-reader-pro/library.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/library.html</a>
+   <a href="projects/bidaya-reader-pro/reader.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/reader.html</a>
+   <a href="projects/bidaya-reader-pro/reader%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/reader (1).html — إصدار</a>
+   <a href="projects/bidaya-reader-pro/editor.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/editor.html</a>
+   <a href="projects/bidaya-reader-pro/export.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/export.html</a>
+   <a href="projects/bidaya-reader-pro/import.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/import.html</a>
+   <a href="projects/bidaya-reader-pro/bookmarks.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/bookmarks.html</a>
+   <a href="projects/bidaya-reader-pro/history.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/history.html</a>
+   <a href="projects/bidaya-reader-pro/history%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/history (1).html — إصدار</a>
+   <a href="projects/bidaya-reader-pro/search.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/search.html</a>
+   <a href="projects/bidaya-reader-pro/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/settings.html</a>
+   <a href="projects/bidaya-reader-pro/about.html" class="pi-link"><i class="fa-solid fa-file"></i> bidaya-reader-pro/about.html</a>
+
+   <a href="projects/ward-epub/index.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-epub/index.html</a>
+   <a href="projects/ward-reader/index.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader/index.html</a>
+   <a href="projects/ward-reader2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader2/index.html</a>
+   <a href="projects/ward-reader2/1.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader2/1.html</a>
+   <a href="projects/ward-reader3/index.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader3/index.html</a>
+   <a href="projects/ward-reader3/1.html" class="pi-link"><i class="fa-solid fa-file"></i> ward-reader3/1.html</a>
   </div>
  </div>
 
- <!-- ===== 11: RANG ===== -->
+ <!-- 11: مواقع RANG -->
  <div class="pi-section" id="section-11">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-palette"></i>
-    <span>مواقع RANG</span>
-    <span class="pi-count">250+ صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-palette"></i><span>مواقع RANG (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/rang/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang - الرئيسية</a>
-   <a href="projects/rang/about.html" class="pi-link"><i class="fa-solid fa-file"></i> rang - من نحن</a>
-   <a href="projects/rang/services.html" class="pi-link"><i class="fa-solid fa-file"></i> rang - الخدمات</a>
-   <a href="projects/rang/gallery.html" class="pi-link"><i class="fa-solid fa-file"></i> rang - المعرض</a>
-   <a href="projects/rang/blog.html" class="pi-link"><i class="fa-solid fa-file"></i> rang - المدونة</a>
-   <a href="projects/rang/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> rang - تواصل</a>
-   <a href="projects/rang-website/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>rang-website</strong> - الرئيسية</a>
-   <a href="projects/rang-website/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website - تواصل</a>
-   <a href="projects/rang-website/privacy.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website - الخصوصية</a>
-   <a href="projects/rang-website/blog/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website - المدونة</a>
-   <a href="projects/rang-website2/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>rang-website2</strong> - الرئيسية</a>
-   <a href="projects/rang-website2/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2 - تواصل</a>
-   <a href="projects/rang-website2/privacy.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2 - الخصوصية</a>
-   <a href="projects/rang-website2/blog/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2 - المدونة</a>
-   <a href="projects/ranj-paint/index.html" class="pi-link" style="color:var(--accent)"><i class="fa-solid fa-star"></i> <strong>ranj-paint</strong> - الرئيسية</a>
-   <a href="projects/ranj-paint/about.html" class="pi-link"><i class="fa-solid fa-file"></i> ranj-paint - من نحن</a>
-   <a href="projects/ranj-paint/services.html" class="pi-link"><i class="fa-solid fa-file"></i> ranj-paint - الخدمات</a>
-   <a href="projects/ranj-paint/gallery.html" class="pi-link"><i class="fa-solid fa-file"></i> ranj-paint - المعرض</a>
-   <a href="projects/ranj-paint/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> ranj-paint - تواصل</a>
+   <a href="projects/rang/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang/index.html</a>
+   <a href="projects/rang/about.html" class="pi-link"><i class="fa-solid fa-file"></i> rang/about.html</a>
+   <a href="projects/rang/services.html" class="pi-link"><i class="fa-solid fa-file"></i> rang/services.html</a>
+   <a href="projects/rang/gallery.html" class="pi-link"><i class="fa-solid fa-file"></i> rang/gallery.html</a>
+   <a href="projects/rang/blog.html" class="pi-link"><i class="fa-solid fa-file"></i> rang/blog.html</a>
+   <a href="projects/rang/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> rang/contact.html</a>
+
+   <a href="projects/rang-website/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> rang-website/index.html</a>
+   <a href="projects/rang-website/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/contact.html</a>
+   <a href="projects/rang-website/privacy.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/privacy.html</a>
+   <a href="projects/rang-website/blog/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/blog/index.html</a>
+   <a href="projects/rang-website/pages/cities/riyadh.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/cities/riyadh.html</a>
+   <a href="projects/rang-website/pages/cities/jeddah.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/cities/jeddah.html</a>
+   <a href="projects/rang-website/pages/cities/dammam.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/cities/dammam.html</a>
+   <a href="projects/rang-website/pages/contracting/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/contracting/index.html</a>
+   <a href="projects/rang-website/pages/decor/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/decor/index.html</a>
+   <a href="projects/rang-website/pages/fences/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/fences/index.html</a>
+   <a href="projects/rang-website/pages/hangar/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/hangar/index.html</a>
+   <a href="projects/rang-website/pages/landscaping/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/landscaping/index.html</a>
+   <a href="projects/rang-website/pages/mazallat/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/mazallat/index.html</a>
+   <a href="projects/rang-website/pages/pergolas/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/pergolas/index.html</a>
+   <a href="projects/rang-website/pages/poetry-houses/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/poetry-houses/index.html</a>
+   <a href="projects/rang-website/pages/restoration/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/restoration/index.html</a>
+   <a href="projects/rang-website/pages/sandwich-panel/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/sandwich-panel/index.html</a>
+   <a href="projects/rang-website/pages/sawater/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/sawater/index.html</a>
+   <a href="projects/rang-website/pages/waterproofing/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website/pages/waterproofing/index.html</a>
+
+   <a href="projects/rang-website2/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> rang-website2/index.html</a>
+   <a href="projects/rang-website2/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/contact.html</a>
+   <a href="projects/rang-website2/privacy.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/privacy.html</a>
+   <a href="projects/rang-website2/blog/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/blog/index.html</a>
+   <a href="projects/rang-website2/pages/cities/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/cities/index.html</a>
+   <a href="projects/rang-website2/pages/contracting/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/contracting/index.html</a>
+   <a href="projects/rang-website2/pages/decor/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/decor/index.html</a>
+   <a href="projects/rang-website2/pages/fences/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/fences/index.html</a>
+   <a href="projects/rang-website2/pages/hangar/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/hangar/index.html</a>
+   <a href="projects/rang-website2/pages/landscaping/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/landscaping/index.html</a>
+   <a href="projects/rang-website2/pages/mazallat/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/mazallat/index.html</a>
+   <a href="projects/rang-website2/pages/pergolas/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/pergolas/index.html</a>
+   <a href="projects/rang-website2/pages/poetry-houses/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/poetry-houses/index.html</a>
+   <a href="projects/rang-website2/pages/restoration/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/restoration/index.html</a>
+   <a href="projects/rang-website2/pages/sandwich-panel/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/sandwich-panel/index.html</a>
+   <a href="projects/rang-website2/pages/sawater/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/sawater/index.html</a>
+   <a href="projects/rang-website2/pages/waterproofing/index.html" class="pi-link"><i class="fa-solid fa-file"></i> rang-website2/pages/waterproofing/index.html</a>
+
+   <a href="projects/ranj-paint/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> ranj-paint/index.html</a>
+   <a href="projects/ranj-paint/about.html" class="pi-link"><i class="fa-solid fa-file"></i> ranj-paint/about.html</a>
+   <a href="projects/ranj-paint/services.html" class="pi-link"><i class="fa-solid fa-file"></i> ranj-paint/services.html</a>
+   <a href="projects/ranj-paint/gallery.html" class="pi-link"><i class="fa-solid fa-file"></i> ranj-paint/gallery.html</a>
+   <a href="projects/ranj-paint/contact.html" class="pi-link"><i class="fa-solid fa-file"></i> ranj-paint/contact.html</a>
   </div>
  </div>
 
- <!-- ===== 12: ديوان الحكمة ===== -->
+ <!-- 12: ديوان الحكمة -->
  <div class="pi-section" id="section-12">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-mosque"></i>
-    <span>ديوان الحكمة</span>
-    <span class="pi-count">30+ صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-mosque"></i><span>ديوان الحكمة (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/The_wisdom/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom - الرئيسية</a>
-   <a href="projects/The_wisdom/index1.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom - index1</a>
-   <a href="projects/The_wisdom/q.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom - q</a>
-   <a href="projects/The_wisdom/w.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom - w</a>
-   <a href="projects/The_wisdom/Osama/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom - Osama</a>
-   <a href="projects/The_wisdom1/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1 - الرئيسية</a>
-   <a href="projects/The_wisdom1/index1.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1 - index1</a>
-   <a href="projects/The_wisdom1/index2.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1 - index2</a>
-   <a href="projects/The_wisdom1/diwan_al_hikmah_cloud_ready/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1 - Cloud</a>
-   <a href="projects/The_wisdom1/diwan_al_hikmah_cloud_ready/test.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1 - Test</a>
-   <a href="projects/The_wisdom2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2 - الرئيسية</a>
-   <a href="projects/The_wisdom2/index1.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2 - index1</a>
-   <a href="projects/The_wisdom2/q.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2 - q</a>
-   <a href="projects/The_wisdom2/w.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2 - w</a>
+   <a href="projects/The_wisdom/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom/index.html</a>
+   <a href="projects/The_wisdom/index%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom/index (1).html — إصدار</a>
+   <a href="projects/The_wisdom/index1.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom/index1.html</a>
+   <a href="projects/The_wisdom/q.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom/q.html</a>
+   <a href="projects/The_wisdom/w.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom/w.html</a>
+   <a href="projects/The_wisdom/w%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom/w (1).html — إصدار</a>
+   <a href="projects/The_wisdom/Osama/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom/Osama/index.html</a>
+   <a href="projects/The_wisdom1/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1/index.html</a>
+   <a href="projects/The_wisdom1/index1.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1/index1.html</a>
+   <a href="projects/The_wisdom1/index2.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1/index2.html</a>
+   <a href="projects/The_wisdom1/diwan_al_hikmah_cloud_ready/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1/diwan_al_hikmah_cloud_ready/index.html</a>
+   <a href="projects/The_wisdom1/diwan_al_hikmah_cloud_ready/test.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom1/diwan_al_hikmah_cloud_ready/test.html</a>
+   <a href="projects/The_wisdom2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2/index.html</a>
+   <a href="projects/The_wisdom2/index%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2/index (1).html — إصدار</a>
+   <a href="projects/The_wisdom2/index1.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2/index1.html</a>
+   <a href="projects/The_wisdom2/q.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2/q.html</a>
+   <a href="projects/The_wisdom2/w.html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2/w.html</a>
+   <a href="projects/The_wisdom2/w%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> The_wisdom2/w (1).html — إصدار</a>
   </div>
  </div>
 
- <!-- ===== 13: الشجرة ===== -->
+ <!-- 13: مشاريع الشجرة -->
  <div class="pi-section" id="section-13">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-tree"></i>
-    <span>مشاريع الشجرة</span>
-    <span class="pi-count">40+ صفحة</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-tree"></i><span>مشاريع الشجرة (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="projects/tree/Index.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - الرئيسية</a>
-   <a href="projects/tree/5.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - 5</a>
-   <a href="projects/tree/h/index.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/index</a>
-   <a href="projects/tree/h/index_pro.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/index_pro</a>
-   <a href="projects/tree/h/1.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/1</a>
-   <a href="projects/tree/h/2.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/2</a>
-   <a href="projects/tree/h/3.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/3</a>
-   <a href="projects/tree/h/4.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/4</a>
-   <a href="projects/tree/h/6.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/6</a>
-   <a href="projects/tree/h/7.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/7</a>
-   <a href="projects/tree/h/8.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/8</a>
-   <a href="projects/tree/h/9.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/9</a>
-   <a href="projects/tree/h/11.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/11</a>
-   <a href="projects/tree/h/12.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/12</a>
-   <a href="projects/tree/h/13.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/13</a>
-   <a href="projects/tree/h/14.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/14</a>
-   <a href="projects/tree/h/15.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/15</a>
-   <a href="projects/tree/h/16.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/16</a>
-   <a href="projects/tree/h/17.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/17</a>
-   <a href="projects/tree/h/18.html" class="pi-link"><i class="fa-solid fa-file"></i> tree - h/18</a>
-   <a href="projects/Tree2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Tree2 - الرئيسية</a>
+   <a href="projects/tree/Index.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/Index.html</a>
+   <a href="projects/tree/5.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/5.html</a>
+   <a href="projects/tree/h/index.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/index.html</a>
+   <a href="projects/tree/h/index%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/index (1).html — إصدار</a>
+   <a href="projects/tree/h/index%20(%D9%A1).html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/index (١).html — إصدار</a>
+   <a href="projects/tree/h/Index.1.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/Index.1.html</a>
+   <a href="projects/tree/h/index_pro.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/index_pro.html</a>
+   <a href="projects/tree/h/1.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/1.html</a>
+   <a href="projects/tree/h/2.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/2.html</a>
+   <a href="projects/tree/h/3.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/3.html</a>
+   <a href="projects/tree/h/4.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/4.html</a>
+   <a href="projects/tree/h/6.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/6.html</a>
+   <a href="projects/tree/h/7.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/7.html</a>
+   <a href="projects/tree/h/8.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/8.html</a>
+   <a href="projects/tree/h/8_f.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/8_f.html</a>
+   <a href="projects/tree/h/9.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/9.html</a>
+   <a href="projects/tree/h/11.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/11.html</a>
+   <a href="projects/tree/h/12.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/12.html</a>
+   <a href="projects/tree/h/13.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/13.html</a>
+   <a href="projects/tree/h/13%20(%D9%A1).html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/13 (١).html — إصدار</a>
+   <a href="projects/tree/h/14.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/14.html</a>
+   <a href="projects/tree/h/15.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/15.html</a>
+   <a href="projects/tree/h/16.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/16.html</a>
+   <a href="projects/tree/h/17.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/17.html</a>
+   <a href="projects/tree/h/18.html" class="pi-link"><i class="fa-solid fa-file"></i> tree/h/18.html</a>
+   <a href="projects/Tree2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> Tree2/index.html</a>
+   <a href="projects/Tree2/index%20(1).html" class="pi-link"><i class="fa-solid fa-file"></i> Tree2/index (1).html — إصدار</a>
   </div>
  </div>
 
- <!-- ===== 14: صفحات إضافية ===== -->
+ <!-- 14: مدارس سنحان -->
  <div class="pi-section" id="section-14">
   <button class="pi-section-header" aria-expanded="false">
-   <div class="pi-section-title">
-    <i class="fa-solid fa-file"></i>
-    <span>صفحات إضافية</span>
-    <span class="pi-count">8 صفحات</span>
-   </div>
+   <div class="pi-section-title"><i class="fa-solid fa-school"></i><span>مدارس سنحان (كل الإصدارات)</span><span class="pi-count"></span></div>
    <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
   </button>
   <div class="pi-section-body" hidden>
-   <a href="cv/index.html" class="pi-link"><i class="fa-solid fa-file"></i> السيرة الذاتية</a>
-   <a href="projects/yunes-v2/README.md" class="pi-link"><i class="fa-solid fa-file"></i> yunes-v2 (Next.js) - README</a>
-   <a href="projects/yunes-v2/src/app/[locale]/page.tsx" class="pi-link"><i class="fa-solid fa-file"></i> yunes-v2 - الرئيسية</a>
-   <a href="projects/yunes-v2/src/app/[locale]/about/page.tsx" class="pi-link"><i class="fa-solid fa-file"></i> yunes-v2 - من نحن</a>
-   <a href="projects/yunes-v2/src/app/[locale]/services/page.tsx" class="pi-link"><i class="fa-solid fa-file"></i> yunes-v2 - الخدمات</a>
-   <a href="projects/yunes-v2/src/app/[locale]/blog/page.tsx" class="pi-link"><i class="fa-solid fa-file"></i> yunes-v2 - المدونة</a>
-   <a href="projects/yunes-v2/src/app/[locale]/contact/page.tsx" class="pi-link"><i class="fa-solid fa-file"></i> yunes-v2 - تواصل</a>
-   <a href="projects/yunes-v2/src/app/[locale]/packages/page.tsx" class="pi-link"><i class="fa-solid fa-file"></i> yunes-v2 - الباقات</a>
+   <a href="projects/sanhan-schools/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> sanhan-schools/index.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools.zip.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools/sanhan-schools.zip.html</a>
+   <a href="projects/sanhan-schools/public/login.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools/public/login.html</a>
+   <a href="projects/sanhan-schools/public/employees.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools/public/employees.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools/public/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools (v0)/dashboard.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools/public/schools.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools (v0)/schools.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools1/public/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools1/dashboard.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools2/public/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools2/dashboard.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools3/public/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools3/dashboard.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools4/public/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools4/dashboard.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools4/public/view.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools4/view.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools6/public/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools6/dashboard.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools7/public/dashboard.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools7/dashboard.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools7/public/reports.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools7/reports.html</a>
+   <a href="projects/sanhan-schools/sanhan-schools7/public/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> sanhan-schools7/settings.html</a>
   </div>
+ </div>
+
+ <!-- 15: الدوريات والبطولات -->
+ <div class="pi-section" id="section-15">
+  <button class="pi-section-header" aria-expanded="false">
+   <div class="pi-section-title"><i class="fa-solid fa-trophy"></i><span>الدوريات والبطولات (كل الإصدارات)</span><span class="pi-count"></span></div>
+   <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
+  </button>
+  <div class="pi-section-body" hidden>
+   <a href="projects/league-app/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> league-app/index.html</a>
+   <a href="projects/league-app/standings.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app/standings.html</a>
+   <a href="projects/league-app/matches.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app/matches.html</a>
+   <a href="projects/league-app/match-live.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app/match-live.html</a>
+   <a href="projects/league-app/teams.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app/teams.html</a>
+   <a href="projects/league-app/team.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app/team.html</a>
+   <a href="projects/league-app/stats.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app/stats.html</a>
+   <a href="projects/league-app/discipline.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app/discipline.html</a>
+   <a href="projects/league-app/settings.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app/settings.html</a>
+   <a href="projects/league-app/admin.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app/admin.html</a>
+   <a href="projects/league-app2/index.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app2/index.html</a>
+   <a href="projects/league-app2/1.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app2/1.html</a>
+   <a href="projects/league-app3/index.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app3/index.html</a>
+   <a href="projects/league-app4/index.html" class="pi-link"><i class="fa-solid fa-file"></i> league-app4/index.html</a>
+   <a href="projects/League-Arena-3D/index.html" class="pi-link pi-link--featured"><i class="fa-solid fa-star"></i> League-Arena-3D/index.html</a>
+   <a href="projects/League-Arena-3D/1.html" class="pi-link"><i class="fa-solid fa-file"></i> League-Arena-3D/1.html</a>
+  </div>
+ </div>
+
+ <!-- 16: نظام المدرسة -->
+ <div class="pi-section" id="section-16">
+  <button class="pi-section-header" aria-expanded="false">
+   <div class="pi-section-title"><i class="fa-solid fa-graduation-cap"></i><span>نظام المدرسة (School)</span><span class="pi-count"></span></div>
+   <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
+  </button>
+  <div class="pi-section-body" hidden>
+   <a href="projects/School/index.html" class="pi-link"><i class="fa-solid fa-file"></i> School/index.html</a>
+   <a href="projects/School/2.html" class="pi-link"><i class="fa-solid fa-file"></i> School/2.html</a>
+   <a href="projects/School/offline.html" class="pi-link"><i class="fa-solid fa-file"></i> School/offline.html</a>
+  </div>
+ </div>
+
+ <!-- 17: صفحات وملفات إضافية -->
+ <div class="pi-section" id="section-17">
+  <button class="pi-section-header" aria-expanded="false">
+   <div class="pi-section-title"><i class="fa-solid fa-file"></i><span>صفحات وملفات إضافية</span><span class="pi-count"></span></div>
+   <i class="fa-solid fa-chevron-down pi-section-toggle"></i>
+  </button>
+  <div class="pi-section-body" hidden>
+   <a href="cv/index.html" class="pi-link"><i class="fa-solid fa-file"></i> السيرة الذاتية (cv/index.html)</a>
+   <a href="cv/inde.html" class="pi-link"><i class="fa-solid fa-file"></i> السيرة الذاتية — مسودة (cv/inde.html)</a>
+   <a href="projects/albarakah/README.md" class="pi-link"><i class="fa-solid fa-file"></i> albarakah (Next.js) — README</a>
+   <a href="projects/yunes-v2/README.md" class="pi-link"><i class="fa-solid fa-file"></i> yunes-v2 (Next.js) — README</a>
+  </div>
+ </div>
+
+ <div class="pi-empty-state" id="piEmptyState">
+  <i class="fa-solid fa-folder-open" style="font-size:28px;opacity:.6"></i>
+  <p style="margin-top:10px">لا توجد مشاريع أو صفحات مطابقة لعبارة البحث.</p>
  </div>
 
 </section>
@@ -713,12 +864,12 @@
 <!-- ===== CTA ===== -->
 <section class="section">
  <div class="container">
-  <div class="card" style="padding:clamp(30px,6vw,70px);background:var(--gradient);color:#fff;text-align:center">
-   <h2 style="color:#fff">هل تبحث عن مشروع معين؟</h2>
-   <p style="color:#fff;opacity:.9;margin:12px auto 22px;max-width:650px">استعرض معرض الأعمال الرئيسي، أو تواصل معنا وسنساعدك في الوصول للمشروع المناسب.</p>
-   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+  <div class="card pi-cta-card">
+   <h2>هل تبحث عن مشروع معين؟</h2>
+   <p>استعرض معرض الأعمال الرئيسي، أو تواصل معنا وسنساعدك في الوصول للمشروع المناسب.</p>
+   <div class="pi-cta-actions">
     <a class="btn btn-light" href="portfolio.html">معرض الأعمال <i class="fa-solid fa-briefcase"></i></a>
-    <a class="btn" style="border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08)" href="contact.html">تواصل معنا <i class="fa-solid fa-arrow-left"></i></a>
+    <a class="btn btn-outline-light" href="contact.html">تواصل معنا <i class="fa-solid fa-arrow-left"></i></a>
    </div>
   </div>
  </div>
@@ -767,15 +918,6 @@
  <div class="container footer-bottom">
   <span>© 2026 TechNomads — جميع الحقوق محفوظة</span>
   <span>نصنع المستقبل الرقمي <span class="footer-status"><i aria-hidden="true"></i> متصلون</span></span>
- </div>
-
- <div class="sr-only" aria-hidden="true">
-  <a href="https://te-2026.netlify.app/">الصفحة الرئيسية — TechNomads</a>
-  <a href="https://te-2026.netlify.app/services.html">خدمات TechNomads التقنية</a>
-  <a href="https://te-2026.netlify.app/team.html">فريق TechNomads</a>
-  <a href="https://te-2026.netlify.app/portfolio.html">معرض أعمال TechNomads</a>
-  <a href="https://te-2026.netlify.app/contact.html">اتصل بنا — TechNomads</a>
-  <a href="https://te-2026.netlify.app/sitemap.xml">خريطة الموقع</a>
  </div>
 </footer>
 
@@ -830,72 +972,123 @@
 <!-- ===== Page Script ===== -->
 <script>
 document.addEventListener("DOMContentLoaded", function(){
-  // ===== Accordion =====
+  var sections = Array.prototype.slice.call(document.querySelectorAll(".pi-section"));
+  var allLinks = Array.prototype.slice.call(document.querySelectorAll(".pi-link"));
+
+  // حساب العدادات تلقائياً من الروابط الفعلية
+  var linksCountEl = document.getElementById("piLinksCount");
+  var sectionsCountEl = document.getElementById("piSectionsCount");
+  if (linksCountEl) linksCountEl.textContent = String(allLinks.length);
+  if (sectionsCountEl) sectionsCountEl.textContent = String(sections.length);
+
+  sections.forEach(function(section){
+    var count = section.querySelectorAll(".pi-link").length;
+    var badge = section.querySelector(".pi-count");
+    if (badge) badge.textContent = count + (count === 1 ? " رابط" : " روابط");
+  });
+
+  function setSectionState(section, expanded){
+    var header = section.querySelector(".pi-section-header");
+    var body = section.querySelector(".pi-section-body");
+    if (!header || !body) return;
+    header.setAttribute("aria-expanded", String(expanded));
+    if (expanded) body.removeAttribute("hidden");
+    else body.setAttribute("hidden", "");
+  }
+
+  // Accordion
   document.querySelectorAll(".pi-section-header").forEach(function(btn){
     btn.addEventListener("click", function(){
       var expanded = this.getAttribute("aria-expanded") === "true";
-      this.setAttribute("aria-expanded", String(!expanded));
-      var body = this.nextElementSibling;
-      if(expanded){ body.setAttribute("hidden",""); } else { body.removeAttribute("hidden"); }
+      setSectionState(this.closest(".pi-section"), !expanded);
     });
   });
 
-  // ===== Search =====
+  // Expand / Collapse All
+  var expandAllBtn = document.getElementById("piExpandAll");
+  var collapseAllBtn = document.getElementById("piCollapseAll");
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener("click", function(){
+      sections.forEach(function(sec){ if (sec.style.display !== "none") setSectionState(sec, true); });
+    });
+  }
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener("click", function(){
+      sections.forEach(function(sec){ setSectionState(sec, false); });
+    });
+  }
+
+  // Search
   var searchInput = document.getElementById("piSearchInput");
   var searchClear = document.getElementById("piSearchClear");
   var searchInfo = document.getElementById("piSearchInfo");
+  var emptyState = document.getElementById("piEmptyState");
 
-  if(searchInput){
-    searchInput.addEventListener("input", function(){
-      var query = this.value.trim().toLowerCase();
-      var allLinks = document.querySelectorAll(".pi-link");
-      var totalVisible = 0;
-      allLinks.forEach(function(link){
-        var name = link.textContent.toLowerCase();
-        var show = query === "" || name.indexOf(query) !== -1;
-        link.style.display = show ? "" : "none";
-        if(show && query !== "") totalVisible++;
-      });
-      document.querySelectorAll(".pi-section").forEach(function(section){
-        var all = section.querySelectorAll(".pi-link");
-        var visibleCount = 0;
-        all.forEach(function(l){ if(l.style.display !== "none") visibleCount++; });
-        var body = section.querySelector(".pi-section-body");
-        var header = section.querySelector(".pi-section-header");
-        if(query === ""){
-          if(section.id === "section-0"){ body.removeAttribute("hidden"); header.setAttribute("aria-expanded","true"); }
-          else { body.setAttribute("hidden",""); header.setAttribute("aria-expanded","false"); }
-        } else {
-          if(visibleCount === 0){ body.setAttribute("hidden",""); header.setAttribute("aria-expanded","false"); }
-          else { body.removeAttribute("hidden"); header.setAttribute("aria-expanded","true"); }
-        }
-      });
-      if(searchClear) searchClear.style.display = query ? "block" : "none";
-      if(searchInfo){
-        if(query){ searchInfo.textContent = totalVisible + " نتيجة"; searchInfo.style.display = "block"; }
-        else { searchInfo.style.display = "none"; }
+  function runSearch(){
+    var query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    var totalVisible = 0;
+
+    allLinks.forEach(function(link){
+      var text = (link.textContent + " " + (link.getAttribute("href") || "")).toLowerCase();
+      var show = !query || text.indexOf(query) !== -1;
+      link.style.display = show ? "" : "none";
+      if (show && query) totalVisible++;
+    });
+
+    var visibleSections = 0;
+    sections.forEach(function(section){
+      var visibleInSection = section.querySelectorAll(".pi-link:not([style*='display: none'])").length;
+      if (!query) {
+        section.style.display = "";
+        setSectionState(section, section.id === "section-0");
+        visibleSections++;
+      } else if (visibleInSection === 0) {
+        section.style.display = "none";
+      } else {
+        section.style.display = "";
+        setSectionState(section, true);
+        visibleSections++;
       }
     });
+
+    if (searchClear) searchClear.hidden = !query;
+    if (searchInfo) {
+      if (query) {
+        searchInfo.textContent = "عدد النتائج المطابقة: " + totalVisible;
+        searchInfo.hidden = false;
+      } else {
+        searchInfo.hidden = true;
+      }
+    }
+    if (emptyState) emptyState.classList.toggle("is-visible", Boolean(query) && visibleSections === 0);
   }
-  if(searchClear){
+
+  if (searchInput) {
+    searchInput.addEventListener("input", runSearch);
+    searchInput.addEventListener("keydown", function(e){
+      if (e.key === "Escape") { searchInput.value = ""; runSearch(); }
+    });
+  }
+  if (searchClear) {
     searchClear.addEventListener("click", function(){
       searchInput.value = "";
-      searchInput.dispatchEvent(new Event("input"));
+      runSearch();
       searchInput.focus();
     });
   }
 
-  // ===== Quick Nav Smooth Scroll =====
+  // Quick Nav Smooth Scroll
   document.querySelectorAll(".pi-quick-nav a").forEach(function(link){
     link.addEventListener("click", function(e){
+      var href = this.getAttribute("href");
+      var target = href ? document.querySelector(href) : null;
+      if (!target) return;
       e.preventDefault();
-      var target = document.querySelector(this.getAttribute("href"));
-      if(target){
-        var headerHeight = document.querySelector(".site-header")?.offsetHeight || 76;
-        var quickNavHeight = document.querySelector(".pi-quick-nav")?.offsetHeight || 60;
-        var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - quickNavHeight - 20;
-        window.scrollTo({ top: targetPosition, behavior: "smooth" });
-      }
+      setSectionState(target, true);
+      var headerHeight = (document.querySelector(".site-header") || {}).offsetHeight || 76;
+      var quickNavHeight = (document.querySelector(".pi-quick-nav") || {}).offsetHeight || 60;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - quickNavHeight - 20;
+      window.scrollTo({ top: top, behavior: "smooth" });
     });
   });
 });

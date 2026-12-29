@@ -1,116 +1,153 @@
-/* ============================================
-   TechNomads - Service Worker
-   PWA Offline Support
-   ============================================ */
+/* TechNomads Service Worker — PWA / Offline support */
+"use strict";
 
-const CACHE_NAME = 'technomads-v3-cache-v1';
-const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/services.html',
-  '/portfolio.html',
-  '/team.html',
-  '/contact.html',
-  '/css/main.css',
-  '/css/portfolio.css',
-  '/js/main.js',
-  '/js/portfolio.js',
-  '/images/logo.png',
-  '/images/favicon.ico',
-  '/manifest.json'
+const CACHE_PREFIX = "technomads-";
+const CACHE_NAME = "technomads-v4-shell";
+const OFFLINE_URL = "/offline.html";
+
+/*
+ * Paths below were checked against the current repository tree.
+ * Same-origin GET resources are cached dynamically after successful responses.
+ */
+const APP_SHELL = [
+  "/",
+  "/index.html",
+  "/offline.html",
+  "/404.html",
+  "/about.html",
+  "/services.html",
+  "/portfolio.html",
+  "/team.html",
+  "/contact.html",
+  "/pricing.html",
+  "/faq.html",
+  "/privacy.html",
+  "/terms.html",
+  "/projects-index.html",
+  "/manifest.json",
+  "/assets/fonts/tajawal/fonts.css",
+  "/assets/css/main.css",
+  "/assets/css/pages/home.css",
+  "/assets/css/pages/portfolio.css",
+  "/assets/js/main.js",
+  "/assets/js/portfolio.js",
+  "/assets/images/icons/favicon.svg",
+  "/assets/images/icons/icon-192.png",
+  "/assets/images/icons/icon-512.png",
+  "/assets/images/logo/logo-icon.svg",
+  "/assets/images/logo/logo-white.svg",
+  "/assets/images/og/og-1.png"
 ];
 
-// Install: Cache static assets
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
-    }).catch((err) => {
-      console.log('Cache install failed:', err);
-    })
-  );
-  self.skipWaiting();
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const results = await Promise.allSettled(
+      APP_SHELL.map((url) => cache.add(url))
+    );
+    const failed = results
+      .map((result, index) => result.status === "rejected" ? APP_SHELL[index] : null)
+      .filter(Boolean);
+
+    if (failed.length) {
+      console.warn("[TechNomads SW] Some shell assets could not be cached:", failed);
+    }
+    await self.skipWaiting();
+  })());
 });
 
-// Activate: Clean old caches
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames
-          .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
-      );
-    })
-  );
-  self.clients.claim();
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))
+    );
+    await self.clients.claim();
+  })());
 });
 
-// Fetch: Serve from cache, fallback to network
-self.addEventListener('fetch', (event) => {
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        // Return cached response and update in background
-        fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, networkResponse.clone());
-            });
-          }
-        }).catch(() => {});
-        return cachedResponse;
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  const requestUrl = new URL(request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match(request))
+          || (await cache.match(OFFLINE_URL))
+          || (await cache.match("/index.html"))
+          || new Response("أنت غير متصل بالإنترنت. يرجى التحقق من الاتصال والمحاولة مجدداً.", {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
       }
+    })());
+    return;
+  }
 
-      // Network fallback
-      return fetch(event.request).then((networkResponse) => {
-        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
-          return networkResponse;
-        }
-        const responseToCache = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseToCache);
-        });
-        return networkResponse;
-      }).catch(() => {
-        // Offline fallback for HTML pages
-        if (event.request.mode === 'navigate') {
-          return caches.match('/index.html');
-        }
-        return new Response('Offline - No cached content available', {
-          status: 503,
-          statusText: 'Service Unavailable',
-          headers: { 'Content-Type': 'text/plain' }
-        });
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+
+    if (cached) {
+      event.waitUntil(
+        fetch(request).then((response) => {
+          if (response && response.ok && response.type === "basic") {
+            return cache.put(request, response.clone());
+          }
+        }).catch(() => {})
+      );
+      return cached;
+    }
+
+    try {
+      const response = await fetch(request);
+      if (response && response.ok && response.type === "basic") {
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch (error) {
+      return new Response("المحتوى غير متاح دون اتصال.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
       });
-    })
-  );
+    }
+  })());
 });
 
-// Push notifications (future)
-self.addEventListener('push', (event) => {
+self.addEventListener("push", (event) => {
   const options = {
-    body: event.data ? event.data.text() : 'TechNomads Update',
-    icon: '/images/logo.png',
-    badge: '/images/logo.png',
-    vibrate: [100, 50, 100],
-    data: { url: '/' }
+    body: event.data ? event.data.text() : "يوجد تحديث جديد من TechNomads",
+    icon: "/assets/images/icons/icon-192.png",
+    badge: "/assets/images/icons/icon-192.png",
+    data: { url: "/" }
   };
-  event.waitUntil(
-    self.registration.showNotification('TechNomads', options)
-  );
+  event.waitUntil(self.registration.showNotification("TechNomads", options));
 });
 
-// Notification click
-self.addEventListener('notificationclick', (event) => {
+self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  event.waitUntil(
-    clients.openWindow(event.notification.data.url || '/')
-  );
+  const target = event.notification.data && event.notification.data.url
+    ? event.notification.data.url
+    : "/";
+  event.waitUntil(self.clients.openWindow(target));
 });
-'''
-
-with open('/mnt/agents/output/service-worker.js', 'w', encoding='utf-8') as f:
-    f.write(service_worker)
-
-print("✅ service-worker.js تم إنشاؤه")
